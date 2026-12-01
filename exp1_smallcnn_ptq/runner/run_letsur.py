@@ -489,7 +489,7 @@ def execute_turn(
 
 
 def run_protocol(proto: str, model: str, effort: str, tag: str | None = None) -> Path:
-    dotenv = load_dotenv(ROOT / ".env")
+    dotenv = {**load_dotenv(ROOT.parent / ".env"), **load_dotenv(ROOT / ".env")}
     api_key = os.environ.get("LETSUR_API_KEY") or dotenv.get("LETSUR_API_KEY")
     base_url = os.environ.get("LETSUR_BASE_URL") or dotenv.get("LETSUR_BASE_URL") or "https://gw.letsur.ai/v1"
     if not api_key:

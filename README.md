@@ -1,10 +1,13 @@
-# Weight-Space Programming for PTQ — GPT-6.2 Astra Reproduction
+# Weight-Space Programming for Post-Training Quantization (`gpt-6.2-astra`)
 
-Self-contained reproduction of Steffen Urban's paper **"Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?"** ([arXiv:2611.33031](https://arxiv.org/abs/2611.33031)) using **`gpt-6.2-astra`** (`reasoning.effort="high"`, strictly tool-free `tools: []`) via Letsur AI Gateway (`/v1/responses`).
+Tool-free weight-space quantization repair experiments using **`gpt-6.2-astra`** (`reasoning.effort="high"`, strictly `tools: []`) across two distinct domains:
 
-See **[REPORT.md](REPORT.md)** for full mechanistic diagnostics, ablations, SNR tables, verbatim model explanations, and plots.
+1. **[`exp1_smallcnn_ptq/`](exp1_smallcnn_ptq/)** — Complete P1–P4 int4 reproduction of Steffen Urban's *"Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?"* ([arXiv:2611.33031](https://arxiv.org/abs/2611.33031)) on CIFAR-10 `SmallCNN` via Letsur AI Gateway. See [`exp1_smallcnn_ptq/REPORT.md`](exp1_smallcnn_ptq/REPORT.md).
+2. **[`exp3_ppo_which_game_ptq/`](exp3_ppo_which_game_ptq/)** — Experiment variation combining Takehi et al.'s [`lm_understand-logs/exp1_which_game`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (4 blind 10×10 grid PPO policies: Breakout, Pong, Pac-Man, Freeway) with tool-free int4 quantization repair (P1 Blind, P1 Game-Informed ablation, and 10-chunk P2 Blind) via OpenAI `/v1/responses`. See [`exp3_ppo_which_game_ptq/REPORT.md`](exp3_ppo_which_game_ptq/REPORT.md).
 
-## Headline Results (CIFAR-10 `SmallCNN`, int4 Test Accuracy %)
+---
+
+## Experiment 1: CIFAR-10 `SmallCNN` int4 Reproduction ([`exp1_smallcnn_ptq/`](exp1_smallcnn_ptq/))
 
 | Protocol | Paper Best Claude (`arXiv:2611.33031`) | **GPT-6.2 Astra (`high`)** | Δ vs. RTN (`60.39%`) | Valid / Invalid | Cost (USD) |
 |---|---:|---:|---:|---:|---:|
@@ -13,61 +16,58 @@ See **[REPORT.md](REPORT.md)** for full mechanistic diagnostics, ablations, SNR 
 | **P3** (19 chunks, float only) | 60.58 *(Opus 5.5, 111/114)* | **77.84** | +17.45 pp | **114 / 114** | \$8.52 |
 | **P4** (19 chunks, float + BN) | 69.97 *(Fable 5.2, 114/114)* | **79.53** | +19.14 pp | **114 / 114** | \$7.77 |
 
-*Reference baselines (test %): FP32 **81.42**, AdaRound (1k images) **80.71**, GPTQ (1k images) **80.66**, Exact KB + Val-Mean Bias Corr. **79.68**, SQuant-K+C (no data) **79.06**, Exact Kernel Balancing (no data) **77.80**, RTN int4 **60.39**.*
+*Reference baselines (test %): FP32 **81.42**, AdaRound (1k images) **80.71**, GPTQ (1k images) **80.66**, SQuant-K+C (no data) **79.06**, Exact Kernel Balancing (no data) **77.80**, RTN int4 **60.39**.*
 
-![Table 4 Comparison](figures/table4_comparison.png)
+![SmallCNN Table 4 Comparison](exp1_smallcnn_ptq/figures/table4_comparison.png)
 
-## Setup & Re-Scoring Saved Replies
+---
+
+## Experiment 3: Blind PPO Policy int4 Repair ([`exp3_ppo_which_game_ptq/`](exp3_ppo_which_game_ptq/))
+
+Four PPO actor networks (`500 → 32 → 32 → 5`, `tanh`, 17,253 weights) quantized with raw unfolded per-unit symmetric int4 RTN and repaired strictly tool-free (`12/12` runs `tool_free=True`, `8/8` blind game identification, `6,133 / 6,134` valid edits):
+
+| Game | Method | Rollout Agree | Rollout KL ↓ | Centered SNR ↑ | Greedy Return (200 eps) | Sampled Return (200 eps) |
+|---|---|---:|---:|---:|---:|---:|
+| **Breakout** | `rtn_int4` → `wall_folded_squant` | 35.0% → 62.1% | 4.259 → 0.727 | −0.6 → +7.1 dB | −0.35 → 11.54 | −0.35 → 11.80 |
+| | **Astra `P1 Blind` → `P2 Blind`** | 66.3% → **72.9%** | 0.493 → **0.141** | +7.9 → **+12.8 dB** | 11.04 → **17.82** | 9.63 → **15.75** |
+| | *`rollout_calibrated_oracle` / `fp32`* | *75.2% / 100%* | *0.150 / 0* | *+12.6 dB / ∞* | *16.09 / 16.36* | *13.13 / 14.21* |
+| **Pong** | `rtn_int4` → `wall_folded_squant` | 28.7% → 66.8% | 5.456 → 0.131 | −7.8 → +8.6 dB | 4.25 → 4.80 | 3.81 → 4.21 |
+| | **Astra `P1 Blind` / `P1 Inf.` / `P2 Blind`** | 72.9% / **76.4%** / 64.5%\* | 0.041 / **0.031** / **0.031** | +12.8 / **+14.3** / +14.1 dB | **4.66** / 4.45 / 4.06 | 3.27 / **3.39** / 3.29 |
+| | *`rollout_calibrated_oracle` / `fp32`* | *70.9% / 100%* | *0.016 / 0* | *+18.0 dB / ∞* | *4.71 / 4.58* | *3.77 / 3.67* |
+| **Pac-Man** | `rtn_int4` → `wall_folded_squant` | 61.5% → 83.7% | 3.034 → 0.537 | +2.4 → +9.5 dB | 16.25 → 35.91 | 15.33 → 34.98 |
+| | **Astra `P1 Blind` → `P2 Blind`** | 79.3% → **87.1%** | 0.729 → **0.353** | +8.6 → **+11.6 dB** | 34.15 → **39.68** | 34.15 → **38.93** |
+| | *`rollout_calibrated_oracle` / `fp32`* | *89.6% / 100%* | *0.210 / 0* | *+13.4 dB / ∞* | *40.92 / 43.59* | *42.07 / 43.30* |
+| **Freeway** | `rtn_int4` → `wall_folded_squant` | 11.5% → 90.3% | 9.818 → 0.295 | −1.9 → +10.4 dB | 0.00 → 18.93 | 0.00 → 20.68 |
+| | **Astra `P1 Blind` → `P2 Blind`** | 93.9% → **95.6%** | 0.125 → **0.059** | +14.0 → **+16.4 dB** | 21.23 → **22.09** | 21.91 → **22.67** |
+| | *`rollout_calibrated_oracle` / `fp32`* | *96.1% / 100%* | *0.060 / 0* | *+16.5 dB / ∞* | *22.40 / 21.64* | *22.55 / 22.68* |
+
+*\*On Pong's non-tie decision states (`margin > 0.5`), `P2 Blind` achieves **93.1%** agreement (vs. `88.3%` `P1 Blind`) and `W1` `z1` SNR **+29.76 dB**.*
+
+Without data or tools, `gpt-6.2-astra` inferred game-specific conservation laws directly from the weights—folding always-on border/goal/maze cells (`12×–93×` bias RMSE collapse), recentering 1-ball and 1-agent channels (`∑ x_ch = 1`) to cut `W1` scales up to `2.4×`, anti-correlated period-4 car-pair co-rounding in Freeway (`r: +0.48 → −0.49`), spatiotemporal `ch1/ch4` co-rounding, and unified-scale `W3` logit-difference rounding—matching or beating a 4,096-state calibrated PTQ oracle on Breakout and Freeway.
+
+![PPO 4-Game Overview](exp3_ppo_which_game_ptq/figures/fig1_overview_4games.png)
+
+---
+
+## Setup & Reproduction
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 
-# Download CIFAR-10 (fast verified mirror; MD5 c58f30108f718f92721af3b95e74349a)
-mkdir -p data
-curl -fsSL https://data.brainchip.com/dataset-mirror/cifar10/cifar-10-python.tar.gz | tar xz -C data
+# --- Experiment 1 (SmallCNN CIFAR-10) ---
+mkdir -p exp1_smallcnn_ptq/data
+curl -fsSL https://data.brainchip.com/dataset-mirror/cifar10/cifar-10-python.tar.gz | tar xz -C exp1_smallcnn_ptq/data
+python exp1_smallcnn_ptq/llm/score.py p2 exp1_smallcnn_ptq/runs/p2_gpt-6.2-astra_high/reply.txt
 
-# Score GPT-6.2 Astra saved replies (exact upstream scorer rules)
-python llm/score.py p1 runs/p1_gpt-6.2-astra_high/reply.txt   # 75.33%
-python llm/score.py p2 runs/p2_gpt-6.2-astra_high/reply.txt   # 80.06%
-python llm/score.py p3 runs/p3_gpt-6.2-astra_high/reply.txt   # 77.84%
-python llm/score.py p4 runs/p4_gpt-6.2-astra_high/reply.txt   # 79.53%
-
-# Recompute all diagnostics and figures
-python analysis/eval_astra.py gpt-6.2-astra_high
-python analysis/polish_figures.py
+# --- Experiment 3 (4 Blind PPO Policies) ---
+python exp3_ppo_which_game_ptq/quant.py            # baselines + 4k-state oracle
+python exp3_ppo_which_game_ptq/analyze_and_plot.py # score all 12 runs + figures
 ```
 
-## Running New Experiments via Letsur AI Gateway
-
-Create a gitignored `.env` file in the repository root:
-
-```bash
-LETSUR_API_KEY=<your-letsur-api-key>
-LETSUR_BASE_URL=https://gw.letsur.ai/v1
-```
-
-Then run any protocol (resumable per turn, strictly `tools: []`, streaming SSE):
-
-```bash
-python runner/run_letsur.py --protocol p1 --model gpt-6.2-astra --effort high
-python runner/run_letsur.py --protocol p2 --model gpt-6.2-astra --effort high
-python runner/run_letsur.py --protocol p3 --model gpt-6.2-astra --effort high
-python runner/run_letsur.py --protocol p4 --model gpt-6.2-astra --effort high
-```
-
-## Repository Structure
-
-| Path | Description |
-|---|---|
-| `runner/run_letsur.py` | Streaming tool-free Letsur `/v1/responses` harness with per-turn checkpointing, reasoning summary capture, and exact `run_cli.sh` prompt parity |
-| `runs/p{1..4}_gpt-6.2-astra_high/` | Full saved turns, raw JSON responses, audit logs (`events.jsonl`), `reply.txt`, summaries, and `score_raw.json` |
-| `analysis/eval_astra.py`, `analysis/polish_figures.py` | Full paper-style diagnostics (ablations, SNR, kernel/channel sums, RGB cancellation, P3/P4 scale vs. rounding attribution) and plotting |
-| `results/astra_analysis.json` | Complete quantitative metrics JSON |
-| `figures/` | Publication-ready comparison figures (`.png` and `.svg`) |
-| `REPORT.md` | Full scientific report and mechanistic breakdown |
-| `checkpoints/`, `exports/`, `llm/`, `*.py` | Vendored MIT-licensed `SmallCNN` checkpoint, exports, prompts, reference implementations, and saved Claude baseline replies from [`urbste/weight-space-programming-ptq`](https://github.com/urbste/weight-space-programming-ptq) (`LICENSE-upstream-MIT`) |
+To run new LLM inference, create a gitignored `.env` at the repository root containing `LETSUR_API_KEY` (for `exp1_smallcnn_ptq/runner/run_letsur.py`) and/or `OPENAI_API_KEY` (for `exp3_ppo_which_game_ptq/run_openai.py`).
 
 ## Attribution & License
 
-Core `SmallCNN` checkpoints, exports, P1–P4 prompts, reference PTQ implementations, and evaluation scripts are vendored from [`urbste/weight-space-programming-ptq`](https://github.com/urbste/weight-space-programming-ptq) under the MIT License (preserved in [`LICENSE-upstream-MIT`](LICENSE-upstream-MIT)).
+- `exp1_smallcnn_ptq/` vendors checkpoints, exports, prompts, reference implementations, and saved Claude baseline replies from [`urbste/weight-space-programming-ptq`](https://github.com/urbste/weight-space-programming-ptq) under the MIT License ([`LICENSE-upstream-MIT`](LICENSE-upstream-MIT)).
+- `exp3_ppo_which_game_ptq/networks/` uses the 4 trained PPO policy checkpoints and `description.txt` released in [`RikiyaT/lm_understand-logs`](https://github.com/RikiyaT/lm_understand-logs) (`exp1_which_game`).

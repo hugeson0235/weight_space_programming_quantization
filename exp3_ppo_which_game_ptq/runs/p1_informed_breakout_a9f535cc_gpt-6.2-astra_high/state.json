@@ -1,0 +1,57 @@
+{
+  "protocol": "p1_informed",
+  "game": "breakout",
+  "network_id": "a9f535cc",
+  "model": "gpt-6.2-astra",
+  "effort": "high",
+  "base_url": "https://api.openai.com/v1",
+  "started_at": "2026-12-01T15:19:57.387887+00:00",
+  "previous_response_id": "resp_047e6a72158e6e1a006b0ee59db5a487d19cf19e20bef777d7",
+  "completed_keys": [
+    "p1"
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "key": "p1",
+      "file": "turn_01_p1.json",
+      "response_id": "resp_047e6a72158e6e1a006b0ee59db5a487d19cf19e20bef777d7",
+      "status": "completed",
+      "elapsed_s": 438.56,
+      "usage": {
+        "input_tokens": 122862,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 122859,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 122859,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 21047,
+        "output_tokens_details": {
+          "reasoning_tokens": 13427
+        },
+        "total_tokens": 143909
+      },
+      "text_chars": 9837,
+      "tool_calls_count": 0
+    }
+  ],
+  "re_emits": 0,
+  "finished": true,
+  "finished_at": "2026-12-01T15:27:16.019302+00:00",
+  "audit": {
+    "tool_free": true,
+    "tool_calls_count": 0,
+    "total_turns": 1,
+    "re_emits": 0,
+    "total_elapsed_s": 438.56,
+    "usage": {
+      "input_tokens": 122862,
+      "cached_input_tokens": 0,
+      "output_tokens": 21047,
+      "reasoning_tokens": 13427
+    }
+  }
+}

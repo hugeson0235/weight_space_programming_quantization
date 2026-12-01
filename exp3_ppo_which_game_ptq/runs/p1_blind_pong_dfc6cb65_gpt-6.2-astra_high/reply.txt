@@ -1,0 +1,164 @@
+INFERRED GAME: Pong — the agent moves a paddle up and down in column 1 to intercept a ball. The agent-channel weights are concentrated in that column, while the moving-object and previous-frame weights cover the court, consistent with using two ball positions to anticipate an intercept.
+
+The main correction is to the first-layer biases: all 36 wall-border weights contribute on every state, so their rounding errors add before the first tanh. I also treated the right-edge target strip as likely fixed, rebalanced some paddle and ball-position codes, and used estimated hidden-activation means to compensate for later-layer rounding. The output edits favor accuracy of **logit differences**, since those determine the action probabilities. These are weight-based estimates, not measured policy agreement.
+
+BEGIN
+B W1 0 -2.93
+Q W1 0 2 4 9 -1
+B W1 1 -5.63
+Q W1 1 2 7 9 -1
+Q W1 1 1 3 8 0
+Q W1 1 1 7 8 0
+B W1 2 -0.174
+Q W1 2 2 2 9 0
+B W1 3 -0.296
+B W1 4 2.59
+Q W1 4 2 8 9 1
+B W1 5 -2.43
+Q W1 5 2 6 9 -1
+Q W1 5 2 8 9 -1
+Q W1 5 0 4 1 1
+B W1 6 4.10
+Q W1 6 2 3 9 1
+Q W1 6 2 7 9 1
+B W1 7 -0.779
+Q W1 7 2 1 9 0
+B W1 8 0.428
+Q W1 8 2 5 9 0
+B W1 9 -5.85
+Q W1 9 2 1 9 -1
+Q W1 9 2 4 9 -1
+B W1 10 0.24
+Q W1 10 2 3 9 1
+B W1 11 3.33
+Q W1 11 2 4 9 1
+Q W1 11 2 5 9 1
+B W1 12 -2.09
+Q W1 12 2 3 9 -1
+Q W1 12 0 4 1 0
+Q W1 12 0 7 1 -1
+B W1 13 0.64
+Q W1 13 2 3 9 1
+Q W1 13 4 5 1 0
+B W1 14 -2.66
+Q W1 14 2 1 9 -1
+B W1 15 1.435
+Q W1 15 2 2 9 1
+B W1 16 -4.13
+Q W1 16 2 4 9 -1
+Q W1 16 0 1 1 1
+Q W1 16 0 7 1 1
+B W1 17 0.05
+B W1 18 -1.46
+Q W1 18 2 2 9 -1
+Q W1 18 2 7 9 -1
+Q W1 18 2 8 9 -1
+S W1 19 0.598417
+B W1 19 0.936
+Q W1 19 2 2 9 1
+COL W1 19 0 1 0 0 1 1 1 -1 -1 -1 -1 0
+ROW W1 19 1 1 0 0 -5 1 2 3 2 1 0 0
+ROW W1 19 1 2 0 0 -5 -4 -3 0 3 0 0 0
+ROW W1 19 1 3 0 0 -1 -3 -1 1 0 0 0 0
+ROW W1 19 1 4 0 0 1 -3 -2 2 3 0 0 0
+ROW W1 19 1 5 0 0 5 -1 -1 1 1 0 0 0
+ROW W1 19 1 6 0 0 6 5 -1 2 2 0 0 0
+ROW W1 19 1 7 0 0 2 2 3 -1 -2 2 0 0
+ROW W1 19 1 8 0 0 2 3 -3 -3 2 1 0 0
+ROW W1 19 4 1 0 1 2 1 2 7 1 0 0 0
+ROW W1 19 4 2 0 0 3 0 -2 -1 0 0 0 0
+ROW W1 19 4 3 0 0 3 -1 1 1 -2 -1 0 0
+ROW W1 19 4 4 0 0 7 -4 0 -1 0 0 0 0
+ROW W1 19 4 5 0 0 1 -4 0 -1 -1 -1 0 0
+ROW W1 19 4 6 0 0 2 2 -1 -1 -1 -1 0 0
+ROW W1 19 4 7 0 0 0 5 7 -1 -2 0 0 0
+ROW W1 19 4 8 0 1 2 3 3 -7 1 1 0 0
+B W1 20 -2.524
+B W1 21 -0.74
+Q W1 21 2 3 9 -1
+B W1 22 3.06
+B W1 23 2.28
+Q W1 23 2 7 9 1
+B W1 24 0.564
+B W1 25 2.90
+Q W1 25 2 1 9 1
+Q W1 25 2 2 9 1
+B W1 26 3.05
+Q W1 26 2 4 9 1
+B W1 27 0.75
+Q W1 27 2 4 9 1
+B W1 28 -2.34
+Q W1 28 2 6 9 -1
+B W1 29 -3.71
+Q W1 29 2 6 9 -1
+Q W1 29 0 3 1 1
+Q W1 29 4 2 1 0
+B W1 30 2.62
+Q W1 30 2 6 9 1
+B W1 31 2.30
+Q W1 31 2 2 9 1
+Q W1 31 4 3 1 0
+Q W1 31 4 6 1 -1
+B W2 0 0.524
+B W2 1 0.393
+B W2 2 -0.394
+B W2 3 0.110
+B W2 4 -0.090
+B W2 5 0.256
+B W2 6 -0.471
+B W2 7 -0.972
+B W2 8 -0.473
+B W2 9 0.320
+B W2 10 -0.140
+B W2 11 0.356
+B W2 12 0.268
+B W2 13 -0.574
+B W2 14 0.974
+B W2 16 -0.246
+B W2 17 0.109
+B W2 18 -0.842
+B W2 19 0.995
+B W2 20 -0.290
+B W2 21 0.759
+B W2 22 0.087
+B W2 23 1.850
+B W2 24 -1.460
+B W2 25 -0.463
+B W2 26 0.573
+S W2 27 0.274577
+R W2 27 -7 0 -2 0 -1 3 -4 -1 0 -2 3 -3 -7 -3 0 -3 2 0 2 3 -7 3 3 4 3 5 2 -3 -3 3 2 -3
+B W2 27 -0.077
+B W2 28 -1.370
+B W2 29 -0.065
+B W2 31 -0.268
+Q W3 0 3 -1
+Q W3 0 4 2
+Q W3 0 10 2
+Q W3 0 16 -1
+Q W3 0 17 4
+Q W3 0 30 -2
+B W3 0 0.755
+Q W3 1 29 -3
+B W3 1 0.575
+Q W3 2 11 -3
+Q W3 2 13 2
+B W3 2 0.884
+Q W3 3 1 2
+Q W3 3 3 -1
+Q W3 3 16 -1
+Q W3 3 21 3
+Q W3 3 23 5
+Q W3 3 28 -7
+B W3 3 1.055
+Q W3 4 1 2
+Q W3 4 3 -1
+Q W3 4 4 2
+Q W3 4 12 5
+Q W3 4 13 -1
+Q W3 4 15 -2
+Q W3 4 16 -1
+Q W3 4 17 6
+Q W3 4 21 4
+Q W3 4 23 5
+B W3 4 0.475
+END

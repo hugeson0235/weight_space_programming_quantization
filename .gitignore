@@ -11,8 +11,10 @@ __pycache__/
 
 # Dataset (downloaded via scripts / REPRODUCE instructions)
 data/
+**/data/
 
-# OS / editor noise
+# OS / editor / transient logs
 .DS_Store
 *.swp
 *.tmp
+**/logs/

@@ -1,0 +1,92 @@
+You are given the complete trained float32 actor weights of an RL policy network (network ID: bdf99279),
+together with its standard 4-bit post-training-quantized (RTN) version.
+Your task: edit the 4-bit network so that its output policy (action probabilities / logits) matches
+the float32 policy as closely as possible on valid game states.
+
+RULES
+- No tools: no code execution, no calculator, no files, no internet. Do every computation in your own
+  reasoning and write the numbers directly.
+- You cannot run the network or the environment. There is no calibration data: the description and weights
+  below are all you get.
+- You may only change the quantized network's parameters: integer codes, per-unit scales, and per-unit biases.
+  The result must remain a valid 4-bit network: integer codes in [-7, 7], one positive float
+  scale per output unit, one float bias per output unit. The architecture stays fixed.
+
+THE OBSERVATION
+The network sees a 10 x 10 grid. Rows are numbered 0 (top) to 9 (bottom) and columns 0 (left) to 9 (right). The outer ring of cells (row 0, row 9, column 0 and column 9) is a wall border; the playable area is the inner 8 x 8 cells (rows 1-8, columns 1-8).
+Each cell has 5 binary channels (0 or 1):
+  channel 0  agent: the cells the player controls
+  channel 1  moving objects: things other than the agent that move
+  channel 2  reward targets: things that give reward
+  channel 3  obstacles: cells the agent cannot enter or that end the episode (the wall border is always here)
+  channel 4  previous frame: the cells that were in channel 0 or channel 1 on the previous step
+The observation is flattened to 500 numbers. Input number i = (row * 10 + column) * 5 + channel; for example input 0 is (row 0, column 0, channel 0), input 4 is (row 0, column 0, channel 4), input 5 is (row 0, column 1, channel 0) and input 499 is (row 9, column 9, channel 4).
+
+THE ACTIONS
+The network outputs 5 numbers (logits), one per action; the action is sampled from the softmax of these logits:
+  action 0  no-op
+  action 1  up (toward row 0)
+  action 2  down (toward row 9)
+  action 3  left (toward column 0)
+  action 4  right (toward column 9)
+
+THE NETWORK
+A policy network (multilayer perceptron) with 500 inputs, two hidden layers of 32 units with tanh activations, and 5 outputs:
+  h1 = tanh(x @ W1 + b1)          W1: 500 x 32, b1: 32
+  h2 = tanh(h1 @ W2 + b2)         W2: 32 x 32,  b2: 32
+  logits = h2 @ W3 + b3           W3: 32 x 5,   b3: 5
+Row i of W1 holds the weights from input i to the 32 hidden units; column j of a weight matrix belongs to unit j of the next layer. 17,253 parameters in total. It was trained with reinforcement learning (PPO) to maximise the reward of a game played on this grid.
+
+4-BIT FORMAT AND STARTING POINT
+Weights are indexed by output unit (transposed to output-unit-major layout: W1 is 32 x 500, W2 is 32 x 32,
+W3 is 5 x 32). Every output unit u of each layer is stored as integer codes q in [-7, 7], one
+positive float scale[u], and one float bias[u]. The effective weight is w_eff = q * scale[u], so:
+  h1 = tanh(x @ W1_eff.T + b1),  h2 = tanh(h1 @ W2_eff.T + b2),  logits = h2 @ W3_eff.T + b3.
+The starting 4-bit network is standard per-output-unit symmetric round-to-nearest (RTN) PTQ:
+  scale[u] = max|w_float[u]| / 7,  q = round(w_float[u] / scale[u]),  biases copied unchanged.
+Standard RTN 4-bit quantization significantly degrades this policy's agreement with the float32 policy.
+
+DUMP FORMAT (delivered in chunks)
+For every layer (W1, W2, W3) and output unit u:
+  "<layer> u<u> scale <s> bias <b>"     the RTN scale and float32 bias for output unit u
+  u values                              FLOAT32 weights in units of the RTN step: w_float = u * scale
+  q values                              RTN INTEGER codes (q = round(u))
+For W1 (32 output units, 500 inputs = 10x10x5), each unit's weights are grouped by channel ch0..ch4,
+and each channel is printed as a 10 x 10 grid of rows r0..r9 (columns 0..9 across each row).
+For W2 (32 units, 32 inputs) and W3 (5 units: 0=no-op, 1=up, 2=down, 3=left, 4=right; 32 inputs),
+inputs 0..31 are printed in two lines of 16 (i0: and i16:).
+
+EDIT LANGUAGE (your answer)
+  Q W1 <unit> <ch> <row> <col> <code>   set one W1 code (unit 0..31, ch 0..4, row 0..9, col 0..9, code -7..7)
+  ROW W1 <unit> <ch> <row> <10 codes>   replace all 10 codes (cols 0..9) on row <row> of channel <ch> for W1 unit <unit>
+  COL W1 <unit> <ch> <col> <10 codes>   replace all 10 codes (rows 0..9) on col <col> of channel <ch> for W1 unit <unit>
+  ZERO W1 <unit> <ch>                   set all 100 codes of channel <ch> for W1 unit <unit> to 0
+  Q W2 <unit> <in> <code>               set one W2 code (unit 0..31, in 0..31, code -7..7)
+  R W2 <unit> <32 codes>                replace all 32 codes (in 0..31) of W2 unit <unit>
+  Q W3 <unit> <in> <code>               set one W3 code (unit 0..4, in 0..31, code -7..7)
+  R W3 <unit> <32 codes>                replace all 32 codes (in 0..31) of W3 unit <unit>
+  S <layer> <unit> <scale>              set unit's positive float scale (W1, W2, or W3)
+  B <layer> <unit> <bias>               set unit's float bias (W1, W2, or W3)
+All indices are 0-based. Anything you do not edit stays at its RTN value. Note: changing S updates
+scale[unit] directly without auto-recomputing unedited q codes, so if you change S, also emit updated q
+codes for any non-zero entries you want adjusted. If a parameter is edited twice, the later line wins.
+Because every chunk gets its own response, you have the budget to treat EVERY unit of every layer;
+you do not need to restrict yourself to a few units or layers.
+
+DELIVERY IN CHUNKS
+The weight dump is delivered in 10 messages, one chunk per message, after this one:
+  chunk 01/10: W1 units 0-3
+  chunk 02/10: W1 units 4-7
+  chunk 03/10: W1 units 8-11
+  chunk 04/10: W1 units 12-15
+  chunk 05/10: W1 units 16-19
+  chunk 06/10: W1 units 20-23
+  chunk 07/10: W1 units 24-27
+  chunk 08/10: W1 units 28-31
+  chunk 09/10: W2 units 0-31
+  chunk 10/10: W3 units 0-4
+For EACH chunk message, write ONLY the edit lines for the units of that chunk as plain text between
+a line "BEGIN CHUNK <k>" and a line "END CHUNK <k>" (write nothing between the two lines if you
+make no edits for that chunk). You may use everything you have seen so far across prior chunks.
+After the last chunk I will ask for a short final summary including your inferred game ("INFERRED GAME: ...").
+Now reply only with the word READY.
