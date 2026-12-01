@@ -1,0 +1,101 @@
+{
+  "id": "resp_7Joq-T65FvGFQbtqtFMeLODXqeQAQNE1eZQbqhF0fnHuVsr6QDm8KhK8Yl0ylwcRZLSDOinY4PEdPopcMEZ81xOUiZsAcgiOXVtO1SZ8HSdUFgrbXOdbivsED90taIpkGxSG6CAIqf7whiE2fpX2yD1SP9r06kYGRhiAwY70gCsgqQuh-yrSirOemk7end3cGIll4ofaITQw3lQx_1NX0hPjgf4C8iZysvchwhZOdnMVOaalDGxDt9CoRHHYUJwJjsc-fVJ31OjwA6bjWyDuFLPj1xaRgEor_bypkUl_22i0Sw0m6soGWVQg_FXDqVuwhojPuxqTxfv27qme8XfqO9l_J7612WG5vj-3IRbdWWUr6YaZH4LS_MXutoncNdIXEPaoGi-4x47Hbxi3tYICGz9McAvL",
+  "created_at": 1796130884,
+  "metadata": {},
+  "model": "gpt-6.2-astra",
+  "object": "response",
+  "output": [
+    {
+      "id": "msg_0e472179638e3eac006b0ec8486bdc87d0bce34b99e0352968",
+      "content": [
+        {
+          "annotations": [],
+          "text": "I quantized all 114 output rows across the four convolutional layers and the final classifier, using one positive scale per row and integer codes from −7 to 7. The architecture and float32 biases stayed unchanged.\n\nI chose scales to balance precision for typical weights against clipping a few outliers. For the 3×3 kernels, I also adjusted borderline rounding choices to keep each kernel’s weight sum close to its original value. That helps preserve its response where neighboring activations are similar. I did not run the network, so the quantized accuracy is unknown.",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message",
+      "phase": "final_answer"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 1.0,
+  "previous_response_id": "resp_0e472179638e3eac006b0ec7c1278087d09d09a3080e79fa45",
+  "reasoning": {
+    "effort": "high",
+    "summary": "detailed",
+    "context": "all_turns",
+    "mode": "standard"
+  },
+  "status": "completed",
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 221384,
+    "input_tokens_details": {
+      "cached_tokens": 216644,
+      "cache_write_tokens": 4737,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 4737,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 118,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 221502,
+    "cost": 0.1387716
+  },
+  "store": true,
+  "input_transformations": [],
+  "completed_at": 1796130891,
+  "background": false,
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "access_programs": {
+    "cyber": "standard"
+  },
+  "prompt_cache_retention": "24h",
+  "top_logprobs": 0,
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "input_tokens_details": {
+        "text_tokens": 0,
+        "image_tokens": 0
+      },
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      }
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "service_tier": "default",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "_runner_meta": {
+    "elapsed_sec": 13.19,
+    "attempt": 1,
+    "used_previous_response_id": true,
+    "sse_events": 122,
+    "timestamp_utc": "2026-12-01T13:14:55.736995+00:00"
+  }
+}

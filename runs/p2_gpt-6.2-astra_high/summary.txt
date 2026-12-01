@@ -1,0 +1,3 @@
+I kept the convolution scales and changed selected 4-bit codes so each 3×3 kernel’s weight sum more closely matched its float counterpart. This reduces rounding errors that would otherwise add up when neighboring pixels or activations are similar. I also made small bias adjustments for estimated residual offsets.
+
+For the classifier, I subtracted the same weight vector from every class row before requantizing. In float arithmetic, this shifts every logit equally and preserves the argmax; it also allowed finer row scales. I balanced the remaining rounding errors across features. These were weight-only edits, so the resulting accuracy is unverified.

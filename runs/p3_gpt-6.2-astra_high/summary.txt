@@ -1,0 +1,5 @@
+I quantized the weights using one positive scale per output row and integer codes in \([-7,7]\), leaving the architecture and biases unchanged. For the convolutions, I balanced rounding within each 3×3 kernel to keep its weight sum close to the original. This helps preserve the response to locally uniform inputs.
+
+For the final layer, I used the fact that adding the same weight offset to every class for a given input feature shifts all logits equally and leaves the argmax unchanged. I used that freedom to better fit class-score differences into the 4-bit range.
+
+I did not run the network or use calibration data, so its quantized accuracy is unmeasured.

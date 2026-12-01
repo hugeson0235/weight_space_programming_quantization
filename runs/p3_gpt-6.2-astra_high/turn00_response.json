@@ -1,0 +1,100 @@
+{
+  "id": "resp_TFzxD8_jt1cxyYNfufwlGo0qhc0FfeGaSRATQXq4Kd7SZjjyKX3cbKF7wHlw3h2Pp8E3dqiqo_ed2-AppqvE-yCIQEM8UvcSloWlEkGKegrv5VrEhQ51bWUfUWuTQwTcKrR62gV3lqxS9GVE28XpiWjdwUyoighK6Y_ijrOI6vcQImyQ377PBHTavOdUaOq7Y0lqJTYEnQFmvzWzr-F57R9rwtySN7QGd3Vh0JiExUX-CMPVJBuxTNQyrbVn64I1FYAgzg5GvqTr-2po7FvSwhooLlwPVJzyzBZvKSlF7yFMzf1rDZx53u98geICBiN64u3upwtb-hhaRq1rDvpQtaEmNunLKTaAJ8M0kzcd5ZtDp_9v_KMmTbZWtWihmk7wOMKT_0fKbvQZxmZgW4taz2X-dGyS",
+  "created_at": 1796128427,
+  "metadata": {},
+  "model": "gpt-6.2-astra",
+  "object": "response",
+  "output": [
+    {
+      "id": "msg_0b45f23d3e1f1ea9006b0ebeadd2b887d0ae838beaee73c501",
+      "content": [
+        {
+          "annotations": [],
+          "text": "READY",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message",
+      "phase": "final_answer"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 1.0,
+  "reasoning": {
+    "effort": "high",
+    "summary": "detailed",
+    "context": "all_turns",
+    "mode": "standard"
+  },
+  "status": "completed",
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 941,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 5,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 946,
+    "cost": 0.007728
+  },
+  "store": true,
+  "input_transformations": [],
+  "completed_at": 1796128429,
+  "background": false,
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "access_programs": {
+    "cyber": "standard"
+  },
+  "prompt_cache_retention": "24h",
+  "top_logprobs": 0,
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "input_tokens_details": {
+        "text_tokens": 0,
+        "image_tokens": 0
+      },
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      }
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "service_tier": "default",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "_runner_meta": {
+    "elapsed_sec": 8.75,
+    "attempt": 1,
+    "used_previous_response_id": false,
+    "sse_events": 9,
+    "timestamp_utc": "2026-12-01T12:33:55.569359+00:00"
+  }
+}

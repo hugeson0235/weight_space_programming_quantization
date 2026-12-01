@@ -1,0 +1,97 @@
+
+==================== STARTING P2 (gpt-6.2-astra, effort=high) ====================
+Resuming p2 from /home/antigravity/hugeson0235/weight_space_programming_quantization/runs/p2_gpt-6.2-astra_high (6 turns done)
+== turn00 [CACHED] status=completed in=1,082 out=5 (reas=0) cost=$0.0110
+== turn01 [CACHED] status=completed in=2,843 out=2,002 (reas=1,625) cost=$0.0981
+== turn02 [CACHED] status=completed in=13,289 out=5,584 (reas=4,339) cost=$0.3290
+== turn03 [CACHED] status=completed in=35,444 out=9,360 (reas=7,173) cost=$0.6013
+== turn04 [CACHED] status=completed in=61,376 out=8,688 (reas=6,607) cost=$0.6210
+== turn05 [CACHED] status=completed in=86,486 out=8,955 (reas=6,710) cost=$0.6339
+== turn06 (sending 22,690 chars)...
+  [turn06] HTTP 200 (10.6s) attempt=1
+  [turn06] created id=resp_aKp7GQ_YVdlDBME9SnB9waiGXkS... (10.6s)
+  [turn06] streaming 18s: events=4 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 1, 'output_item.done': 1}
+  [turn06] streaming 38s: events=10 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 4, 'output_item.done': 4}
+  [turn06] streaming 59s: events=16 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 7, 'output_item.done': 7}
+  [turn06] streaming 77s: events=22 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 10, 'output_item.done': 10}
+  [turn06] streaming 97s: events=28 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 13, 'output_item.done': 13}
+  [turn06] first output_text (97.0s, reas_summary_chars=0)
+  [turn06] streaming 112s: events=1675 reas_chars=0 text_chars=2,444 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 1645}
+   done turn06: status=completed elapsed=119.44s in=111,863 (cached=111,860) out=9,035 (reas=6,654) chars=3,554 cost=$0.4062 [cum=$2.7005]
+== turn07 (sending 22,787 chars)...
+  [turn07] HTTP 200 (8.4s) attempt=1
+  [turn07] created id=resp_TIWQrJphDBxvGe0saRthkEra2qv... (8.4s)
+  [turn07] streaming 20s: events=6 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 2, 'output_item.done': 2}
+  [turn07] streaming 39s: events=12 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 5, 'output_item.done': 5}
+  [turn07] streaming 60s: events=18 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 8, 'output_item.done': 8}
+  [turn07] streaming 79s: events=24 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 11, 'output_item.done': 11}
+  [turn07] first output_text (92.2s, reas_summary_chars=0)
+  [turn07] streaming 94s: events=278 reas_chars=0 text_chars=380 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 248}
+  [turn07] streaming 109s: events=2183 reas_chars=0 text_chars=3,250 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 2153}
+   done turn07: status=completed elapsed=110.58s in=137,320 (cached=111,860) out=8,793 (reas=6,580) chars=3,335 cost=$0.6511 [cum=$3.3516]
+== turn08 (sending 22,655 chars)...
+  [turn08] HTTP 200 (4.0s) attempt=1
+  [turn08] created id=resp_4vlCilUi3WUtIHrnpUrUxfQG_JC... (4.0s)
+  [turn08] first reasoning_summary (11.9s)
+  [turn08] streaming 17s: events=36 reas_chars=227 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 2, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 27, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'output_item.done': 2}
+  [turn08] streaming 37s: events=42 reas_chars=227 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 5, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 27, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'output_item.done': 5}
+  [turn08] streaming 55s: events=48 reas_chars=227 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 8, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 27, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'output_item.done': 8}
+  [turn08] streaming 74s: events=54 reas_chars=227 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 11, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 27, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'output_item.done': 11}
+  [turn08] first output_text (86.2s, reas_summary_chars=227)
+  [turn08] streaming 90s: events=514 reas_chars=227 text_chars=692 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 27, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 454}
+  [turn08] streaming 105s: events=2113 reas_chars=227 text_chars=3,094 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 27, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 2053}
+   done turn08: status=completed elapsed=106.68s in=162,535 (cached=137,317) out=8,777 (reas=6,624) chars=3,238 cost=$0.6582 [cum=$4.0097]
+== turn09 (sending 22,723 chars)...
+  [turn09] HTTP 200 (3.8s) attempt=1
+  [turn09] created id=resp_v-VoRhO8rydWDvYVrHcuFMg1PB6... (3.8s)
+  [turn09] streaming 17s: events=6 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 2, 'output_item.done': 2}
+  [turn09] streaming 35s: events=12 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 5, 'output_item.done': 5}
+  [turn09] streaming 54s: events=18 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 8, 'output_item.done': 8}
+  [turn09] streaming 73s: events=24 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 11, 'output_item.done': 11}
+  [turn09] first output_text (83.3s, reas_summary_chars=0)
+  [turn09] streaming 88s: events=651 reas_chars=0 text_chars=947 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 621}
+  [turn09] streaming 103s: events=2388 reas_chars=0 text_chars=3,553 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 2358}
+   done turn09: status=completed elapsed=105.42s in=187,734 (cached=162,532) out=9,077 (reas=6,516) chars=3,857 cost=$0.6801 [cum=$4.6899]
+== turn10 (sending 22,724 chars)...
+  [turn10] HTTP 200 (8.6s) attempt=1
+  [turn10] created id=resp_5YXhOHlXLo0brcKwQ-NB-svDcL-... (8.6s)
+  [turn10] streaming 16s: events=4 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 1, 'output_item.done': 1}
+  [turn10] streaming 35s: events=10 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 4, 'output_item.done': 4}
+  [turn10] streaming 59s: events=16 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 7, 'output_item.done': 7}
+  [turn10] streaming 78s: events=24 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 11, 'output_item.done': 11}
+  [turn10] first output_text (92.7s, reas_summary_chars=0)
+  [turn10] streaming 94s: events=492 reas_chars=0 text_chars=702 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 462}
+  [turn10] streaming 109s: events=2159 reas_chars=0 text_chars=3,230 types={'created': 1, 'in_progress': 1, 'output_item.added': 14, 'output_item.done': 13, 'content_part.added': 1, 'output_text.delta': 2129}
+   done turn10: status=completed elapsed=118.89s in=213,233 (cached=187,731) out=8,629 (reas=6,488) chars=3,243 cost=$0.6753 [cum=$5.3651]
+== turn11 (sending 5,100 chars)...
+  [turn11] HTTP 200 (3.4s) attempt=1
+  [turn11] created id=resp_44WSe9XwZRZ753uvVUYt3yuuG1A... (3.4s)
+  [turn11] streaming 18s: events=4 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 1, 'output_item.done': 1}
+  [turn11] streaming 41s: events=8 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 3, 'output_item.done': 3}
+  [turn11] streaming 61s: events=12 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 5, 'output_item.done': 5}
+  [turn11] streaming 77s: events=16 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 7, 'output_item.done': 7}
+  [turn11] streaming 93s: events=20 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 9, 'output_item.done': 9}
+  [turn11] streaming 109s: events=24 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 11, 'output_item.done': 11}
+  [turn11] streaming 126s: events=28 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 13, 'output_item.done': 13}
+  [turn11] streaming 148s: events=34 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 16, 'output_item.done': 16}
+  [turn11] streaming 164s: events=38 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 18, 'output_item.done': 18}
+  [turn11] streaming 179s: events=42 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 20, 'output_item.done': 20}
+  [turn11] streaming 200s: events=48 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 23, 'output_item.done': 23}
+  [turn11] streaming 218s: events=52 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 25, 'output_item.done': 25}
+  [turn11] streaming 234s: events=56 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 27, 'output_item.done': 27}
+  [turn11] streaming 253s: events=60 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 29, 'output_item.done': 29}
+  [turn11] streaming 268s: events=66 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 32, 'output_item.done': 32}
+  [turn11] first output_text (268.3s, reas_summary_chars=0)
+   done turn11: status=completed elapsed=283.64s in=225,470 (cached=213,230) out=17,636 (reas=16,420) chars=1,678 cost=$0.9131 [cum=$6.2782]
+== summary (sending 103 chars)...
+  [summary] HTTP 200 (10.0s) attempt=1
+  [summary] created id=resp_ur7lkWJ6nssjJo-7YcNlDoBplyo... (10.0s)
+  [summary] first output_text (10.2s, reas_summary_chars=0)
+  [summary] streaming 19s: events=134 reas_chars=0 text_chars=655 types={'created': 1, 'in_progress': 1, 'output_item.added': 2, 'output_item.done': 2, 'content_part.added': 1, 'output_text.delta': 124, 'output_text.done': 1, 'content_part.done': 1, 'completed': 1}
+   done summary: status=completed elapsed=19.47s in=243,137 (cached=225,467) out=158 (reas=28) chars=655 cost=$0.2732 [cum=$6.5514]
+--- p2 summary ---
+I kept the convolution scales and changed selected 4-bit codes so each 3×3 kernel’s weight sum more closely matched its float counterpart. This reduces rounding errors that would otherwise add up when neighboring pixels or activations are similar. I also made small bias adjustments for estimated residual offsets.
+
+For the classifier, I subtracted the same weight vector from every class row before requantizing. In float arithmetic, this shifts every logit equally and preserves the argmax; it also allowed finer row scales. I balanced the remaining rounding errors across features. These were weight-only edits, so the resulting accuracy is unverified.
+
+=== P2 RAW SCORE: val=79.98% test=80.06% agree=92.22% ===

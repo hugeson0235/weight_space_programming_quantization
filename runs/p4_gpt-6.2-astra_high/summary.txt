@@ -1,0 +1,3 @@
+I quantized all 114 output rows across the four convolutional layers and the final classifier, using one positive scale per row and integer codes from −7 to 7. The architecture and float32 biases stayed unchanged.
+
+I chose scales to balance precision for typical weights against clipping a few outliers. For the 3×3 kernels, I also adjusted borderline rounding choices to keep each kernel’s weight sum close to its original value. That helps preserve its response where neighboring activations are similar. I did not run the network, so the quantized accuracy is unknown.

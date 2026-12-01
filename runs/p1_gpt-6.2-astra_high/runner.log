@@ -1,0 +1,35 @@
+
+==================== STARTING P1 (gpt-6.2-astra, effort=high) ====================
+== turn00 (sending 204,552 chars)...
+  [turn00] HTTP 200 (6.7s) attempt=1
+  [turn00] created id=resp_Nu0NEFQYyBoEC4FG_LKOJVsG06p... (6.7s)
+  [turn00] streaming 26s: events=4 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 1, 'output_item.done': 1}
+  [turn00] streaming 47s: events=8 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 3, 'output_item.done': 3}
+  [turn00] streaming 71s: events=12 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 5, 'output_item.done': 5}
+  [turn00] streaming 91s: events=16 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 7, 'output_item.done': 7}
+  [turn00] streaming 111s: events=20 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 9, 'output_item.done': 9}
+  [turn00] streaming 138s: events=24 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 11, 'output_item.done': 11}
+  [turn00] streaming 167s: events=28 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 13, 'output_item.done': 13}
+  [turn00] streaming 195s: events=32 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 15, 'output_item.done': 15}
+  [turn00] streaming 226s: events=36 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 17, 'output_item.done': 17}
+  [turn00] streaming 253s: events=42 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 20, 'output_item.done': 20}
+  [turn00] streaming 268s: events=46 reas_chars=0 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 22, 'output_item.done': 21, 'reasoning_summary_part.added': 1}
+  [turn00] first reasoning_summary (268.5s)
+  [turn00] streaming 287s: events=96 reas_chars=267 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 24, 'output_item.done': 24, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1}
+  [turn00] streaming 304s: events=100 reas_chars=267 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 26, 'output_item.done': 26, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1}
+  [turn00] streaming 324s: events=104 reas_chars=267 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 28, 'output_item.done': 28, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1}
+  [turn00] streaming 347s: events=110 reas_chars=267 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 31, 'output_item.done': 31, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1}
+  [turn00] streaming 364s: events=114 reas_chars=267 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 33, 'output_item.done': 33, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1}
+  [turn00] streaming 384s: events=118 reas_chars=267 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 35, 'output_item.done': 35, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1}
+  [turn00] streaming 405s: events=122 reas_chars=267 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 37, 'output_item.done': 37, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1}
+  [turn00] streaming 429s: events=126 reas_chars=267 text_chars=0 types={'created': 1, 'in_progress': 1, 'output_item.added': 39, 'output_item.done': 39, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1}
+  [turn00] first output_text (439.6s, reas_summary_chars=267)
+  [turn00] streaming 445s: events=450 reas_chars=267 text_chars=883 types={'created': 1, 'in_progress': 1, 'output_item.added': 41, 'output_item.done': 40, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'content_part.added': 1, 'output_text.delta': 320}
+  [turn00] streaming 460s: events=2096 reas_chars=267 text_chars=3,194 types={'created': 1, 'in_progress': 1, 'output_item.added': 41, 'output_item.done': 40, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'content_part.added': 1, 'output_text.delta': 1966}
+  [turn00] streaming 476s: events=3216 reas_chars=267 text_chars=4,839 types={'created': 1, 'in_progress': 1, 'output_item.added': 41, 'output_item.done': 40, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'content_part.added': 1, 'output_text.delta': 3086}
+  [turn00] streaming 491s: events=5075 reas_chars=267 text_chars=7,565 types={'created': 1, 'in_progress': 1, 'output_item.added': 41, 'output_item.done': 40, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'content_part.added': 1, 'output_text.delta': 4945}
+  [turn00] streaming 506s: events=6182 reas_chars=267 text_chars=9,221 types={'created': 1, 'in_progress': 1, 'output_item.added': 41, 'output_item.done': 40, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'content_part.added': 1, 'output_text.delta': 6052}
+  [turn00] streaming 522s: events=7492 reas_chars=267 text_chars=11,392 types={'created': 1, 'in_progress': 1, 'output_item.added': 41, 'output_item.done': 40, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'content_part.added': 1, 'output_text.delta': 7362}
+  [turn00] streaming 537s: events=8687 reas_chars=267 text_chars=13,165 types={'created': 1, 'in_progress': 1, 'output_item.added': 41, 'output_item.done': 40, 'reasoning_summary_part.added': 1, 'reasoning_summary_text.delta': 43, 'reasoning_summary_text.done': 1, 'reasoning_summary_part.done': 1, 'content_part.added': 1, 'output_text.delta': 8557}
+   done turn00: status=completed elapsed=539.98s in=146,225 (cached=0) out=27,615 (reas=18,793) chars=13,520 cost=$2.5668 [cum=$2.5668]
+=== P1 SCORE: val=75.78% test=75.33% (edits=662, invalid=0, changed=976) ===

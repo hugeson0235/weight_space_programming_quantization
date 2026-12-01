@@ -1,0 +1,16 @@
+{
+  "protocol": "p1",
+  "val": 75.78,
+  "test": 75.33,
+  "agree_fp32": 83.9,
+  "edit_lines": 662,
+  "applied": 662,
+  "invalid": 0,
+  "by_kind": {
+    "Q": 546,
+    "S": 58,
+    "B": 48,
+    "R": 10
+  },
+  "integer_weights_changed_vs_rtn": 976
+}

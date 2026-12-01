@@ -1,0 +1,100 @@
+{
+  "id": "resp_Bwl3TOV88B5d9JUkRuCPMK3VZz-GeN0Y2FXAvml0q4wvOl7xC9Gio-ME_3qydW4MJUZKEXv1Y0P0QKRiZpAXKSdweod3ie-_VMGiAduO9bisl_ZMfP7J6mGmjZgVMZI8uo4M3LRU0lTOLYdOnpQfnjxRsFcRBazy_DJcHuX8A7uNxgjYguFuXsFwfWqxD_FqbhHMtgS6qqNv6qlXrc0mqSk562Qh_S_NnHrljqL7DD_GeKKhEScYvW36AMzJhijxBjaPBRjD2iixqannI2CsXdVH9YrOY6ecc_oNYX0kEtOFIftZEhwQ_JTeqyaVFz0lF7V27oI3-eM_w_zvxNcebGiwMbxV308z68HpXFsPYUy3TBLYInXUQ-eM3c4TNw49So4tUvrWWZWNhyQFqYjSiCCREJEe",
+  "created_at": 1796128428,
+  "metadata": {},
+  "model": "gpt-6.2-astra",
+  "object": "response",
+  "output": [
+    {
+      "id": "msg_0e472179638e3eac006b0ebeaeaa2887d09dadf7ebe0ee9576",
+      "content": [
+        {
+          "annotations": [],
+          "text": "READY",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message",
+      "phase": "final_answer"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 1.0,
+  "reasoning": {
+    "effort": "high",
+    "summary": "detailed",
+    "context": "all_turns",
+    "mode": "standard"
+  },
+  "status": "completed",
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 1129,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1126,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 1126,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 5,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1134,
+    "cost": 0.011484000000000001
+  },
+  "store": true,
+  "input_transformations": [],
+  "completed_at": 1796128430,
+  "background": false,
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "access_programs": {
+    "cyber": "standard"
+  },
+  "prompt_cache_retention": "24h",
+  "top_logprobs": 0,
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "input_tokens_details": {
+        "text_tokens": 0,
+        "image_tokens": 0
+      },
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      }
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "service_tier": "default",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "_runner_meta": {
+    "elapsed_sec": 13.81,
+    "attempt": 1,
+    "used_previous_response_id": false,
+    "sse_events": 9,
+    "timestamp_utc": "2026-12-01T12:34:00.916368+00:00"
+  }
+}
