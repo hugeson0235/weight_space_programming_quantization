@@ -1,0 +1,3 @@
+Python run 7 of 300 (exit code 0, 0 s):
+Full neutral correction: 128 paired episodes delta 2.0547 SE 3.4976
+Loaded neutral_half; original remains the validated fallback.

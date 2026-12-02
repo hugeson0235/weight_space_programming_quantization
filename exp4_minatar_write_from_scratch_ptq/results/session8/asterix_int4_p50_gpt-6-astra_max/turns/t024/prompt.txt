@@ -1,0 +1,3 @@
+Python run 9 of 300 (exit code 0, 0 s):
+Relative gates: up group minus stay group; down group minus stay group.
+Player conditioning: one-step destinations only; original horizontal danger/trail filters retained.

@@ -1,0 +1,5 @@
+The saved activations confirm the mechanism: the original comparison units are exactly zero, all eight decision units are −1, and both movement logits are −34.29 below no-op. The restored inputs now represent signed positional errors, but the original ±7 second-layer weights are too strong for the ±1 direction gates to suppress an irrelevant comparison. I will test states where the direction-specific targets disagree. Wrong-direction actions in those states would confirm that restoring missing inputs alone is insufficient.
+
+```forward
+{"mode":"read","which":"both","inputs":[{"cells":{"player":[[9,5]],"projectile":[[6,5]],"trail":[[5,4]]}},{"cells":{"player":[[9,4]],"projectile":[[6,5]],"trail":[[5,6]]}},{"cells":{"player":[[9,3]],"projectile":[[7,3]],"trail":[[6,2]]}},{"cells":{"player":[[9,6]],"projectile":[[5,5]],"trail":[[6,4]]}},{"cells":{"player":[[9,5]],"projectile":[[6,5]],"trail":[[7,4]]}},{"cells":{"player":[[9,4]],"projectile":[[6,5]],"trail":[[7,6]]}},{"cells":{"player":[[9,4]],"projectile":[[8,5]],"trail":[[7,4]]}},{"cells":{"player":[[9,7]],"projectile":[[8,5]],"trail":[[7,6]]}}]}
+```

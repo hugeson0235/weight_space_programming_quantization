@@ -1,0 +1,15 @@
+[2026-12-01T17:55:58] turn 1: python; runs 1/300, passes 0/50, in 8809 (cached 0) out 3617 | $0.27, run $0.27, 95s
+[2026-12-01T17:56:07] turn 2: forward; runs 1/300, passes 1/50, in 13004 (cached 8806) out 186 | $0.06, run $0.33, 8s
+[2026-12-01T17:56:21] turn 3: python; runs 2/300, passes 1/50, in 13317 (cached 13001) out 439 | $0.04, run $0.37, 14s
+[2026-12-01T17:57:03] turn 4: forward; runs 2/300, passes 2/50, in 16270 (cached 13314) out 1873 | $0.14, run $0.50, 42s
+[2026-12-01T17:57:32] turn 5: python; runs 3/300, passes 2/50, in 19004 (cached 16267) out 992 | $0.09, run $0.60, 29s
+[2026-12-01T17:58:03] turn 6: python; runs 4/300, passes 2/50, in 24122 (cached 19001) out 1023 | $0.12, run $0.72, 31s
+[2026-12-01T17:58:37] [asterix] validation check after pass 3: 46.78 (87.1% of fp 53.70 on the same episodes)
+[2026-12-01T17:58:37] turn 7: forward; runs 4/300, passes 3/50, in 26144 (cached 24119) out 1090 | $0.10, run $0.82, 27s
+[2026-12-01T17:58:47] turn 8: forward; runs 4/300, passes 4/50, in 28123 (cached 26141) out 182 | $0.06, run $0.87, 9s
+[2026-12-01T17:59:57] turn 9: python; runs 5/300, passes 4/50, in 28556 (cached 28120) out 2331 | $0.15, run $1.02, 70s
+[2026-12-01T18:00:15] [asterix] checkpoint pass 5: hidden 48.45 ± 1.04 (88.4% of fp 54.82)
+[2026-12-01T18:00:23] [asterix] validation check after pass 5: 49.06 (91.4% of fp 53.70 on the same episodes)
+[2026-12-01T18:00:23] turn 10: forward; runs 5/300, passes 5/50, in 31095 (cached 28553) out 611 | $0.08, run $1.11, 15s
+[2026-12-01T18:00:56] turn 11: final; runs 5/300, passes 5/50, in 32558 (cached 31092) out 800 | $0.09, run $1.19, 33s
+[2026-12-01T18:00:59] [asterix] FINAL (target_reached): hidden 48.45 (88.4% of fp), 104 integers changed, $1.19

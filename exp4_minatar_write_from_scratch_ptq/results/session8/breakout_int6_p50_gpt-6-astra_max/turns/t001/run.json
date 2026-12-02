@@ -1,0 +1,11 @@
+{
+ "model": "gpt-6-astra",
+ "effort": "max",
+ "input": 6738,
+ "cached": 0,
+ "output": 1634,
+ "reasoning": 1044,
+ "seconds": 41.1,
+ "usd": 0.1491,
+ "tool_free": true
+}

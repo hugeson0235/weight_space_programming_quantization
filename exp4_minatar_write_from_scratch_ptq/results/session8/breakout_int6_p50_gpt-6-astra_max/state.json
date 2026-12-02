@@ -1,0 +1,13 @@
+{
+ "turn": 30,
+ "conversation_turns": 29,
+ "passes_used": 14,
+ "python_runs": 14,
+ "previous_response_id": "resp_01be46a4cbd0d691006b0f06301e8487d09b5892f3a0226369",
+ "handoffs": 0,
+ "explain_refusals": 0,
+ "pending_message": "",
+ "finished": true,
+ "target_reached": true,
+ "last_hidden_digest": "e611eb7a077b6a7b"
+}

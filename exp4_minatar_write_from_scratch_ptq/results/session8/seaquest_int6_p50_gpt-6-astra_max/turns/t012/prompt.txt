@@ -1,0 +1,6 @@
+Python run 5 of 300 (exit code 0, 0 s):
+Max H1 difference 0.0
+Max H2 difference excluding relay 0.0
+Measured relay activations normal/emergency/no-diver: [0.017492, 0.959726, 0.017492, 0.013548]
+Measured up-logit shifts: [0.0903, 4.9534, 0.0903, 0.0699]
+Set W3[26,up] = 8; all other candidate B4 weights unchanged.

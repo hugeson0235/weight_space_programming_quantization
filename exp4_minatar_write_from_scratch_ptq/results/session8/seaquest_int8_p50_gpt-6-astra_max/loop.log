@@ -1,0 +1,13 @@
+[2026-12-01T17:27:46] turn 1: python; runs 1/300, passes 0/50, in 11217 (cached 0) out 2583 | $0.24, run $0.24, 78s
+[2026-12-01T17:27:55] turn 2: forward; runs 1/300, passes 1/50, in 14588 (cached 11214) out 147 | $0.05, run $0.29, 8s
+[2026-12-01T17:28:08] turn 3: python; runs 2/300, passes 1/50, in 14863 (cached 14585) out 450 | $0.04, run $0.33, 13s
+[2026-12-01T17:28:55] turn 4: python; runs 3/300, passes 1/50, in 16785 (cached 14860) out 1710 | $0.12, run $0.45, 47s
+[2026-12-01T17:29:30] turn 5: forward; runs 3/300, passes 2/50, in 20809 (cached 16782) out 2163 | $0.17, run $0.62, 34s
+[2026-12-01T17:29:50] turn 6: python; runs 4/300, passes 2/50, in 23921 (cached 20806) out 702 | $0.09, run $0.71, 20s
+[2026-12-01T17:30:11] turn 7: python; runs 5/300, passes 2/50, in 26491 (cached 23918) out 895 | $0.09, run $0.80, 21s
+[2026-12-01T17:32:31] turn 8: python; runs 6/300, passes 2/50, in 28099 (cached 26488) out 4889 | $0.29, run $1.09, 140s
+[2026-12-01T17:32:55] [seaquest] hidden check after pass 3: 47.42 (92.4% of fp)
+[2026-12-01T17:33:01] [seaquest] checkpoint pass 3: hidden 47.42 ± 1.18 (92.4% of fp 51.34)
+[2026-12-01T17:33:01] turn 9: forward; runs 6/300, passes 3/50, in 33348 (cached 28096) out 842 | $0.12, run $1.21, 18s
+[2026-12-01T17:33:30] turn 10: final; runs 6/300, passes 3/50, in 34966 (cached 33345) out 836 | $0.09, run $1.30, 29s
+[2026-12-01T17:33:36] [seaquest] FINAL (target_reached): hidden 47.42 (92.4% of fp), 36 integers changed, $1.30

@@ -1,0 +1,15 @@
+Python run 1 of 300 (exit code 0, 0 s):
+Files: ['.run.py', 'original', 'state']
+Tensor summaries:
+W1 (600, 32) scale 0.7741935483870968 nonzero 468 range (-31, 31)
+b1 (32,) scale 0.25806451612903225 nonzero 32 range (-31, -31)
+W2 (32, 32) scale 0.7741935483870968 nonzero 53 range (0, 31)
+b2 (32,) scale 0.6967742058538622 nonzero 32 range (-31, 31)
+W3 (32, 6) scale 2.5806451612903225 nonzero 46 range (-31, 6)
+b3 (6,) scale 32.25806451612903 nonzero 4 range (-31, 1)
+Row-1 treasure integer profile: [10, 10, 21, 21, 31, 31, 31, 21, 21, 10]
+Row-1 trail integer profile: [0, -10, -10, -21, -21, -31, -21, -21, -10, -10]
+Treasure+trailing-cell coefficients, moving right: [10, 10, 11, 11, 10, 10, 0, 0, 0, 0]
+Treasure+trailing-cell coefficients, moving left: [0, 0, 0, 0, 0, 10, 10, 11, 11, 10]
+First-layer bias / W1 scale: -10.333333333333334
+Output bias integer/scale: [1, -31, 0, -31, 0, -31] 32.25806451612903

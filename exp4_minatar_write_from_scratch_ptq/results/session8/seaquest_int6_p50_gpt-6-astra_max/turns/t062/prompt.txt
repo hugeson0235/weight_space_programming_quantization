@@ -1,0 +1,4 @@
+Python run 26 of 300 (exit code 0, 0 s):
+New relay: existing oxygen detector H1[24] -> H2[26] -> up.
+Integers: W2[24,26]=3, b2[26]=2, W3[26,up]=2.
+All normal row preferences restored from K1.

@@ -1,0 +1,6 @@
+Python run 23 of 300 (exit code 0, 0 s):
+episode 0 score 51.0 length 2944 last row [2] last pUDF [0.0, 0.9996, 0.0004] last action 4
+episode 1 score 47.0 length 2822 last row [6] last pUDF [0.0002, 0.9136, 0.0862] last action 4
+episode 2 score 13.0 length 630 last row [3] last pUDF [0.0004, 0.0, 0.9996] last action 5
+episode 3 score 4.0 length 514 last row [3] last pUDF [0.0, 0.9963, 0.0037] last action 4
+Installed context-specific movement offset, strength1; no output biases changed.

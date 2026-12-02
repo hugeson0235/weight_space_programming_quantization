@@ -1,0 +1,9 @@
+{
+ "turn": 2,
+ "passes_used": 0,
+ "python_runs": 0,
+ "previous_response_id": "resp_018c81bbc38d0d83006b0e82d2fb3087d0b5e1c05abecada93",
+ "handoffs": 0,
+ "pending_message": "Your reply had 2 blocks; reply with exactly one ```python, ```games or ```positions block. Nothing was run.",
+ "finished": false
+}

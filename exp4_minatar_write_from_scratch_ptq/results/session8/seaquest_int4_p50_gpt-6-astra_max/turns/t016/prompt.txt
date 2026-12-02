@@ -1,0 +1,29 @@
+Python run 8 of 300 (exit code 0, 0 s):
+Pass 3 diver detector unit10, absent/present: [-0.999621, 0.998813]
+Pass 5 diver detector unit10, absent/present: [-0.999932, -0.516407]
+
+DS episode 0 score 2.0 length 613
+t 609 P [(1, 5), (1, 6)] div [(6, 8)] D [(2, 3), (3, 6)] G [0, 1, 5, 6, 7, 8] pUDF [1.0, 0.0, 0.0] a 2 terminal False
+t 610 P [(0, 5), (0, 6)] div [(6, 8)] D [(2, 3), (3, 6)] G [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] pUDF [0.0, 1.0, 0.0] a 4 terminal False
+t 611 P [(1, 5), (1, 6)] div [(6, 8)] D [(2, 2), (3, 6)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4 terminal False
+t 612 P [(2, 5), (2, 6)] div [(6, 7)] D [(2, 2), (3, 6)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 terminal True
+
+DS episode 1 score 4.0 length 521
+t 517 P [(4, 5), (4, 6)] div [(1, 3), (4, 8)] D [(3, 1), (3, 4), (7, 1)] G [] pUDF [0.0, 0.0, 1.0] a 5 terminal False
+t 518 P [(4, 5), (4, 6)] div [(1, 3), (4, 8)] D [(3, 1), (3, 5), (7, 1)] G [] pUDF [0.0, 0.0, 1.0] a 5 terminal False
+t 519 P [(4, 5), (4, 6)] div [(1, 3), (4, 8)] D [(3, 1), (3, 5), (7, 1)] G [] pUDF [0.0, 0.0, 1.0] a 5 terminal False
+t 520 P [(4, 5), (4, 6)] div [(1, 3), (4, 8)] D [(3, 1), (3, 5), (7, 0)] G [] pUDF [0.0, 0.0, 1.0] a 5 terminal True
+
+DS episode 2 score 1.0 length 306
+t 302 P [(4, 5), (4, 6)] div [(7, 0)] D [(5, 2), (5, 8), (8, 4)] G [0, 1, 2, 4, 5, 6, 7, 8] pUDF [0.0, 0.907, 0.093] a 4 terminal False
+t 303 P [(5, 5), (5, 6)] div [(7, 0)] D [(5, 2), (5, 8), (8, 4)] G [0, 1, 2, 4, 5, 6, 7, 8] pUDF [0.0, 0.907, 0.093] a 5 terminal False
+t 304 P [(6, 5), (6, 6)] div [(7, 0)] D [(5, 1), (5, 8), (8, 4)] G [0, 1, 2, 4, 5, 6, 7, 8] pUDF [0.0, 0.907, 0.093] a 4 terminal False
+t 305 P [(7, 5), (7, 6)] div [(7, 0)] D [(5, 1), (5, 8), (8, 5)] G [0, 1, 2, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 terminal True
+
+DS episode 3 score 17.0 length 1248
+t 1244 P [(3, 5), (3, 6)] div [] D [(2, 3), (3, 7)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 terminal False
+t 1245 P [(3, 5), (3, 6)] div [] D [(2, 3), (3, 7)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 terminal False
+t 1246 P [(3, 5), (3, 6)] div [(3, 7)] D [(2, 2), (3, 6)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 terminal False
+t 1247 P [(3, 5), (3, 6)] div [(3, 7)] D [(2, 2), (3, 6)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 terminal True
+
+New change: b1[16:24] = -3 (was -4).

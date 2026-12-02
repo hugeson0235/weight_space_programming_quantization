@@ -1,0 +1,5 @@
+The weights suggest that units 0–3 lost the position signals needed by the left/right decision circuit. Units 4 and 5 appear to retain ball-direction information, but direction alone cannot tell the paddle where to move. I’ll check whether the original network suppresses movement across several situations requiring opposite actions; that would localize the failure to the missing position comparisons.
+
+```forward
+{"mode":"read","which":"original","inputs":[{"cells":{"player":[[9,4]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,4]],"projectile":[[8,8]],"trail":[[7,9]]}},{"cells":{"player":[[9,4]],"projectile":[[7,7]],"trail":[[6,6]]}},{"cells":{"player":[[9,4]],"projectile":[[7,2]],"trail":[[6,3]]}},{"cells":{"player":[[9,4]],"projectile":[[6,6]],"trail":[[7,5]]}},{"cells":{"player":[[9,4]],"projectile":[[6,3]],"trail":[[7,4]]}},{"cells":{"player":[[9,4]],"projectile":[[3,0]],"trail":[[3,0]]}},{"cells":{"player":[[9,4]],"projectile":[[3,9]],"trail":[[3,9]]}}]}
+```

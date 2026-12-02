@@ -1,0 +1,9 @@
+Python run 1 of 300 (exit code 0, 0 s):
+W1 shape (600, 32) scale 3.4285714285714284 nonzero 418
+b1 shape (32,) scale 1.1428571428571428 nonzero 32
+W2 shape (32, 32) scale 3.4285714285714284 nonzero 29
+b2 shape (32,) scale 3.085714340209961 nonzero 32
+W3 shape (32, 6) scale 11.428571428571429 nonzero 46
+b3 shape (6,) scale 142.85714285714286 nonzero 3
+W2 outgoing nonzeros by first-layer group: [0, 0, 0, 29]
+Constant second-layer units: [0, 1, 2]

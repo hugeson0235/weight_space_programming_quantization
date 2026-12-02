@@ -1,0 +1,135 @@
+{
+ "id": "resp_0137150e831ae0f5006b0f0f3527c087d09de08aa1020c6522",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796149045.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_0137150e831ae0f5006b0f0f36a8cc87d0805ec1949deaf65d",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDw86zovIdwcRTOm8OismBFIgYb4CpRSOIySeDhTLo_XJ7uLZCxapr_bgOII7d8M7MlfyHbuMtsa1sWEA-fEJ52uhdTIdVBbwlKiBAd7knma5TaZHT3RClrFqqhode3bf824-60NgETiHIQk-feZfTCLAsO7VPT9ggNQ-ym8jPWArOuKCLLg3Jnt_4uosG1737wZblqZLNiH13pG7hkCVX_UfVciAOTq0FwTLdrrcM_o3jskfA43wRLX8zm04MmzBqKUNCBIhRBGscXvRiv6CCgV0s6MQvnHw6ZJbqYBagjP52Br02h6tWSg4qk-jl1h-plKK8_6OSZ-TiVLPttRvrVTM4A7IvKXSAw40_3jC9EkooU028UiXdgU-5lz_7hHKJpXg6FvFh5BCIi4dItetvMhb4DbiZ3DfIWZWW0ys6LVLxL_BdSSaQpdpZR7kIi5wvplYGxSzSh3BDbWJ9yX_BrLrBn5jb1BecK4zKEH6ePq0iqyOAiPhuEibRXSCAZmQxJhCDt_PArZaGUe5FpeezH3hWwcctjJ58GnpBrZx1l_bTT2PD_A9D3AUFIdEyiIXIBAMuHdoylKjeWETjLKWfSsgm2m51WWTSZUBcTGa0blWRocuxB5VrGBCVwMwYi6xPvpvS0Q5ULyWRZnqyVy3hYZXlRqcEleolkUcZDq4WuKsf6ewfcEbwR7C0k23wjSbAxEc-lHx0TeaPmd-v11X3alNsNyz756iaiCTxBANORzbh857cXmOyKqybk6R5x9zc-EhTFH-1L96rokHvcJPOV-enuYjHVXw18USCUJ-U0idvyWea3nAwFvBpsto_BYwLWvFy-B26X4Vxf_TmKElB9adYiMbvXxTuLkPVejy0dPzkrYhaAZKKc0CjCKHKzyqM00KLESxKvaUo7plG5TG01-pH9q887pCE8gAql8Yfoe2HfDURbbihlzN0yMpiDQ3H3rtZlyowlTzfS_Pqk07OGHc8S-Fpz9AWxmGP_9n6ZopaAsAydBZL4xzjyhf0uxvoLFz25d1sJ51UydwRZSwR13mhNFab5L-T7ID7RlO8ylOdeSbDbFmZ3hl2WPetDXEFPR3Ijxjd2vCKC5zNP-OWMwO9d444L016vkhJV_rvXgi1Vdb6nsKQyZeS4XYe4oikgrghLV0IHDmKG55hrYBQTgNsXD3-YQfF94lN2nuLdjsN1r5fdWJafcyZpk32uqT1u2iZBYo9AHKzttYFLY-zhoOFTR7G9zSi2ekt3vOHNxsggSF5DhJFuHxSo-VGjI03Qpf5qvSpNrlVhr8H3ftE3a1x6JXiP113eqvYjiYkNM0Hg8EQzHeuggmjKJyiAaDsryfMOn_R--_2qZ4Mv9Dmj4yeUVoDIMkQir-q7uoannzUnckU1rRFtF9NvJYQnv41Hh23365oWVWJwq4rw87-p5TIGJpi3IAWEWJY7F4Tdl4khgObF8imLimbjbk1fzshjUA7npEkhHHoi8zTdrJIACRoxgqMJxW7oteFuLkjM5ROIEy0Bn_xgwzn3KuF3P_7OQFi-Db93kbDl4HKKZGdMHmND108bCmkXCg-Jc2UjEDDwefke42eIYjlAyHOvfrry_yZNoz74Rhmn1hYmsMGZPX-1OzuWclcLmC0jELYjE8esW5k_z0Io76h1D7R6IdDI4vZy8V3tMt7Az_J25sLzdsPVRikbElsIXr0SHU4005ChYzt2RjZnVyWjnEoD3Zg0G4KTWyw0QmUn4TZWjlOkcKflAEeKkDJZiaKFihhneegJFYpimTnWy1io6GeDJ1sBpEVWG9Avjt2LpinMTsh18XISaR9uyvwkG58_uXqHzlqR1bdV2hq6U6_-7t9rmiRbxIeHsoifC7_Txm3qoyraGpoaKGzX2wrcHHQbBLuMP-BRrOfRtRHs4UVinO-WgeIjaFF9CdQ-4_jpxTtEUlPmVyvo7INm9yA8xnNfXuktiwYxESIiv-gYpeBaEiBxU1oA0SktO3ofgJ5vCGzDtDfbXD0u6pvMIbzSC7PBOLTtiteg8QI9kzZcYx49zqy8ihU_8BijlNV2cbCnrh7mDzN6oW4bR7PaOIuMdxPJGhyG6fQLIVyj1fk_ec_-1lWegK_j2fv2PA1JK28ttupVeNxFf2GDLfnQLXjsQMSSw0ktPhRdo5c5Wtm67D1pC2ePSU0O7a3UrET-ECKB5lnhR3LjQNqvs3jBUPHptxlcBB_wiyyrtZSMr8UeklH8D-xYy9vTPumAHqSiwic_XLu4vgV778TmvMYGLcud429H715QiSBGSg6FXgxYXQkukF-JM3rgLVHRXRn3dUDcHnZ9BV6PJX0Vhc3lsjSzhAVYqJMV5Z8l2vVJSPtAMsbTbxmuZqPEe7U9MyMgYsrBjx-RjXyewORRBSAyil2NdP5i67r957rcuBQj-uJ-pyQ3Pp8RPXbI5kJMKANrqs9n9vIL-BxiU0yyGQCGy2pdRyYUikn_IZ4aeQM72582bXbh94vIcvV77FaXDkf6vU6vSG9hMNNUNgZKP6o94gFV_o--MpSPjw5wlJ96yp2EER-R2wryLsaSkle5xHe_y_yK1co_2RCVtXLq0xSOMGsIYSbS1AOZF4CVgCLYIncZujfany9fkroQ_qM0N5NkSpRCOdSR3_6aAWOgBc-QYBIuTBHZ4mBdH6KMw-wCtXMg130n0Z-H7VyjVDAlMIWslh6buM7webQQskLu2ZlWkiQsD6FCjgl5By5ig3oDO2wqPmxAcLIiE8lRfupN0ObOq0FUVLDVnCUQWWyLk4mf91VUb5I0LmgtwIV3G8yM0sEYhREs-aXipSScHiy4q8CfXSrlC8qIS4SPZw_8dY9mRkX_dWfTOUivO44nIO5PId6IEjFtjco4dLHyxWakmqFC3Nf7kBd2pIq0jr0WpP3WzHBPGUJofU4JymFfEDn0xAxflSpnHxIAmXrRZB6REc2K99URi2SsYHkVFNXXmT28KqEIG6vS5TvZ72z-xxmFYVNp05e5USvhUw2-ZoO1Z97GKJU6T2KGwB1rNB_9Dg2Y_pRG4kugdZ90y42IKUmmdjc9YUw4OQGwRm6xRORCZJdcaSlxKP3x577jX50scczxFF7RThzu405DJw6OlTvDwIoZrCERg7zdPUWCqL9IFOL3vI9DIC_REh-oplT07RbJUCJl2qASlN4PcPzhoVGs-GIFfvBh_zkmI5iGyUXyrb1kdTax6-5mdvnwCGsKVxtR3UKc4gVw_uUYR7LEda9K511ZWCRrVJoQKoUtaiGqjoobEs9PtZoJM7dLDTyXuXbxjWC5gJdLVQ3jZVGbVlkzOEAEEe7ZzqT9MXueaaiCOk4xFO0tfOCTErEIhE0ixYBpNbcAem2hQLgFuskXjFFZlB-hUxXpND7p-qXikVTr5RuauLxHEj1OKJrL9ZgLUpyuRHbzXLPeCrSBtTCwiZdC-Zpam5AB4byNTXeHgFGx1y9u6Cxi03EHC-L0SVRvQ5mZpzWW5eoNoEMgSG-suoBp0ReLmP_lYK7dKr4Fh7wnz70kG9fU-92uFx5loU3b_ER0I21_4WWpcdznhyEPk_JhZyUYM5Q3pcGQbdECUP3It4U1NjMNa4cgc-aDtN-VX70z3RSP7pwHNOfFN0GfTCIbcv299AZYyKmMF3ycinTDG6A6RCKCpqZDM2_vgixgPZoEvPBJxpgjZbIwv_Mlnsa6UDT9MahZh3ryebRVU-fQ5375UxDImLXjmQIdNdT5_nMvEeUmu_j5bot3Wb0Ce3n10cBP8_3W5IpwGESLz20rDZOnKN48VditObxH08ZnfWqtH9NUAvj5rAPf9mocp7cQROZVbYSStT_RymQ2IYUS7LW0Ltn28vFmeinDQ08oIN7Ighd29J3s1vYEuOO3WhMXy62hDWPIw33a4oA0_LyTurvTx7Ts9z5g-9E0pQESBEFI96pPEIW_h7myU3MZTN1s4gsmolJvukcEEpsuxGRv4VZQZjPe3quEgDvvqiKLV4IKaOyqpEPceXSWwuWGHD1wnxGEtpZYTsxNUkd4t5LyegiI7gLVL1GUHboG3rnfnZFxp_2N0KGsthGIimGCrmmXHOyKHUAOyZNeuMOX06ZzdmJ56zi5eqIpd2w0Lfc_O09dJ6RKnL_-igWwPaBiKh7BegIbM5bJpOeFXWAAjZq6jnVJtmlysx4JwESv0k6Y3FSrB8JacmPWUKVWmeODt-vRe2Jd2oX-lPmAOfDsRTS5kmyyMbfG2pRHyBd3qEwsT8sWZXdl77Kfp6LGUnfi6H902lHByppADt0LYW0pQXU0WDg3d1jP4nJ_FmVes1Gvdq0exRyOIg0a8IViLruR1MwhQwN61CRIigM8TD92LAnKf4XayS6JbGbJ0_rvCYGpmmhZPJKluXpgHrrDzUP3dwpi0ZLyA_ghwoyBWEkVGa5rWtzg-pQYN9urYXG5bz6Avy73Y3BaiXmZbmBGuno1T3TgVRAW6-JUcRWk6DnQJfAyiK-cW7NQI6J_P2VjMu5C1hPlVU8YYl3FdQx2NuqyeAD1wnf_6WRNYDUDXL7coQYTVtwHI0t7WJwWrP6ZMoqE53qi7OXwq_g2bQMPvZyvbRiNgMnli60KTkxAYS8tEjefUSfvfEyH6lM3Hl_fJpBjBNclOdTMS4fb4JFFfF-G04Djfe3rtaYY8XyeuNhDyb7_EdsTRMHMhbpDwbzMezwbh7gPmJLqiW7GBYOUNdRJ9xStFgO3QL1nbrAIerei3Gwg3vulzbI3QFvQCjA8jeoARZHJSuwqCFfybKXuZkqu3bjvIhpsyTAHyg7Lslva2eNi0ToXxKQP_Ur1qZwcHrVNa7QmZlCNiNsdCzcQfCY48cGQUD8JMABgNjyWoc0RjO_sqY9n4RuLVTL6Zc8m2XhZ0FMISV-lYTYRBd0ieuOyqIvpfQHlg-unFtCBQaW7UTF_bOV4azyPHc3Oq1hPAy3j_-5zqyKqLRdJJde3OyjaddpTXjq_Yl6AHt6wBsC0K11bOz3fE_ICfDwSEp2vEJanXfIpdZsZ0eKbDlxjNb65eFh4FM5hB3O5onnY0KugoSBznTmDpbH91iPQTyKLTG48kqS6j9SANItPkZBpJH6fA=",
+   "status": null
+  },
+  {
+   "id": "msg_0137150e831ae0f5006b0f0f3aa92087d0b613b0ce18aa4585",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The doubled offset preserved reliable emergency escape and safe surface waiting, but reduced ordinary pursuit to 17\u201318% per step. Urgent ascent also fell from 99.1% to 94.1%, so there is a real risk of missing divers or surfacing too slowly. I\u2019ll measure it once to settle that tradeoff. Unless the episode results show a clear benefit, I\u2019ll return to the less suppressive checkpoint.\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "commentary"
+  },
+  {
+   "id": "msg_0137150e831ae0f5006b0f0f3d002c87d090576d4d9e66c51a",
+   "content": [
+    {
+     "annotations": [],
+     "text": "```forward\n{\"mode\":\"play\",\"which\":\"both\",\"episodes\":128}\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796149053.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_0137150e831ae0f5006b0f0f1a956087d0b58de8aeb9f0865c",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 63408,
+  "input_tokens_details": {
+   "cache_write_tokens": 1510,
+   "cached_tokens": 61895,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 1510
+   }
+  },
+  "output_tokens": 218,
+  "output_tokens_details": {
+   "reasoning_tokens": 100
+  },
+  "total_tokens": 63626
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

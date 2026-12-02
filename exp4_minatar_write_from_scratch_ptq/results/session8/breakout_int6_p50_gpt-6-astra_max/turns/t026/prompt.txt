@@ -1,0 +1,11 @@
+Forward pass 12 of 50 used.
+read pass 12: 8 inputs. Top 3 actions (probability):
+  0: edited: left 1.000, no-op 0.000, right 0.000
+  1: edited: right 1.000, no-op 0.000, left 0.000
+  2: edited: no-op 1.000, left 0.000, right 0.000
+  3: edited: no-op 1.000, left 0.000, right 0.000
+  4: edited: no-op 1.000, left 0.000, right 0.000
+  5: edited: no-op 1.000, left 0.000, right 0.000
+  6: edited: no-op 1.000, left 0.000, right 0.000
+  7: edited: no-op 1.000, left 0.000, right 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_12/read.json.

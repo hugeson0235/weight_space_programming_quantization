@@ -1,0 +1,4 @@
+Python run 14 of 300 (exit code 0, 0 s):
+Changed W1 entries versus C: 214
+Changed W2 entries versus C: 4
+Ascent units preserved: True

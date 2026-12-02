@@ -1,0 +1,21 @@
+Forward pass 3 of 50 used.
+read pass 3: 18 inputs. Top 3 actions (probability):
+  0: original: down 0.506, no-op 0.248, up 0.246 | edited: down 0.506, no-op 0.247, up 0.246
+  1: original: down 1.000, no-op 0.000, up 0.000 | edited: down 1.000, no-op 0.000, up 0.000
+  2: original: up 1.000, no-op 0.000, down 0.000 | edited: up 1.000, no-op 0.000, down 0.000
+  3: original: up 0.999, no-op 0.001, down 0.000 | edited: up 0.999, no-op 0.001, down 0.000
+  4: original: up 0.924, no-op 0.063, down 0.013 | edited: up 0.910, no-op 0.062, down 0.028
+  5: original: down 0.627, no-op 0.373, up 0.000 | edited: down 0.644, no-op 0.356, up 0.000
+  6: original: down 0.671, no-op 0.329, up 0.000 | edited: down 0.672, no-op 0.328, up 0.000
+  7: original: down 0.506, no-op 0.248, up 0.246 | edited: down 0.506, no-op 0.247, up 0.246
+  8: original: down 0.673, up 0.327, no-op 0.000 | edited: down 0.673, up 0.327, no-op 0.000
+  9: original: down 0.673, up 0.327, no-op 0.000 | edited: down 0.673, up 0.327, no-op 0.000
+  10: original: down 0.627, no-op 0.373, up 0.000 | edited: down 0.644, no-op 0.356, up 0.000
+  11: original: down 0.603, no-op 0.397, up 0.000 | edited: down 0.620, no-op 0.380, up 0.000
+  12: original: no-op 1.000, down 0.000, up 0.000 | edited: no-op 1.000, down 0.000, up 0.000
+  13: original: up 0.548, down 0.294, no-op 0.157 | edited: up 0.761, down 0.152, no-op 0.087
+  14: original: up 0.865, down 0.084, no-op 0.050 | edited: up 0.944, down 0.034, no-op 0.022
+  15: original: no-op 0.501, up 0.499, down 0.000 | edited: no-op 0.501, up 0.499, down 0.000
+  16: original: no-op 0.501, up 0.499, down 0.000 | edited: no-op 0.501, up 0.499, down 0.000
+  17: original: down 0.671, no-op 0.329, up 0.000 | edited: down 0.672, no-op 0.328, up 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_3/read.json.

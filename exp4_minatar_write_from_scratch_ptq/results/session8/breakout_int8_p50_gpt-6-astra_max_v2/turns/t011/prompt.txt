@@ -1,0 +1,3 @@
+Python run 5 of 300 (exit code 0, 0 s):
+Strength 4: largest h2 movement activation: -0.9999715984659255
+Applied comparator strength 6; direction gates remain 24.

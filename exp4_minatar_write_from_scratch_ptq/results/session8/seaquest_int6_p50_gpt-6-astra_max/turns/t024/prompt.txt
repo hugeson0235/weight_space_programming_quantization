@@ -1,0 +1,4 @@
+Python run 10 of 300 (exit code 0, 0 s):
+Changed W3 entries: [(0, 5, 24), (7, 5, 24), (16, 4, 24), (23, 4, 24)]
+Fire and down row-weight sums: 240.0 240.0
+Original sums: 237.41935483870967

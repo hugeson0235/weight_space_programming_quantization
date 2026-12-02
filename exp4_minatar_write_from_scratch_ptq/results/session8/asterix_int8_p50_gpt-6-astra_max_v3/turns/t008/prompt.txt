@@ -1,0 +1,6 @@
+Python run 4 of 300 (exit code 0, 0 s):
+Read-file structure: dict ['inputs', 'original']
+inputs list length=37
+original dict ['logits', 'probs', 'h1', 'h2']
+Changed W1 entries: 2
+Boundary player coefficients: original 37 -> trial 31

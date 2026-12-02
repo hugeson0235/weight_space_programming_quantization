@@ -1,0 +1,5 @@
+Python run 8 of 300 (exit code 0, 0 s):
+guard6 guard connections 13 total edited integers 26 max neutral encoding residual 0.000741
+guard8 guard connections 13 total edited integers 26 max neutral encoding residual 0.001482
+guard12 guard connections 13 total edited integers 39 max neutral encoding residual 0.000347
+Guard locations (h1 input,h2 unit,player row): [(16, 9, 3), (17, 10, 4), (17, 16, 0), (18, 11, 5), (18, 17, 1), (19, 12, 6), (19, 18, 2), (20, 13, 7), (20, 19, 3), (21, 14, 8), (21, 20, 4), (22, 21, 5), (23, 22, 6)]

@@ -1,0 +1,3 @@
+Python run 10 of 300 (exit code 0, 0 s):
+Restored left-feature/fire-gate pairs: [(25, 1), (26, 2), (27, 3), (28, 4), (29, 5), (30, 6), (31, 7)]
+Changed entries vs original: {'W1': 140, 'b1': 15, 'W2': 85, 'b2': 1, 'W3': 2, 'b3': 0}

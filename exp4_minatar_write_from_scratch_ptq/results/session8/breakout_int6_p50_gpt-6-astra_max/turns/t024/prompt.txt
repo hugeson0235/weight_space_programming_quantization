@@ -1,0 +1,76 @@
+Python run 12 of 300 (exit code 0, 0 s):
+episode 0 score 457.0 length 5816
+t 5800 P 8 B (3, 4) T (3, 3) a 3 r 0.0 end False
+t 5801 P 9 B (4, 5) T (3, 4) a 0 r 0.0 end False
+t 5802 P 9 B (5, 6) T (4, 5) a 0 r 0.0 end False
+t 5803 P 9 B (6, 7) T (5, 6) a 0 r 0.0 end False
+t 5804 P 9 B (7, 8) T (6, 7) a 0 r 0.0 end False
+t 5805 P 9 B (8, 9) T (7, 8) a 0 r 0.0 end False
+t 5806 P 9 B (8, 9) T (8, 9) a 1 r 0.0 end False
+t 5807 P 9 B (7, 8) T (8, 9) a 1 r 0.0 end False
+t 5808 P 9 B (6, 7) T (7, 8) a 1 r 0.0 end False
+t 5809 P 8 B (5, 6) T (6, 7) a 1 r 0.0 end False
+t 5810 P 7 B (4, 5) T (5, 6) a 1 r 1.0 end False
+t 5811 P 6 B (4, 4) T (4, 5) a 1 r 0.0 end False
+t 5812 P 5 B (5, 3) T (4, 4) a 1 r 0.0 end False
+t 5813 P 4 B (6, 2) T (5, 3) a 1 r 0.0 end False
+t 5814 P 3 B (7, 1) T (6, 2) a 1 r 0.0 end False
+t 5815 P 2 B (8, 0) T (7, 1) a 1 r 0.0 end True
+
+episode 1 score 230.0 length 2748
+t 2732 P 5 B (5, 2) T (4, 1) a 0 r 0.0 end False
+t 2733 P 5 B (6, 3) T (5, 2) a 0 r 0.0 end False
+t 2734 P 5 B (7, 4) T (6, 3) a 0 r 0.0 end False
+t 2735 P 5 B (8, 5) T (7, 4) a 0 r 0.0 end False
+t 2736 P 5 B (8, 6) T (8, 5) a 1 r 0.0 end False
+t 2737 P 5 B (7, 7) T (8, 6) a 1 r 0.0 end False
+t 2738 P 4 B (6, 8) T (7, 7) a 0 r 0.0 end False
+t 2739 P 4 B (5, 9) T (6, 8) a 0 r 0.0 end False
+t 2740 P 4 B (4, 9) T (5, 9) a 0 r 0.0 end False
+t 2741 P 4 B (3, 8) T (4, 9) a 1 r 1.0 end False
+t 2742 P 3 B (3, 7) T (3, 8) a 1 r 0.0 end False
+t 2743 P 2 B (4, 6) T (3, 7) a 0 r 0.0 end False
+t 2744 P 1 B (5, 5) T (4, 6) a 3 r 0.0 end False
+t 2745 P 0 B (6, 4) T (5, 5) a 3 r 0.0 end False
+t 2746 P 1 B (7, 3) T (6, 4) a 3 r 0.0 end False
+t 2747 P 2 B (8, 2) T (7, 3) a 0 r 0.0 end True
+
+episode 2 score 806.0 length 10000
+t 9984 P 4 B (8, 5) T (8, 4) a 3 r 0.0 end False
+t 9985 P 4 B (7, 6) T (8, 5) a 3 r 0.0 end False
+t 9986 P 5 B (6, 7) T (7, 6) a 0 r 0.0 end False
+t 9987 P 6 B (5, 8) T (6, 7) a 1 r 0.0 end False
+t 9988 P 5 B (4, 9) T (5, 8) a 0 r 0.0 end False
+t 9989 P 5 B (3, 9) T (4, 9) a 1 r 0.0 end False
+t 9990 P 4 B (2, 8) T (3, 9) a 1 r 1.0 end False
+t 9991 P 3 B (2, 7) T (2, 8) a 1 r 0.0 end False
+t 9992 P 2 B (3, 6) T (2, 7) a 1 r 0.0 end False
+t 9993 P 1 B (4, 5) T (3, 6) a 0 r 0.0 end False
+t 9994 P 1 B (5, 4) T (4, 5) a 0 r 0.0 end False
+t 9995 P 1 B (6, 3) T (5, 4) a 0 r 0.0 end False
+t 9996 P 1 B (7, 2) T (6, 3) a 0 r 0.0 end False
+t 9997 P 1 B (8, 1) T (7, 2) a 0 r 0.0 end False
+t 9998 P 1 B (8, 0) T (8, 1) a 3 r 0.0 end False
+t 9999 P 2 B (7, 0) T (8, 0) a 3 r 0.0 end False
+
+episode 3 score 813.0 length 10000
+t 9984 P 5 B (6, 0) T (7, 1) a 3 r 0.0 end False
+t 9985 P 6 B (5, 0) T (6, 0) a 0 r 0.0 end False
+t 9986 P 6 B (4, 1) T (5, 0) a 0 r 1.0 end False
+t 9987 P 6 B (4, 2) T (4, 1) a 0 r 0.0 end False
+t 9988 P 6 B (5, 3) T (4, 2) a 0 r 0.0 end False
+t 9989 P 6 B (6, 4) T (5, 3) a 0 r 0.0 end False
+t 9990 P 6 B (7, 5) T (6, 4) a 0 r 0.0 end False
+t 9991 P 6 B (8, 6) T (7, 5) a 0 r 0.0 end False
+t 9992 P 6 B (8, 7) T (8, 6) a 1 r 0.0 end False
+t 9993 P 5 B (7, 8) T (8, 7) a 1 r 0.0 end False
+t 9994 P 4 B (6, 9) T (7, 8) a 1 r 0.0 end False
+t 9995 P 3 B (5, 9) T (6, 9) a 0 r 0.0 end False
+t 9996 P 3 B (4, 8) T (5, 9) a 0 r 0.0 end False
+t 9997 P 3 B (3, 7) T (4, 8) a 1 r 1.0 end False
+t 9998 P 2 B (3, 6) T (3, 7) a 1 r 0.0 end False
+t 9999 P 1 B (4, 5) T (3, 6) a 0 r 0.0 end False
+
+Score quantiles: [19.0, 108.7, 199.0, 503.5, 806.0, 834.0, 834.0]
+Finished under 100 steps: 0
+Exact edited entries by tensor: {'W1': 396, 'b1': 0, 'W2': 8, 'b2': 0, 'W3': 0, 'b3': 0}

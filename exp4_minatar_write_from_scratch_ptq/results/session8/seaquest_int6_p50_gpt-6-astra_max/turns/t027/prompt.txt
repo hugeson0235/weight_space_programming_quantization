@@ -1,0 +1,2 @@
+Python run 11 of 300 (exit code 0, 0 s):
+E3 W3 output-sum changes: {'fire_sum': 241.29032258064515, 'down_sum': 241.29032258064515}

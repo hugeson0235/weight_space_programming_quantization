@@ -1,0 +1,135 @@
+{
+ "id": "resp_0137150e831ae0f5006b0f1270d9c487d0a5e3b9c3c54c3bbc",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796149873.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_0137150e831ae0f5006b0f1274987087d094c523ce8dba3d92",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDxJ1Jl4cZGWtmmniN_CUJLrKFEqEU-3bc3_nzEhzOhZ7vFjCTJWFaCCxld6LQjemp-b_euIxRuzziygvGk9dGBMPf-Pd2kLcROa3JiQyjAB3TUyzN4ixMXNlRpOHHAXIqY_AIGn_NqYnn8IYQk7slsgkSag84nJxEuLsH51cbGVdMXImsIXSYGNCBjRK3rILA3ivSk_88FRgEs8tqlwgw0SwzhPg7Chyw28efYCPvSaclM2qXJRNbio4vNOd_Yl0PHaJoHKhT-wowditJkbEFgVE4Wyw67aoGamIJkSKxmOEUY6gyQUN_Vxz9UiQ-oIChSgnQeUfFW0dtQpPh3k2cPigUGTdPUbCHe64Wi2rnA2ni-GMAeYl6QgqSZxB_XSD_xxbn5Yk4zmHSYDF7CbaYcqyIVBlIg30BgdoHg_OBKAQ3gS6ScD32T_0abmH21LJaSwZ6vEj1auopXhSKjk95jTWg9vtpArpC57wYWkSz0z8ghELrQ_Z5nLV3cM068jX076e3AFTuO4AM-aIf-B_kKShNUO3-6aPz_1JQb1X0-DDE9dREHQLJlxvfbfxOf9o-OKQi-M86uo3RddEaxalYIp7G0HgxMnzxcHIXNqCNmhaupCJbUAm_jl97bD_uhjmf9Z7Qwebdy8LDzEJgk4f6mkx9L8DA3Lm13K2GTGGpzQziCmLvJ5ttDJ7lpvCSD9tG0Yd3eyat2q8uyzsd0FjIS4kvzOwRfMD7-jZ6jo5MWZFwwOg0IX8clR9G7H5koSpkOxr0ckyA0PW7iD7csY7yYlUN9kV4Pk1NHcjfJpd_ayNOP0XfMMwmJhsrk7k88XVnYWzMB9A8zsyJOaz9OIQwBp3Vagm1I2ouDoH0etuByGWzgQMRHZL-ISt3N5TRzSIKI3UehoFrTYwfEzjmD34fSymhLmL-iARqybBxyXThcrN8tjq6Ci2pgyHFCV22o3S65K6XB2g3fPTTxWEKDWr_AqRIyALCThKHHLVF7fSQ47sBnW1OFYbd6R5UOvsQPZ4KyHecbUPQO3cBmMwkq35hRXKyD41GODdaLHMtZiOezEsMWyB6yUvXE4_D08lj1bnkZH5aESh2-uJfNzP472LcVZ0Uv-aShyZM8fAXpHYj24zZZxdy41bOzDaMzUGlgC2DpPczoMkTjUAyMIIF7_pnSrx78MnieE6IcpniD4N9itv08AvYInYCpAZLjs6XF4lUKEuBcXuLAV0JUThdjyXmm2r9ee0X40jX-Ym3_N523_7GSUQrU9CzdqQiwkjaiGXrTTNgBzvAmlGL9nx4DoywwpBEeQtHYkt1JmNUUf5eCn1bwWPFpneo99bVNzCVH9jxEMFHrkiDmeZm2bh-BHDsYxxyZTdeAKE6SBwBBTqUvCzt5o1ZtDWhGYeQdA6jg9EDNwWSxaHMkgTUtcjzSXid5an6vKi_zXqeHFVD4Qqfnprx7U7IKJQw-XJyllFImHhhoGSg4Q7yYL1x2rS2qaeJUuQx_EWpFjpUd9eo1L-sQp5RNFnYKEo6xjLxT2D9r4LmwFB121f14BIWeuiooQV_JYTokRfXvboMQip-L2EVzP_hE0ZzntYrD4FQkHlRHV5lAN2oNVaDQfQR1c_cSnJV0C-bvc2q6LeEPtSOX8ulOeuvwoBkT7nhs8oQgPD8W9e9FpYy0uw0XVah3HFCa0V4xh_o75fKXOENRb0a2LwoHwrAkTnNWZBeesVcquGtHR5nZ8YSgneQ3K4QBcCxPXcVYUsJIjQlKnAsgH-P2cbCUxMXcERI1lLq3J9bHt01Mx06RMMm-OTDFhCrvLp6IHKzX5kmODZwKDYbzhqTjFBg25vJVvTohAjMjeDE3mcb6Fwgro7emsGntoSSkoG-z81QshqhCzL7_72kdbxRp4vJv45Ir-LJjUYnRbiWIU0R0nXXqcygZrT9wy4mg7Q2B44r51zQfTBW-Htp_qeVbzTtPNWwNqAsX0H_Yvc8qVNMh1Nxfm2zbdGWLqzBqPES1yO-RH_JCyjCNYGJRUVcfX15HGs6rIc9mU0dNm1b_cWG8tfoyFuCPSlxhNMu9exfCGzDx_hL7fPnZtntZo5nqLF9WdveBSeyxowklH5ChIcY2kQUUH83g6yyVRXZuZFs33hBtMkXQ5qU_UVqhAbVsROinta8Twat9ToPD9cOkX6DoEqNLjbHImMtqzfN_cHdGrO0RpkzqP3fGG4KoCp_Th4i8OGHDArs4FYrOHFDk9GWpWXd3DCgcMcj8GKu9GAzoiS7kIfXfjBjZPkEU6PNJXy-u2nCoZd7Ze1gYctP3auw0r6-A6rBGrMnW6HdtIQPjZw2WoldKlgAO51UOT2N0br9wtiEzBsOcDwRZvf0HzSeI5gl37pMck-GfaIKgVn8H1TRCBBDhad61aH06Zf7Bor-CuLn6PEu5gHhnYvAk7Qtp6c2fBF8D81xd2EWZ2tnpWpedQOKI0K6kQwSdaZvvGHy4SNBzGCnxx_88bh7UlqcV4XBEX-GAY73tf5z68vVezMiajTHzOlPwdsrSfpMG50DtCA19CKClr5CPqgzAohDiFL3-WL-K9yOOKEKnNTk0RZG6lYGWJshkHuGl_54rO4ephCuvk-XXw-MQUVqUL263uZhu0CQ8L_PT8BALI3asfvuefeOg8GQDCqJT-6sR7NuSJGje_iFxwArh9P8UZlEfyAHKF5xXWP9LlU_oV6RY-LvXPWRMYHRuQtdKN5gF-yTfG0I_38MTKIrbfLxSsIQyukXHhh2db_5V9AXM6B8xTksiLbBPe1rqdyIqKCJVMcnLHaMbHTtd9YhXj9amn0-mfGLMq67F9f4nwqCMXbYp4fQmMYL42lEDdyG_CtUD4hszQWzHRKOX9VvjKxnBfDsDO83vtFTX5mmKUK5bOsJqXLzrkTvACLZ1B0m6Yu4a1PCnkV83Q3oRFjb0-wrSEI9wP5yaJMSW7boiNu74muH-sEuBrHYC1KNyW2Pu4S_4-33GwCR20KrrQOQ8Bmgh5DY6F-b3P0mCozH5qyFElW2zSeSJFFI-_I3gor2mP-IQpTDq6RTVX4mcOS5qSng4pJP4prvsT5Lsu9Y-QE9g3SSQgtYrbmGwtJZ3JMQnKUJ76YYcy6f_2RRCTduTWy-ocz46qmwvW0E-0uAbRy0aKs0_S7JCQbK8xRBMZD8yChZfCMbB-mTaL4QZvG51JKRCta-y52plm3KMoDImAotFIjz0qszxgL-viUwYO8BgWBc7oKz8wBCpQF_fgFAaG0qAQR8s0LJUuHnVchkJigv1m-5-s9uDqbsDg8SyjC-jKKZKU8M59PNseMpWPs0hWbTeqi5XnDCuIrgirN322I5u0WT2JRRs6f9IZtHYgZyji8wbznt-aQ_Bo8MP9nkcZlm4ZTneoNxPJzwsEDWs2aWPkeJu_k1hSogd7gBmSZDpCgeXIjILcJAtJSrDIgUjQyWxdmpMH72UUV8fzupmC7gcUeHRg4C3c3IJteb8n3EDaMSXU6g1XAJNMCiRHn0dzBk4a6iyPzWHYhZ9cW2X7KceGdoRpusuRTIaZZxSC82nWOyH8i76YaVXyp7pRRuMvoEQD4zgZLCvwwcqGdH2Gz4CysN5H9VMndviRNd30vKKIYBrp9e2cYG1c7bXrIQT-qdKgKXtubNLaCCnfQ6yBj86cJZcnhLMltJU7-ZWkWF2FyhoCEtSqRFbylkHuQUmrwtVuxqz8nDx3FHJi86hqoC8FmSH_hUJXWGECiivIca7pjir18wOHice9FtYdQkdxTtTDYLpXWNkKYEoXO4k6haEyvzkGj6L0R6-03D4de3WD9Yg0I467C6nJmyOo_5DjOznkZyvyOIRDa9pb4S4A2f3iDE_BG9stHItzzhf62-qHMeVbe3CRpsDhOtGstZ_k-mel3wN7X9tJQJ7tajHxxTA_2AnyaN0b-ucCXrCvy4gdAsuQee_Lr4VgeSYmjypgekuP6_FGurMdPqLiWJazl4AJ-mJA5rfBin0Oqz3AMUuwsfhyny8zzoIa9KGA-T47-AMTcbnpxzCXOmmB0iZwAK9F1dLojpTyvJ2dQhqikTd8nuIqoAcYBlDI=",
+   "status": null
+  },
+  {
+   "id": "msg_0137150e831ae0f5006b0f1274d3b487d0864254aedf9b3c77",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The combination passes the main controls: it blocks the masked destination threat, retains reliable left-side firing, and chooses the safer route in both mirrored escape tests. Ordinary pursuit remains moderate, around 59\u201361%. The two-current-diver oxygen failure remains, and the row-3 probes still show strong attraction toward row-2 divers. I\u2019ll measure the combination now, then decide whether to extend the near-surface inhibition on this candidate or on the simpler unmasking checkpoint.\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "commentary"
+  },
+  {
+   "id": "msg_0137150e831ae0f5006b0f1276da7887d0bf65c0d887345ab3",
+   "content": [
+    {
+     "annotations": [],
+     "text": "```forward\n{\"mode\":\"play\",\"which\":\"both\",\"episodes\":128}\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796149879.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_0137150e831ae0f5006b0f1210509487d08065c56186f5fa37",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 98466,
+  "input_tokens_details": {
+   "cache_write_tokens": 4034,
+   "cached_tokens": 94429,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 4034
+   }
+  },
+  "output_tokens": 138,
+  "output_tokens_details": {
+   "reasoning_tokens": 11
+  },
+  "total_tokens": 98604
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

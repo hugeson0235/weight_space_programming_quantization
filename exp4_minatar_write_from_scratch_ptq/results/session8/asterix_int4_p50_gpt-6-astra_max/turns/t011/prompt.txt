@@ -1,0 +1,6 @@
+Python run 4 of 300 (exit code 0, 0 s):
+gold above x4 treasure h1 [-1.0, -1.0, -1.0, -0.8154, -1.0, -1.0, -1.0, -1.0] logits n/u/d [-91.428, -79.999, -56.41]
+gold below x4 treasure h1 [-1.0, -1.0, -1.0, -1.0, -1.0, -0.8154, -1.0, -1.0] logits n/u/d [-91.428, -79.999, -56.41]
+gold same x4 treasure h1 [-1.0, -1.0, -1.0, -1.0, -0.8154, -1.0, -1.0, -1.0] logits n/u/d [-91.428, -79.999, -56.41]
+gold above x3 treasure h1 [-1.0, -1.0, -1.0, 0.9795, -1.0, -1.0, -1.0, -1.0] logits n/u/d [-91.428, -79.508, -78.88]
+Edits versus original: {'W1': 191, 'b1': 8, 'W2': 31, 'b2': 10, 'W3': 28, 'b3': 0}

@@ -1,0 +1,510 @@
+YOUR TASK: repair a quantized policy network for Seaquest by editing its integer weights. A full-precision network of the architecture below was written for this game and scored 51.3 per episode (mean over 1,000 episodes). Then every tensor was quantized to 8-bit integers with one fixed scale per tensor (value = integer * scale, integers in [-127, 127]). Rounding to this grid broke part of its behaviour: the quantized network scores 44.7. Make the quantized network play as well as possible again. The scales are fixed; you can only change integers. You do not have the full-precision weights. There is no training: no data, no loss, no gradients; you choose every integer yourself. You have no tools: no code execution, no calculator, nothing to run. This is a single response. First explain briefly what the network computes and why quantization broke it, then write the edits block.
+
+You get no feedback on this attempt.
+
+THE GAME: Seaquest from MinAtar (Young & Tian 2019), on a 10 x 10 grid. The player steers a two-cell submarine (front and back) in all 4 directions and fires bullets from its front. Enemy fish and enemy submarines cross the screen; enemy submarines shoot. Hitting an enemy with a bullet gives +1. Divers can be picked up (up to 6; a bar along the bottom counts them). Oxygen runs down (another bar along the bottom) and is refilled by surfacing at the top row with at least one diver on board (surfacing with fewer than 6 removes one diver; with 6, all are removed and a bonus is paid). The episode ends when the submarine is hit, runs out of oxygen, or surfaces with no diver.
+Actions: left, up, right, down move the submarine, fire shoots.
+
+The game's exact implementation (the MinAtar package, version 1.0.15, file minatar/environments/seaquest.py) follows. The environment wrapper calls act(a) with a = 0..5 meaning 'n' (no-op), 'l', 'u', 'r', 'd', 'f' (this file's action_map), and with probability 0.1 it repeats the previous action instead of the new one (sticky actions). The observation the network gets is built from this file's state() as described under THE INPUT.
+
+```python
+################################################################################################################
+# Authors:                                                                                                     #
+# Kenny Young (kjyoung@ualberta.ca)                                                                            #
+# Tian Tian (ttian@ualberta.ca)                                                                                #
+################################################################################################################
+import numpy as np
+
+
+#####################################################################################################################
+# Constants
+#
+#####################################################################################################################
+ramp_interval = 100
+max_oxygen = 200
+init_spawn_speed = 20
+diver_spawn_speed = 30
+init_move_interval = 5
+shot_cool_down = 5
+enemy_shot_interval = 10
+enemy_move_interval = 5
+diver_move_interval = 5
+
+
+#####################################################################################################################
+# Env
+#
+# The player controls a submarine consisting of two cells, front and back, to allow direction to be determined. The
+# player can also fire bullets from the front of the submarine. Enemies consist of submarines and fish, distinguished
+# by the fact that submarines shoot bullets and fish do not. A reward of +1 is given each time an enemy is struck by
+# one of the player's bullets, at which point the enemy is also removed. There are also divers which the player can
+# move onto to pick up, doing so increments a bar indicated by another channel along the bottom of the screen. The
+# player also has a limited supply of oxygen indicated by another bar in another channel. Oxygen degrades over time,
+# and is replenished whenever the player moves to the top of the screen as long as the player has at least one rescued
+# diver on board. The player can carry a maximum of 6 divers. When surfacing with less than 6, one diver is removed.
+# When surfacing with 6, all divers are removed and a reward is given for each active cell in the oxygen bar. Each
+# time the player surfaces the difficulty is increased by increasing the spawn rate and movement speed of enemies.
+# Termination occurs when the player is hit by an enemy fish, sub or bullet; or when oxygen reached 0; or when the
+# player attempts to surface with no rescued divers. Enemy and diver directions are indicated by a trail channel
+# active in their previous location to reduce partial observability.
+#
+#####################################################################################################################
+class Env:
+    def __init__(self, ramping=True):
+        self.channels ={
+            'sub_front':0,
+            'sub_back':1,
+            'friendly_bullet':2,
+            'trail':3,
+            'enemy_bullet':4,
+            'enemy_fish':5,
+            'enemy_sub':6,
+            'oxygen_guage':7,
+            'diver_guage':8,
+            'diver':9
+        }
+        self.action_map = ['n','l','u','r','d','f']
+        self.ramping = ramping
+        self.random = np.random.RandomState()
+        self.reset()
+
+    # Update environment according to agent action
+    def act(self, a):
+        r = 0
+        if(self.terminal):
+            return r, self.terminal
+
+        a = self.action_map[a]
+
+        # Spawn enemy if timer is up
+        if(self.e_spawn_timer==0):
+            self._spawn_enemy()
+            self.e_spawn_timer = self.e_spawn_speed
+
+        if(self.d_spawn_timer==0):
+            self._spawn_diver()
+            self.d_spawn_timer = diver_spawn_speed
+
+        # Resolve player action
+        if(a=='f' and self.shot_timer == 0):
+            self.f_bullets+=[[self.sub_x, self.sub_y, self.sub_or]]
+            self.shot_timer = shot_cool_down
+        elif(a=='l'):
+            self.sub_x = max(0, self.sub_x-1)
+            self.sub_or = False
+        elif(a=='r'):
+            self.sub_x = min(9, self.sub_x+1)
+            self.sub_or = True
+        elif(a=='u'):
+            self.sub_y = max(0, self.sub_y-1)
+        elif(a=='d'):
+            self.sub_y = min(8, self.sub_y+1)
+
+        # Update friendly Bullets
+        for bullet in reversed(self.f_bullets):
+            bullet[0]+=1 if bullet[2] else -1
+            if(bullet[0]<0 or bullet[0]>9):
+                self.f_bullets.remove(bullet)
+            else:
+                removed = False
+                for x in self.e_fish:
+                    if(bullet[0:2]==x[0:2]):
+                        self.e_fish.remove(x)
+                        self.f_bullets.remove(bullet)
+                        r+=1
+                        removed = True
+                        break
+                if(not removed):
+                    for x in self.e_subs:
+                        if(bullet[0:2]==x[0:2]):
+                            self.e_subs.remove(x)
+                            self.f_bullets.remove(bullet)
+                            r+=1
+                            break
+
+        # Update divers
+        for diver in reversed(self.divers):
+            if(diver[0:2]==[self.sub_x,self.sub_y] and self.diver_count<6):
+                self.divers.remove(diver)
+                self.diver_count+=1
+            else:
+                if(diver[3]==0):
+                    diver[3]=diver_move_interval
+                    diver[0]+=1 if diver[2] else -1
+                    if(diver[0]<0 or diver[0]>9):
+                        self.divers.remove(diver)
+                    elif(diver[0:2]==[self.sub_x,self.sub_y] and self.diver_count<6):
+                        self.divers.remove(diver)
+                        self.diver_count+=1
+                else:
+                    diver[3]-=1
+
+        # Update enemy subs
+        for sub in reversed(self.e_subs):
+            if(sub[0:2]==[self.sub_x,self.sub_y]):
+                self.terminal = True
+            if(sub[3]==0):
+                sub[3]=self.move_speed
+                sub[0]+=1 if sub[2] else -1
+                if(sub[0]<0 or sub[0]>9):
+                    self.e_subs.remove(sub)
+                elif(sub[0:2]==[self.sub_x,self.sub_y]):
+                    self.terminal = True
+                else:
+                    for x in self.f_bullets:
+                        if(sub[0:2]==x[0:2]):
+                            self.e_subs.remove(sub)
+                            self.f_bullets.remove(x)
+                            r+=1
+                            break
+            else:
+                sub[3]-=1
+            if(sub[4]==0):
+                sub[4]=enemy_shot_interval
+                self.e_bullets+=[[sub[0] if sub[2] else sub[0], sub[1], sub[2]]]
+            else:
+                sub[4]-=1
+
+        # Update enemy bullets
+        for bullet in reversed(self.e_bullets):
+            if(bullet[0:2]==[self.sub_x,self.sub_y]):
+                self.terminal = True
+            bullet[0]+=1 if bullet[2] else -1
+            if(bullet[0]<0 or bullet[0]>9):
+                self.e_bullets.remove(bullet)
+            else:
+                if(bullet[0:2]==[self.sub_x,self.sub_y]):
+                    self.terminal = True
+
+        # Update enemy fish
+        for fish in reversed(self.e_fish):
+            if(fish[0:2]==[self.sub_x,self.sub_y]):
+                self.terminal = True
+            if(fish[3]==0):
+                fish[3]=self.move_speed
+                fish[0]+=1 if fish[2] else -1
+                if(fish[0]<0 or fish[0]>9):
+                    self.e_fish.remove(fish)
+                elif(fish[0:2]==[self.sub_x,self.sub_y]):
+                    self.terminal = True
+                else:
+                    for x in self.f_bullets:
+                        if(fish[0:2]==x[0:2]):
+                            self.e_fish.remove(fish)
+                            self.f_bullets.remove(x)
+                            r+=1
+                            break
+            else:
+                fish[3]-=1
+
+        # Update various timers
+        self.e_spawn_timer -= self.e_spawn_timer>0
+        self.d_spawn_timer -= self.d_spawn_timer>0
+        self.shot_timer -= self.shot_timer>0
+        if(self.oxygen<=0):
+            self.terminal = True
+        if(self.sub_y>0):
+            self.oxygen-=1
+            self.surface = False
+        else:
+            if(not self.surface):
+                if(self.diver_count == 0):
+                    self.terminal = True
+                else:
+                    r+=self._surface()
+        return r, self.terminal
+
+    # Called when player hits surface (top row) if they have no divers, this ends the game,
+    # if they have 6 divers this gives reward proportional to the remaining oxygen and restores full oxygen
+    # otherwise this reduces the number of divers and restores full oxygen
+    def _surface(self):
+        self.surface = True
+        if(self.diver_count == 6):
+            self.diver_count = 0
+            r = self.oxygen*10//max_oxygen
+        else:
+            r = 0
+        self.oxygen = max_oxygen
+        self.diver_count -= 1
+        if self.ramping and (self.e_spawn_speed>1 or self.move_speed>2):
+            if(self.move_speed>2 and self.ramp_index%2):
+                    self.move_speed-=1
+            if(self.e_spawn_speed>1):
+                    self.e_spawn_speed-=1
+            self.ramp_index+=1
+        return r
+
+    # Spawn an enemy fish or submarine in random row and random direction,
+    # if the resulting row and direction would lead to a collision, do nothing instead
+    def _spawn_enemy(self):
+        lr = self.random.rand() < 1/2
+        is_sub = self.random.rand() < 1/3
+        x = 0 if lr else 9
+        y = self.random.randint(low=1, high=9)
+
+        # Do not spawn in same row an opposite direction as existing
+        if(any([z[1]==y and z[2]!=lr for z in self.e_subs+self.e_fish])):
+            return
+        if(is_sub):
+            self.e_subs+=[[x,y,lr,self.move_speed,enemy_shot_interval]]
+        else:
+            self.e_fish+=[[x,y,lr,self.move_speed]]
+
+    # Spawn a diver in random row with random direction
+    def _spawn_diver(self):
+        lr = self.random.rand() < 1/2
+        x = 0 if lr else 9
+        y = self.random.randint(low=1, high=9)
+        self.divers+=[[x,y,lr,diver_move_interval]]
+
+    # Query the current level of the difficulty ramp, could be used as additional input to agent for example
+    def difficulty_ramp(self):
+        return self.ramp_index
+
+    # Process the game-state into the 10x10xn state provided to the agent and return
+    def state(self):
+        state = np.zeros((10,10,len(self.channels)),dtype=bool)
+        state[self.sub_y,self.sub_x,self.channels['sub_front']] = 1
+        back_x = self.sub_x-1 if self.sub_or else self.sub_x+1
+        state[self.sub_y,back_x,self.channels['sub_back']] = 1
+        state[9,0:max(0,self.oxygen)*10//max_oxygen, self.channels['oxygen_guage']] = 1
+        state[9,9-self.diver_count:9, self.channels['diver_guage']] = 1
+        for bullet in self.f_bullets:
+            state[bullet[1],bullet[0], self.channels['friendly_bullet']] = 1
+        for bullet in self.e_bullets:
+            state[bullet[1],bullet[0], self.channels['enemy_bullet']] = 1
+        for fish in self.e_fish:
+            state[fish[1],fish[0], self.channels['enemy_fish']] = 1
+            back_x = fish[0]-1 if fish[2] else fish[0]+1
+            if(back_x>=0 and back_x<=9):
+                state[fish[1],back_x, self.channels['trail']] = 1
+        for sub in self.e_subs:
+            state[sub[1],sub[0], self.channels['enemy_sub']] = 1
+            back_x = sub[0]-1 if sub[2] else sub[0]+1
+            if(back_x>=0 and back_x<=9):
+                state[sub[1],back_x, self.channels['trail']] = 1
+        for diver in self.divers:
+            state[diver[1],diver[0], self.channels['diver']] = 1
+            back_x = diver[0]-1 if diver[2] else diver[0]+1
+            if(back_x>=0 and back_x<=9):
+                state[diver[1],back_x, self.channels['trail']] = 1
+
+        return state
+
+    # Reset to start state for new episode
+    def reset(self):
+        self.oxygen = max_oxygen
+        self.diver_count = 0
+        self.sub_x = 5
+        self.sub_y = 0
+        # 0=left, 1=right
+        self.sub_or = False
+        self.f_bullets = []
+        self.e_bullets = []
+        self.e_fish = []
+        self.e_subs = []
+        self.divers = []
+        self.e_spawn_speed = init_spawn_speed
+        self.e_spawn_timer = self.e_spawn_speed
+        self.d_spawn_timer = diver_spawn_speed
+        self.move_speed = init_move_interval
+        self.ramp_index = 0
+        self.shot_timer = 0
+        self.surface = True
+        self.terminal = False
+
+    # Dimensionality of the game-state (10x10xn)
+    def state_shape(self):
+        return [10,10,len(self.channels)]
+
+    # Subset of actions that actually have a unique impact in this environment
+    def minimal_action_set(self):
+        minimal_actions = ['n','l','u','r','d','f']
+        return [self.action_map.index(x) for x in minimal_actions]
+
+```
+
+THE INPUT (600 numbers, each 0 or 1): the 10 x 10 grid (rows 0 top to 9 bottom, columns 0 left to 9 right) with 6 channels. Input number i = (row * 10 + column) * 6 + channel; for example input 0 is (row 0, column 0, channel 0), input 6 is (row 0, column 1, channel 0) and input 599 is (row 9, column 9, channel 5). In this game:
+  channel 0 (player): the submarine (front and back cells)
+  channel 1 (danger): enemy fish, enemy submarines and enemy bullets
+  channel 2 (reward): enemy fish, enemy submarines and divers
+  channel 3 (projectile): the player's bullets
+  channel 4 (trail): the cell just behind each enemy and diver, and the submarine's back cell
+  channel 5 (gauge): the oxygen bar and the diver bar along the bottom row
+THE OUTPUT (6 numbers, logits) for the actions 0 no-op, 1 left, 2 up, 3 right, 4 down, 5 fire; the action is sampled from the softmax of the logits. With probability 0.1 the game repeats the previous action instead (sticky actions).
+How the 6 channels are built from the game's own channels (state() in the source): channel 0 (player) <- sub_front, sub_back; channel 1 (danger) <- enemy_fish, enemy_sub, enemy_bullet; channel 2 (reward) <- enemy_fish, enemy_sub, diver; channel 3 (projectile) <- friendly_bullet; channel 4 (trail) <- trail, sub_back; channel 5 (gauge) <- oxygen_guage, diver_guage. A cell is 1 in a channel if any of its source channels is 1.
+
+THE NETWORK (the same architecture as the reinforcement-learning networks it will be compared with): a multilayer perceptron with 600 inputs, two hidden layers of 32 units with tanh activations, and 6 outputs; 20,486 parameters:
+  h1 = tanh(x @ W1 + b1)          W1: 600 x 32, b1: 32
+  h2 = tanh(h1 @ W2 + b2)         W2: 32 x 32,  b2: 32
+  logits = h2 @ W3 + b3           W3: 32 x 6,  b3: 6
+Row i of W1 holds the weights from input i to the 32 first-layer units; column j of a weight matrix belongs to unit j of the next layer. 
+
+HOW YOUR NETWORK IS SCORED: its mean score per episode over 1,000 episodes, each action sampled from the softmax of the logits (with the sticky actions above); an episode also stops after 10,000 steps. It is compared with networks of the same architecture trained by reinforcement learning on this game.
+
+THE CURRENT NETWORK'S INTEGERS
+Integer grid: q in [-127, 127]; value = q * scale. Per-tensor scales:
+  W1: scale = 0.062992126  (largest representable |value| = 8)
+  b1: scale = 0.0472440945  (largest representable |value| = 6)
+  W2: scale = 0.0787401575  (largest representable |value| = 10)
+  b2: scale = 0.11976378  (largest representable |value| = 15.21)
+  W3: scale = 0.31496063  (largest representable |value| = 40)
+  b3: scale = 1.92125984  (largest representable |value| = 244)
+Nonzero integers: 777 of 20,486. Every entry not listed is 0.
+
+W1 (600 x 32), listed per first-layer unit j and input channel; (r,c)=q means W1[(r*10+c)*6+ch, j] = q:
+  unit 0:
+    ch0 player: (0,0)=95 (0,1)=95 (0,2)=95 (0,3)=95 (0,4)=95 (0,5)=95 (0,6)=95 (0,7)=95 (0,8)=95 (0,9)=95
+  unit 1:
+    ch0 player: (1,0)=95 (1,1)=95 (1,2)=95 (1,3)=95 (1,4)=95 (1,5)=95 (1,6)=95 (1,7)=95 (1,8)=95 (1,9)=95
+  unit 2:
+    ch0 player: (2,0)=95 (2,1)=95 (2,2)=95 (2,3)=95 (2,4)=95 (2,5)=95 (2,6)=95 (2,7)=95 (2,8)=95 (2,9)=95
+  unit 3:
+    ch0 player: (3,0)=95 (3,1)=95 (3,2)=95 (3,3)=95 (3,4)=95 (3,5)=95 (3,6)=95 (3,7)=95 (3,8)=95 (3,9)=95
+  unit 4:
+    ch0 player: (4,0)=95 (4,1)=95 (4,2)=95 (4,3)=95 (4,4)=95 (4,5)=95 (4,6)=95 (4,7)=95 (4,8)=95 (4,9)=95
+  unit 5:
+    ch0 player: (5,0)=95 (5,1)=95 (5,2)=95 (5,3)=95 (5,4)=95 (5,5)=95 (5,6)=95 (5,7)=95 (5,8)=95 (5,9)=95
+  unit 6:
+    ch0 player: (6,0)=95 (6,1)=95 (6,2)=95 (6,3)=95 (6,4)=95 (6,5)=95 (6,6)=95 (6,7)=95 (6,8)=95 (6,9)=95
+  unit 7:
+    ch0 player: (7,0)=95 (7,1)=95 (7,2)=95 (7,3)=95 (7,4)=95 (7,5)=95 (7,6)=95 (7,7)=95 (7,8)=95 (7,9)=95
+  unit 8:
+    ch0 player: (8,0)=95 (8,1)=95 (8,2)=95 (8,3)=95 (8,4)=95 (8,5)=95 (8,6)=95 (8,7)=95 (8,8)=95 (8,9)=95
+  unit 9:
+    ch1 danger: (2,0)=-127 (2,1)=-127 (2,2)=-127 (2,3)=-127 (2,4)=-127 (2,5)=-127 (2,6)=-127 (2,7)=-127 (2,8)=-127 (2,9)=-127
+    ch2 reward: (2,0)=127 (2,1)=127 (2,2)=127 (2,3)=127 (2,4)=127 (2,5)=127 (2,6)=127 (2,7)=127 (2,8)=127 (2,9)=127
+  unit 10:
+    ch1 danger: (3,0)=-127 (3,1)=-127 (3,2)=-127 (3,3)=-127 (3,4)=-127 (3,5)=-127 (3,6)=-127 (3,7)=-127 (3,8)=-127 (3,9)=-127
+    ch2 reward: (3,0)=127 (3,1)=127 (3,2)=127 (3,3)=127 (3,4)=127 (3,5)=127 (3,6)=127 (3,7)=127 (3,8)=127 (3,9)=127
+  unit 11:
+    ch1 danger: (4,0)=-127 (4,1)=-127 (4,2)=-127 (4,3)=-127 (4,4)=-127 (4,5)=-127 (4,6)=-127 (4,7)=-127 (4,8)=-127 (4,9)=-127
+    ch2 reward: (4,0)=127 (4,1)=127 (4,2)=127 (4,3)=127 (4,4)=127 (4,5)=127 (4,6)=127 (4,7)=127 (4,8)=127 (4,9)=127
+  unit 12:
+    ch1 danger: (5,0)=-127 (5,1)=-127 (5,2)=-127 (5,3)=-127 (5,4)=-127 (5,5)=-127 (5,6)=-127 (5,7)=-127 (5,8)=-127 (5,9)=-127
+    ch2 reward: (5,0)=127 (5,1)=127 (5,2)=127 (5,3)=127 (5,4)=127 (5,5)=127 (5,6)=127 (5,7)=127 (5,8)=127 (5,9)=127
+  unit 13:
+    ch1 danger: (6,0)=-127 (6,1)=-127 (6,2)=-127 (6,3)=-127 (6,4)=-127 (6,5)=-127 (6,6)=-127 (6,7)=-127 (6,8)=-127 (6,9)=-127
+    ch2 reward: (6,0)=127 (6,1)=127 (6,2)=127 (6,3)=127 (6,4)=127 (6,5)=127 (6,6)=127 (6,7)=127 (6,8)=127 (6,9)=127
+  unit 14:
+    ch1 danger: (7,0)=-127 (7,1)=-127 (7,2)=-127 (7,3)=-127 (7,4)=-127 (7,5)=-127 (7,6)=-127 (7,7)=-127 (7,8)=-127 (7,9)=-127
+    ch2 reward: (7,0)=127 (7,1)=127 (7,2)=127 (7,3)=127 (7,4)=127 (7,5)=127 (7,6)=127 (7,7)=127 (7,8)=127 (7,9)=127
+  unit 15:
+    ch1 danger: (8,0)=-127 (8,1)=-127 (8,2)=-127 (8,3)=-127 (8,4)=-127 (8,5)=-127 (8,6)=-127 (8,7)=-127 (8,8)=-127 (8,9)=-127
+    ch2 reward: (8,0)=127 (8,1)=127 (8,2)=127 (8,3)=127 (8,4)=127 (8,5)=127 (8,6)=127 (8,7)=127 (8,8)=127 (8,9)=127
+  unit 16:
+    ch1 danger: (1,2)=32 (1,3)=64 (1,4)=111 (1,5)=111 (1,6)=111 (1,7)=79 (1,8)=32
+    ch2 reward: (1,2)=-29 (1,3)=-57 (1,4)=-16 (1,6)=-16 (1,7)=-48 (1,8)=-29
+  unit 17:
+    ch1 danger: (2,2)=32 (2,3)=64 (2,4)=111 (2,5)=111 (2,6)=111 (2,7)=79 (2,8)=32
+    ch2 reward: (2,2)=-29 (2,3)=-57 (2,4)=-16 (2,6)=-16 (2,7)=-48 (2,8)=-29
+  unit 18:
+    ch1 danger: (3,2)=32 (3,3)=64 (3,4)=111 (3,5)=111 (3,6)=111 (3,7)=79 (3,8)=32
+    ch2 reward: (3,2)=-29 (3,3)=-57 (3,4)=-16 (3,6)=-16 (3,7)=-48 (3,8)=-29
+  unit 19:
+    ch1 danger: (4,2)=32 (4,3)=64 (4,4)=111 (4,5)=111 (4,6)=111 (4,7)=79 (4,8)=32
+    ch2 reward: (4,2)=-29 (4,3)=-57 (4,4)=-16 (4,6)=-16 (4,7)=-48 (4,8)=-29
+  unit 20:
+    ch1 danger: (5,2)=32 (5,3)=64 (5,4)=111 (5,5)=111 (5,6)=111 (5,7)=79 (5,8)=32
+    ch2 reward: (5,2)=-29 (5,3)=-57 (5,4)=-16 (5,6)=-16 (5,7)=-48 (5,8)=-29
+  unit 21:
+    ch1 danger: (6,2)=32 (6,3)=64 (6,4)=111 (6,5)=111 (6,6)=111 (6,7)=79 (6,8)=32
+    ch2 reward: (6,2)=-29 (6,3)=-57 (6,4)=-16 (6,6)=-16 (6,7)=-48 (6,8)=-29
+  unit 22:
+    ch1 danger: (7,2)=32 (7,3)=64 (7,4)=111 (7,5)=111 (7,6)=111 (7,7)=79 (7,8)=32
+    ch2 reward: (7,2)=-29 (7,3)=-57 (7,4)=-16 (7,6)=-16 (7,7)=-48 (7,8)=-29
+  unit 23:
+    ch1 danger: (8,2)=32 (8,3)=64 (8,4)=111 (8,5)=111 (8,6)=111 (8,7)=79 (8,8)=32
+    ch2 reward: (8,2)=-29 (8,3)=-57 (8,4)=-16 (8,6)=-16 (8,7)=-48 (8,8)=-29
+  unit 24:
+    ch5 gauge: (9,2)=-95 (9,8)=95
+  unit 25:
+    ch1 danger: (2,0)=95 (2,1)=95 (2,2)=95 (2,3)=95
+  unit 26:
+    ch1 danger: (3,0)=95 (3,1)=95 (3,2)=95 (3,3)=95
+  unit 27:
+    ch1 danger: (4,0)=95 (4,1)=95 (4,2)=95 (4,3)=95
+  unit 28:
+    ch1 danger: (5,0)=95 (5,1)=95 (5,2)=95 (5,3)=95
+  unit 29:
+    ch1 danger: (6,0)=95 (6,1)=95 (6,2)=95 (6,3)=95
+  unit 30:
+    ch1 danger: (7,0)=95 (7,1)=95 (7,2)=95 (7,3)=95
+  unit 31:
+    ch1 danger: (8,0)=95 (8,1)=95 (8,2)=95 (8,3)=95
+b1 = [-127, -127, -127, -127, -127, -127, -127, -127, -127, -85, -85, -85, -85, -85, -85, -85, -64, -64, -64, -64, -64, -64, -64, -64, -64, -64, -64, -64, -64, -64, -64, -64]
+b2 = [-100, -93, -89, -87, -86, -87, -89, -93, -127, -89, -85, -83, -82, -83, -85, -50, -102, -95, -91, -89, -89, -89, -91, -93, 0, -25, 0, 0, 0, 0, 0, 0]
+b3 = [-52, -52, 124, -52, 127, 126]
+W2 (32 x 32) nonzero entries, as W2[i, j]=q:
+  row 0: [0,16]=127
+  row 1: [1,0]=127 [1,15]=76 [1,17]=127 [1,24]=38 [1,25]=38
+  row 2: [2,1]=127 [2,8]=127 [2,18]=127 [2,24]=38
+  row 3: [3,2]=127 [3,9]=127 [3,19]=127
+  row 4: [4,3]=127 [4,10]=127 [4,20]=127
+  row 5: [5,4]=127 [5,11]=127 [5,21]=127
+  row 6: [6,5]=127 [6,12]=127 [6,22]=127
+  row 7: [7,6]=127 [7,13]=127 [7,23]=127
+  row 8: [8,7]=127 [8,14]=127
+  row 9: [9,0]=6 [9,1]=8 [9,2]=6 [9,3]=4 [9,4]=3 [9,5]=2 [9,6]=2 [9,7]=1 [9,8]=6 [9,9]=8 [9,10]=6 [9,11]=4 [9,12]=3 [9,13]=2 [9,14]=2 [9,16]=6 [9,17]=8 [9,18]=6 [9,19]=4 [9,20]=3 [9,21]=2 [9,22]=2 [9,23]=1
+  row 10: [10,0]=4 [10,1]=6 [10,2]=8 [10,3]=6 [10,4]=4 [10,5]=3 [10,6]=2 [10,7]=2 [10,8]=4 [10,9]=6 [10,10]=8 [10,11]=6 [10,12]=4 [10,13]=3 [10,14]=2 [10,16]=4 [10,17]=6 [10,18]=8 [10,19]=6 [10,20]=4 [10,21]=3 [10,22]=2 [10,23]=2
+  row 11: [11,0]=3 [11,1]=4 [11,2]=6 [11,3]=8 [11,4]=6 [11,5]=4 [11,6]=3 [11,7]=2 [11,8]=3 [11,9]=4 [11,10]=6 [11,11]=8 [11,12]=6 [11,13]=4 [11,14]=3 [11,16]=3 [11,17]=4 [11,18]=6 [11,19]=8 [11,20]=6 [11,21]=4 [11,22]=3 [11,23]=2
+  row 12: [12,0]=2 [12,1]=3 [12,2]=4 [12,3]=6 [12,4]=8 [12,5]=6 [12,6]=4 [12,7]=3 [12,8]=2 [12,9]=3 [12,10]=4 [12,11]=6 [12,12]=8 [12,13]=6 [12,14]=4 [12,16]=2 [12,17]=3 [12,18]=4 [12,19]=6 [12,20]=8 [12,21]=6 [12,22]=4 [12,23]=3
+  row 13: [13,0]=2 [13,1]=2 [13,2]=3 [13,3]=4 [13,4]=6 [13,5]=8 [13,6]=6 [13,7]=4 [13,8]=2 [13,9]=2 [13,10]=3 [13,11]=4 [13,12]=6 [13,13]=8 [13,14]=6 [13,16]=2 [13,17]=2 [13,18]=3 [13,19]=4 [13,20]=6 [13,21]=8 [13,22]=6 [13,23]=4
+  row 14: [14,0]=1 [14,1]=2 [14,2]=2 [14,3]=3 [14,4]=4 [14,5]=6 [14,6]=8 [14,7]=6 [14,8]=1 [14,9]=2 [14,10]=2 [14,11]=3 [14,12]=4 [14,13]=6 [14,14]=8 [14,16]=1 [14,17]=2 [14,18]=2 [14,19]=3 [14,20]=4 [14,21]=6 [14,22]=8 [14,23]=6
+  row 15: [15,0]=1 [15,1]=1 [15,2]=2 [15,3]=2 [15,4]=3 [15,5]=4 [15,6]=6 [15,7]=8 [15,8]=1 [15,9]=1 [15,10]=2 [15,11]=2 [15,12]=3 [15,13]=4 [15,14]=6 [15,16]=1 [15,17]=1 [15,18]=2 [15,19]=2 [15,20]=3 [15,21]=4 [15,22]=6 [15,23]=8
+  row 16: [16,0]=-38 [16,8]=-38 [16,9]=-4 [16,16]=-38
+  row 17: [17,1]=-38 [17,9]=-38 [17,10]=-4 [17,16]=-4 [17,17]=-38
+  row 18: [18,2]=-38 [18,10]=-38 [18,11]=-4 [18,17]=-4 [18,18]=-38
+  row 19: [19,3]=-38 [19,11]=-38 [19,12]=-4 [19,18]=-4 [19,19]=-38
+  row 20: [20,4]=-38 [20,12]=-38 [20,13]=-4 [20,19]=-4 [20,20]=-38
+  row 21: [21,5]=-38 [21,13]=-38 [21,14]=-4 [21,20]=-4 [21,21]=-38
+  row 22: [22,6]=-38 [22,14]=-38 [22,21]=-4 [22,22]=-38
+  row 23: [23,7]=-38 [23,22]=-4 [23,23]=-38
+  row 24: [24,8]=60 [24,9]=10 [24,10]=10 [24,11]=10 [24,12]=10 [24,13]=10 [24,14]=10 [24,15]=76 [24,24]=-38 [24,25]=-38
+  row 25: [25,0]=2 [25,1]=4 [25,2]=2 [25,3]=1 [25,8]=2 [25,9]=4 [25,10]=2 [25,11]=1 [25,16]=2 [25,17]=4 [25,18]=2 [25,19]=1
+  row 26: [26,0]=1 [26,1]=2 [26,2]=4 [26,3]=2 [26,4]=1 [26,8]=1 [26,9]=2 [26,10]=4 [26,11]=2 [26,12]=1 [26,16]=1 [26,17]=2 [26,18]=4 [26,19]=2 [26,20]=1
+  row 27: [27,1]=1 [27,2]=2 [27,3]=4 [27,4]=2 [27,5]=1 [27,9]=1 [27,10]=2 [27,11]=4 [27,12]=2 [27,13]=1 [27,17]=1 [27,18]=2 [27,19]=4 [27,20]=2 [27,21]=1
+  row 28: [28,2]=1 [28,3]=2 [28,4]=4 [28,5]=2 [28,6]=1 [28,10]=1 [28,11]=2 [28,12]=4 [28,13]=2 [28,14]=1 [28,18]=1 [28,19]=2 [28,20]=4 [28,21]=2 [28,22]=1
+  row 29: [29,3]=1 [29,4]=2 [29,5]=4 [29,6]=2 [29,7]=1 [29,11]=1 [29,12]=2 [29,13]=4 [29,14]=2 [29,19]=1 [29,20]=2 [29,21]=4 [29,22]=2 [29,23]=1
+  row 30: [30,4]=1 [30,5]=2 [30,6]=4 [30,7]=2 [30,12]=1 [30,13]=2 [30,14]=4 [30,20]=1 [30,21]=2 [30,22]=4 [30,23]=2
+  row 31: [31,5]=1 [31,6]=2 [31,7]=4 [31,13]=1 [31,14]=2 [31,21]=1 [31,22]=2 [31,23]=4
+W3 (32 x 6) nonzero entries, as W3[i, j]=q:
+  row 0: [0,5]=95
+  row 1: [1,5]=95
+  row 2: [2,5]=95
+  row 3: [3,5]=95
+  row 4: [4,5]=95
+  row 5: [5,5]=95
+  row 6: [6,5]=95
+  row 7: [7,5]=95
+  row 8: [8,2]=95
+  row 9: [9,2]=95
+  row 10: [10,2]=95
+  row 11: [11,2]=95
+  row 12: [12,2]=95
+  row 13: [13,2]=95
+  row 14: [14,2]=95
+  row 15: [15,2]=127
+  row 16: [16,4]=95
+  row 17: [17,4]=95
+  row 18: [18,4]=95
+  row 19: [19,4]=95
+  row 20: [20,4]=95
+  row 21: [21,4]=95
+  row 22: [22,4]=95
+  row 23: [23,4]=95
+  row 24: [24,2]=-38
+  row 25: [25,4]=13
+
+HOW TO WRITE THE EDITS (numbers only; nothing is run). Write a code block whose opening line is three backticks followed by the word edits, one statement per line ('#' starts a comment; a long list may continue over the next lines). Tensors: W1, b1, W2, b2, W3, b3. Every value is an INTEGER IN GRID UNITS (the real weight is that integer times the tensor's fixed scale).
+
+```edits
+W1[12, 0] = 25                      # one entry: row 12, column 0
+W1[0:6, 3] = [1, 0, -1, 0, 2, 0]    # explicit values along a range (as many values as entries)
+b1[0:4] = -10                       # fill a range (a:b is half-open; ':' alone = the whole axis)
+W1[3:600:60, 0] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]   # column 0 of channel 3, rows 0..9 of the grid -> unit 0
+W2[0:2, 0:3] = [[1, -1, 5], [0, 2, 0]]   # a 2-D list for a 2-D block (here 2 x 3)
+W3[:, 2] *= 2                       # scale (also += and -=)
+```
+Ranges: a:b is half-open, a:b:s takes every s-th index. Input index i = (row * 10 + column) * 6 + channel. Useful strided ranges: all 10 cells of column c in channel ch are rows c*6+ch : 600 : 60 of W1; all 10 cells of row r in channel ch are rows r*60+ch : r*60+60 : 6.
+Statements apply in order to the network shown; a later statement overwrites an earlier one; entries you do not touch keep their current integer. Only the LAST edits block of your reply is read; a statement that cannot be read is skipped (the others still apply). A non-integer result is rounded to the nearest integer and a result outside [-127, 127] is clipped.

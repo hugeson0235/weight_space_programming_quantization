@@ -1,0 +1,17 @@
+Python run 4 of 300 (exit code 0, 0 s):
+Returned activation keys: ['logits', 'probs', 'h1', 'h2']
+Selected original READ diagnostics:
+input 0 hazard h2 [-0.52639, -0.52639, -0.52646] treasure4 h1 -1.0 treasure4 h2 [-0.98367, -1.0, -1.0, -1.0] logits(n,u,d) [42.1165, 42.1113, 42.8312]
+input 3 hazard h2 [-0.52639, -0.52639, -0.52646] treasure4 h1 -0.062909 treasure4 h2 [1.0, 1.0, -1.0, -1.0] logits(n,u,d) [73.6125, 42.1113, 42.7284]
+input 4 hazard h2 [-0.52639, -0.52639, -0.52646] treasure4 h1 0.125322 treasure4 h2 [1.0, 1.0, -0.99997, -1.0] logits(n,u,d) [73.612, 42.1116, 42.7284]
+input 9 hazard h2 [-0.52639, -0.52639, -0.52646] treasure4 h1 0.851021 treasure4 h2 [1.0, 1.0, 1.0, -0.82603] logits(n,u,d) [42.1165, 53.6139, 42.7284]
+input 11 hazard h2 [-0.52639, -0.49942, -0.52646] treasure4 h1 0.895459 treasure4 h2 [1.0, 1.0, 1.0, -0.10855] logits(n,u,d) [42.1165, 49.0943, 40.5707]
+input 13 hazard h2 [-0.52639, -0.52639, -0.52646] treasure4 h1 0.895459 treasure4 h2 [1.0, 1.0, 1.0, -0.10855] logits(n,u,d) [42.1165, 49.0943, 42.7284]
+input 15 hazard h2 [-0.52639, -0.49942, -0.52646] treasure4 h1 0.927164 treasure4 h2 [1.0, 1.0, 1.0, 0.57297] logits(n,u,d) [42.1165, 44.8013, 40.5707]
+input 17 hazard h2 [0.77291, -0.52354, -0.52603] treasure4 h1 -1.0 treasure4 h2 [-0.98367, -1.0, -1.0, -1.0] logits(n,u,d) [42.0821, -61.833, 42.6034]
+input 21 hazard h2 [-0.52639, -0.52639, -0.34844] treasure4 h1 -0.999999 treasure4 h2 [-0.98367, -1.0, -1.0, -1.0] logits(n,u,d) [27.8751, 42.1113, 42.8312]
+input 25 hazard h2 [0.80261, -0.49891, -0.49897] treasure4 h1 -0.999999 treasure4 h2 [-0.98367, -1.0, -1.0, -1.0] logits(n,u,d) [39.9179, -64.2089, 40.6324]
+input 31 hazard h2 [0.86486, 0.86486, 0.35766] treasure4 h1 -1.0 treasure4 h2 [-0.98367, -1.0, -1.0, -1.0] logits(n,u,d) [-28.6126, -69.1884, -68.4685]
+
+Saved trial: b2[0:3] 41 -> 39; all other integers unchanged.
+Edit counts: {'W1': 0, 'b1': 0, 'W2': 0, 'b2': 3, 'W3': 0, 'b3': 0}

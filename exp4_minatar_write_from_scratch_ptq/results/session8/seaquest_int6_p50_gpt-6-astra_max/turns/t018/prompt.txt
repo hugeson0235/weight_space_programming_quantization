@@ -1,0 +1,13 @@
+Python run 8 of 300 (exit code 0, 0 s):
+Observed H1[11] count responses:
+empty -0.99941 -0.82146
+1 diver 0.999237 -0.568404
+2 divers 1.0 -0.128321
+1 bullet -1.0 -0.932526
+2 bullets -1.0 -0.975432
+2 divers + fish 1.0 -0.128321
+bullet col7 -1.0 -0.932526
+New increments: {'1 diver': 0.253056, '2 divers': 0.693139, '1 bullet': -0.111066, '2 bullets': -0.153972}
+Offset encoding: max absolute preactivation residual 0.006517
+Offset records (unit,target,bias increment,compensating q sum,residual): [(0, 1, 3, 21, -0.00393), (1, 2, 12, 16, -0.00105), (2, 3, 7, 30, -0.0007), (3, 4, 13, 24, 0.00517), (4, 5, 20, 15, 0.00652), (5, 6, 13, 24, 0.00517), (6, 7, 7, 30, -0.0007), (7, 8, 12, 16, -0.00105)]
+Changes: {'W1': 140, 'b1': 7, 'W2': 184, 'b2': 23, 'W3': 0, 'b3': 0}

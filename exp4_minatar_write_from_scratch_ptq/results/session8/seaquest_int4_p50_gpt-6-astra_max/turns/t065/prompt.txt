@@ -1,0 +1,11 @@
+Python run 27 of 300 (exit code 0, 0 s):
+probe 0 diver row4/5 [-0.9999, -0.5164] danger row5 -0.9372 up/down gates [0.2865, 0.7555]
+probe 1 diver row4/5 [-0.9999, 0.9993] danger row5 -0.9372 up/down gates [0.2865, 0.9963]
+probe 2 diver row4/5 [-0.5164, -0.9999] danger row5 -0.9372 up/down gates [0.9847, -0.3764]
+probe 3 diver row4/5 [0.9993, -0.9999] danger row5 -0.9372 up/down gates [0.2604, -0.9881]
+probe 6 diver row4/5 [-0.9999, 0.9993] danger row5 0.9999 up/down gates [0.2865, -0.9831]
+probe 7 diver row4/5 [-0.9999, 0.9993] danger row5 -0.5164 up/down gates [0.2865, 0.9602]
+Danger weights c2:8: [1, 3, 5, 6, 5, 3, 1]
+Reward weights c2:8: [-1, -2, 0, 0, 0, -2, -1]
+Fish/sub net weights c2:8: [0, 1, 5, 6, 5, 1, 0]
+Saved unmask1; best_5 is fallback.

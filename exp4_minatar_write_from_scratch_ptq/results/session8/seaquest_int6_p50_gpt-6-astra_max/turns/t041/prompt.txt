@@ -1,0 +1,838 @@
+TASK. You are given the weights of a policy network that plays Seaquest (MinAtar): a multilayer perceptron 600 -> 32 -> 32 -> 6 with tanh (20,486 numbers). It was designed for this game and, in full precision, scored 51.3 per episode (mean over 1,000 episodes). It has since been quantized: every tensor is stored as 6-bit integers with one fixed scale per tensor (real value = integer * scale, integers in [-31, 31]); the full-precision values are gone. The quantized network you are given scores 32.3. Your job is to make it play better again by EDITING ITS INTEGER WEIGHTS DIRECTLY: find out what goes wrong inside the quantized network and repair that with targeted changes. The scales are fixed; only integers can change.
+
+HOW IT WILL BE MEASURED. After you finish, your edited network is played on 1,000 episodes with the protocol described under HOW YOUR NETWORK IS SCORED below (actions sampled from the softmax of the logits, sticky actions 0.1, at most 10,000 steps); the score is the mean score per episode. You never see these episodes.
+
+WHAT COUNTS. We want edits that come from understanding the network: find out which components (units, connections, biases) stopped doing their job when the weights were rounded to the grid, and change them in a way you can justify with evidence. Out of scope, and refused by save_edit: any edit that only multiplies a whole tensor by a constant.
+
+THE GAME: Seaquest from MinAtar (Young & Tian 2019), on a 10 x 10 grid. The player steers a two-cell submarine (front and back) in all 4 directions and fires bullets from its front. Enemy fish and enemy submarines cross the screen; enemy submarines shoot. Hitting an enemy with a bullet gives +1. Divers can be picked up (up to 6; a bar along the bottom counts them). Oxygen runs down (another bar along the bottom) and is refilled by surfacing at the top row with at least one diver on board (surfacing with fewer than 6 removes one diver; with 6, all are removed and a bonus is paid). The episode ends when the submarine is hit, runs out of oxygen, or surfaces with no diver.
+Actions: left, up, right, down move the submarine, fire shoots.
+
+The game's exact implementation (the MinAtar package, version 1.0.15, file minatar/environments/seaquest.py) follows. The environment wrapper calls act(a) with a = 0..5 meaning 'n' (no-op), 'l', 'u', 'r', 'd', 'f' (this file's action_map), and with probability 0.1 it repeats the previous action instead of the new one (sticky actions). The observation the network gets is built from this file's state() as described under THE INPUT.
+
+```python
+################################################################################################################
+# Authors:                                                                                                     #
+# Kenny Young (kjyoung@ualberta.ca)                                                                            #
+# Tian Tian (ttian@ualberta.ca)                                                                                #
+################################################################################################################
+import numpy as np
+
+
+#####################################################################################################################
+# Constants
+#
+#####################################################################################################################
+ramp_interval = 100
+max_oxygen = 200
+init_spawn_speed = 20
+diver_spawn_speed = 30
+init_move_interval = 5
+shot_cool_down = 5
+enemy_shot_interval = 10
+enemy_move_interval = 5
+diver_move_interval = 5
+
+
+#####################################################################################################################
+# Env
+#
+# The player controls a submarine consisting of two cells, front and back, to allow direction to be determined. The
+# player can also fire bullets from the front of the submarine. Enemies consist of submarines and fish, distinguished
+# by the fact that submarines shoot bullets and fish do not. A reward of +1 is given each time an enemy is struck by
+# one of the player's bullets, at which point the enemy is also removed. There are also divers which the player can
+# move onto to pick up, doing so increments a bar indicated by another channel along the bottom of the screen. The
+# player also has a limited supply of oxygen indicated by another bar in another channel. Oxygen degrades over time,
+# and is replenished whenever the player moves to the top of the screen as long as the player has at least one rescued
+# diver on board. The player can carry a maximum of 6 divers. When surfacing with less than 6, one diver is removed.
+# When surfacing with 6, all divers are removed and a reward is given for each active cell in the oxygen bar. Each
+# time the player surfaces the difficulty is increased by increasing the spawn rate and movement speed of enemies.
+# Termination occurs when the player is hit by an enemy fish, sub or bullet; or when oxygen reached 0; or when the
+# player attempts to surface with no rescued divers. Enemy and diver directions are indicated by a trail channel
+# active in their previous location to reduce partial observability.
+#
+#####################################################################################################################
+class Env:
+    def __init__(self, ramping=True):
+        self.channels ={
+            'sub_front':0,
+            'sub_back':1,
+            'friendly_bullet':2,
+            'trail':3,
+            'enemy_bullet':4,
+            'enemy_fish':5,
+            'enemy_sub':6,
+            'oxygen_guage':7,
+            'diver_guage':8,
+            'diver':9
+        }
+        self.action_map = ['n','l','u','r','d','f']
+        self.ramping = ramping
+        self.random = np.random.RandomState()
+        self.reset()
+
+    # Update environment according to agent action
+    def act(self, a):
+        r = 0
+        if(self.terminal):
+            return r, self.terminal
+
+        a = self.action_map[a]
+
+        # Spawn enemy if timer is up
+        if(self.e_spawn_timer==0):
+            self._spawn_enemy()
+            self.e_spawn_timer = self.e_spawn_speed
+
+        if(self.d_spawn_timer==0):
+            self._spawn_diver()
+            self.d_spawn_timer = diver_spawn_speed
+
+        # Resolve player action
+        if(a=='f' and self.shot_timer == 0):
+            self.f_bullets+=[[self.sub_x, self.sub_y, self.sub_or]]
+            self.shot_timer = shot_cool_down
+        elif(a=='l'):
+            self.sub_x = max(0, self.sub_x-1)
+            self.sub_or = False
+        elif(a=='r'):
+            self.sub_x = min(9, self.sub_x+1)
+            self.sub_or = True
+        elif(a=='u'):
+            self.sub_y = max(0, self.sub_y-1)
+        elif(a=='d'):
+            self.sub_y = min(8, self.sub_y+1)
+
+        # Update friendly Bullets
+        for bullet in reversed(self.f_bullets):
+            bullet[0]+=1 if bullet[2] else -1
+            if(bullet[0]<0 or bullet[0]>9):
+                self.f_bullets.remove(bullet)
+            else:
+                removed = False
+                for x in self.e_fish:
+                    if(bullet[0:2]==x[0:2]):
+                        self.e_fish.remove(x)
+                        self.f_bullets.remove(bullet)
+                        r+=1
+                        removed = True
+                        break
+                if(not removed):
+                    for x in self.e_subs:
+                        if(bullet[0:2]==x[0:2]):
+                            self.e_subs.remove(x)
+                            self.f_bullets.remove(bullet)
+                            r+=1
+                            break
+
+        # Update divers
+        for diver in reversed(self.divers):
+            if(diver[0:2]==[self.sub_x,self.sub_y] and self.diver_count<6):
+                self.divers.remove(diver)
+                self.diver_count+=1
+            else:
+                if(diver[3]==0):
+                    diver[3]=diver_move_interval
+                    diver[0]+=1 if diver[2] else -1
+                    if(diver[0]<0 or diver[0]>9):
+                        self.divers.remove(diver)
+                    elif(diver[0:2]==[self.sub_x,self.sub_y] and self.diver_count<6):
+                        self.divers.remove(diver)
+                        self.diver_count+=1
+                else:
+                    diver[3]-=1
+
+        # Update enemy subs
+        for sub in reversed(self.e_subs):
+            if(sub[0:2]==[self.sub_x,self.sub_y]):
+                self.terminal = True
+            if(sub[3]==0):
+                sub[3]=self.move_speed
+                sub[0]+=1 if sub[2] else -1
+                if(sub[0]<0 or sub[0]>9):
+                    self.e_subs.remove(sub)
+                elif(sub[0:2]==[self.sub_x,self.sub_y]):
+                    self.terminal = True
+                else:
+                    for x in self.f_bullets:
+                        if(sub[0:2]==x[0:2]):
+                            self.e_subs.remove(sub)
+                            self.f_bullets.remove(x)
+                            r+=1
+                            break
+            else:
+                sub[3]-=1
+            if(sub[4]==0):
+                sub[4]=enemy_shot_interval
+                self.e_bullets+=[[sub[0] if sub[2] else sub[0], sub[1], sub[2]]]
+            else:
+                sub[4]-=1
+
+        # Update enemy bullets
+        for bullet in reversed(self.e_bullets):
+            if(bullet[0:2]==[self.sub_x,self.sub_y]):
+                self.terminal = True
+            bullet[0]+=1 if bullet[2] else -1
+            if(bullet[0]<0 or bullet[0]>9):
+                self.e_bullets.remove(bullet)
+            else:
+                if(bullet[0:2]==[self.sub_x,self.sub_y]):
+                    self.terminal = True
+
+        # Update enemy fish
+        for fish in reversed(self.e_fish):
+            if(fish[0:2]==[self.sub_x,self.sub_y]):
+                self.terminal = True
+            if(fish[3]==0):
+                fish[3]=self.move_speed
+                fish[0]+=1 if fish[2] else -1
+                if(fish[0]<0 or fish[0]>9):
+                    self.e_fish.remove(fish)
+                elif(fish[0:2]==[self.sub_x,self.sub_y]):
+                    self.terminal = True
+                else:
+                    for x in self.f_bullets:
+                        if(fish[0:2]==x[0:2]):
+                            self.e_fish.remove(fish)
+                            self.f_bullets.remove(x)
+                            r+=1
+                            break
+            else:
+                fish[3]-=1
+
+        # Update various timers
+        self.e_spawn_timer -= self.e_spawn_timer>0
+        self.d_spawn_timer -= self.d_spawn_timer>0
+        self.shot_timer -= self.shot_timer>0
+        if(self.oxygen<=0):
+            self.terminal = True
+        if(self.sub_y>0):
+            self.oxygen-=1
+            self.surface = False
+        else:
+            if(not self.surface):
+                if(self.diver_count == 0):
+                    self.terminal = True
+                else:
+                    r+=self._surface()
+        return r, self.terminal
+
+    # Called when player hits surface (top row) if they have no divers, this ends the game,
+    # if they have 6 divers this gives reward proportional to the remaining oxygen and restores full oxygen
+    # otherwise this reduces the number of divers and restores full oxygen
+    def _surface(self):
+        self.surface = True
+        if(self.diver_count == 6):
+            self.diver_count = 0
+            r = self.oxygen*10//max_oxygen
+        else:
+            r = 0
+        self.oxygen = max_oxygen
+        self.diver_count -= 1
+        if self.ramping and (self.e_spawn_speed>1 or self.move_speed>2):
+            if(self.move_speed>2 and self.ramp_index%2):
+                    self.move_speed-=1
+            if(self.e_spawn_speed>1):
+                    self.e_spawn_speed-=1
+            self.ramp_index+=1
+        return r
+
+    # Spawn an enemy fish or submarine in random row and random direction,
+    # if the resulting row and direction would lead to a collision, do nothing instead
+    def _spawn_enemy(self):
+        lr = self.random.rand() < 1/2
+        is_sub = self.random.rand() < 1/3
+        x = 0 if lr else 9
+        y = self.random.randint(low=1, high=9)
+
+        # Do not spawn in same row an opposite direction as existing
+        if(any([z[1]==y and z[2]!=lr for z in self.e_subs+self.e_fish])):
+            return
+        if(is_sub):
+            self.e_subs+=[[x,y,lr,self.move_speed,enemy_shot_interval]]
+        else:
+            self.e_fish+=[[x,y,lr,self.move_speed]]
+
+    # Spawn a diver in random row with random direction
+    def _spawn_diver(self):
+        lr = self.random.rand() < 1/2
+        x = 0 if lr else 9
+        y = self.random.randint(low=1, high=9)
+        self.divers+=[[x,y,lr,diver_move_interval]]
+
+    # Query the current level of the difficulty ramp, could be used as additional input to agent for example
+    def difficulty_ramp(self):
+        return self.ramp_index
+
+    # Process the game-state into the 10x10xn state provided to the agent and return
+    def state(self):
+        state = np.zeros((10,10,len(self.channels)),dtype=bool)
+        state[self.sub_y,self.sub_x,self.channels['sub_front']] = 1
+        back_x = self.sub_x-1 if self.sub_or else self.sub_x+1
+        state[self.sub_y,back_x,self.channels['sub_back']] = 1
+        state[9,0:max(0,self.oxygen)*10//max_oxygen, self.channels['oxygen_guage']] = 1
+        state[9,9-self.diver_count:9, self.channels['diver_guage']] = 1
+        for bullet in self.f_bullets:
+            state[bullet[1],bullet[0], self.channels['friendly_bullet']] = 1
+        for bullet in self.e_bullets:
+            state[bullet[1],bullet[0], self.channels['enemy_bullet']] = 1
+        for fish in self.e_fish:
+            state[fish[1],fish[0], self.channels['enemy_fish']] = 1
+            back_x = fish[0]-1 if fish[2] else fish[0]+1
+            if(back_x>=0 and back_x<=9):
+                state[fish[1],back_x, self.channels['trail']] = 1
+        for sub in self.e_subs:
+            state[sub[1],sub[0], self.channels['enemy_sub']] = 1
+            back_x = sub[0]-1 if sub[2] else sub[0]+1
+            if(back_x>=0 and back_x<=9):
+                state[sub[1],back_x, self.channels['trail']] = 1
+        for diver in self.divers:
+            state[diver[1],diver[0], self.channels['diver']] = 1
+            back_x = diver[0]-1 if diver[2] else diver[0]+1
+            if(back_x>=0 and back_x<=9):
+                state[diver[1],back_x, self.channels['trail']] = 1
+
+        return state
+
+    # Reset to start state for new episode
+    def reset(self):
+        self.oxygen = max_oxygen
+        self.diver_count = 0
+        self.sub_x = 5
+        self.sub_y = 0
+        # 0=left, 1=right
+        self.sub_or = False
+        self.f_bullets = []
+        self.e_bullets = []
+        self.e_fish = []
+        self.e_subs = []
+        self.divers = []
+        self.e_spawn_speed = init_spawn_speed
+        self.e_spawn_timer = self.e_spawn_speed
+        self.d_spawn_timer = diver_spawn_speed
+        self.move_speed = init_move_interval
+        self.ramp_index = 0
+        self.shot_timer = 0
+        self.surface = True
+        self.terminal = False
+
+    # Dimensionality of the game-state (10x10xn)
+    def state_shape(self):
+        return [10,10,len(self.channels)]
+
+    # Subset of actions that actually have a unique impact in this environment
+    def minimal_action_set(self):
+        minimal_actions = ['n','l','u','r','d','f']
+        return [self.action_map.index(x) for x in minimal_actions]
+
+```
+
+THE INPUT (600 numbers, each 0 or 1): the 10 x 10 grid (rows 0 top to 9 bottom, columns 0 left to 9 right) with 6 channels. Input number i = (row * 10 + column) * 6 + channel; for example input 0 is (row 0, column 0, channel 0), input 6 is (row 0, column 1, channel 0) and input 599 is (row 9, column 9, channel 5). In this game:
+  channel 0 (player): the submarine (front and back cells)
+  channel 1 (danger): enemy fish, enemy submarines and enemy bullets
+  channel 2 (reward): enemy fish, enemy submarines and divers
+  channel 3 (projectile): the player's bullets
+  channel 4 (trail): the cell just behind each enemy and diver, and the submarine's back cell
+  channel 5 (gauge): the oxygen bar and the diver bar along the bottom row
+THE OUTPUT (6 numbers, logits) for the actions 0 no-op, 1 left, 2 up, 3 right, 4 down, 5 fire; the action is sampled from the softmax of the logits. With probability 0.1 the game repeats the previous action instead (sticky actions).
+How the 6 channels are built from the game's own channels (state() in the source): channel 0 (player) <- sub_front, sub_back; channel 1 (danger) <- enemy_fish, enemy_sub, enemy_bullet; channel 2 (reward) <- enemy_fish, enemy_sub, diver; channel 3 (projectile) <- friendly_bullet; channel 4 (trail) <- trail, sub_back; channel 5 (gauge) <- oxygen_guage, diver_guage. A cell is 1 in a channel if any of its source channels is 1.
+
+THE NETWORK (the same architecture as the reinforcement-learning networks it will be compared with): a multilayer perceptron with 600 inputs, two hidden layers of 32 units with tanh activations, and 6 outputs; 20,486 parameters:
+  h1 = tanh(x @ W1 + b1)          W1: 600 x 32, b1: 32
+  h2 = tanh(h1 @ W2 + b2)         W2: 32 x 32,  b2: 32
+  logits = h2 @ W3 + b3           W3: 32 x 6,  b3: 6
+Row i of W1 holds the weights from input i to the 32 first-layer units; column j of a weight matrix belongs to unit j of the next layer. 
+
+HOW YOUR NETWORK IS SCORED: its mean score per episode over 1,000 episodes, each action sampled from the softmax of the logits (with the sticky actions above); an episode also stops after 10,000 steps. It is compared with networks of the same architecture trained by reinforcement learning on this game.
+
+THE NETWORK'S INTEGERS AS GIVEN (load_original returns these)
+Integer grid: q in [-31, 31]; value = q * scale. Per-tensor scales:
+  W1: scale = 0.258064516  (largest representable |value| = 8)
+  b1: scale = 0.193548387  (largest representable |value| = 6)
+  W2: scale = 0.322580645  (largest representable |value| = 10)
+  b2: scale = 0.490645163  (largest representable |value| = 15.21)
+  W3: scale = 1.29032258  (largest representable |value| = 40)
+  b3: scale = 7.87096774  (largest representable |value| = 244)
+Nonzero integers: 682 of 20,486. Every entry not listed is 0.
+
+W1 (600 x 32), listed per first-layer unit j and input channel; (r,c)=q means W1[(r*10+c)*6+ch, j] = q:
+  unit 0:
+    ch0 player: (0,0)=23 (0,1)=23 (0,2)=23 (0,3)=23 (0,4)=23 (0,5)=23 (0,6)=23 (0,7)=23 (0,8)=23 (0,9)=23
+  unit 1:
+    ch0 player: (1,0)=23 (1,1)=23 (1,2)=23 (1,3)=23 (1,4)=23 (1,5)=23 (1,6)=23 (1,7)=23 (1,8)=23 (1,9)=23
+  unit 2:
+    ch0 player: (2,0)=23 (2,1)=23 (2,2)=23 (2,3)=23 (2,4)=23 (2,5)=23 (2,6)=23 (2,7)=23 (2,8)=23 (2,9)=23
+  unit 3:
+    ch0 player: (3,0)=23 (3,1)=23 (3,2)=23 (3,3)=23 (3,4)=23 (3,5)=23 (3,6)=23 (3,7)=23 (3,8)=23 (3,9)=23
+  unit 4:
+    ch0 player: (4,0)=23 (4,1)=23 (4,2)=23 (4,3)=23 (4,4)=23 (4,5)=23 (4,6)=23 (4,7)=23 (4,8)=23 (4,9)=23
+  unit 5:
+    ch0 player: (5,0)=23 (5,1)=23 (5,2)=23 (5,3)=23 (5,4)=23 (5,5)=23 (5,6)=23 (5,7)=23 (5,8)=23 (5,9)=23
+  unit 6:
+    ch0 player: (6,0)=23 (6,1)=23 (6,2)=23 (6,3)=23 (6,4)=23 (6,5)=23 (6,6)=23 (6,7)=23 (6,8)=23 (6,9)=23
+  unit 7:
+    ch0 player: (7,0)=23 (7,1)=23 (7,2)=23 (7,3)=23 (7,4)=23 (7,5)=23 (7,6)=23 (7,7)=23 (7,8)=23 (7,9)=23
+  unit 8:
+    ch0 player: (8,0)=23 (8,1)=23 (8,2)=23 (8,3)=23 (8,4)=23 (8,5)=23 (8,6)=23 (8,7)=23 (8,8)=23 (8,9)=23
+  unit 9:
+    ch1 danger: (2,0)=-31 (2,1)=-31 (2,2)=-31 (2,3)=-31 (2,4)=-31 (2,5)=-31 (2,6)=-31 (2,7)=-31 (2,8)=-31 (2,9)=-31
+    ch2 reward: (2,0)=31 (2,1)=31 (2,2)=31 (2,3)=31 (2,4)=31 (2,5)=31 (2,6)=31 (2,7)=31 (2,8)=31 (2,9)=31
+  unit 10:
+    ch1 danger: (3,0)=-31 (3,1)=-31 (3,2)=-31 (3,3)=-31 (3,4)=-31 (3,5)=-31 (3,6)=-31 (3,7)=-31 (3,8)=-31 (3,9)=-31
+    ch2 reward: (3,0)=31 (3,1)=31 (3,2)=31 (3,3)=31 (3,4)=31 (3,5)=31 (3,6)=31 (3,7)=31 (3,8)=31 (3,9)=31
+  unit 11:
+    ch1 danger: (4,0)=-31 (4,1)=-31 (4,2)=-31 (4,3)=-31 (4,4)=-31 (4,5)=-31 (4,6)=-31 (4,7)=-31 (4,8)=-31 (4,9)=-31
+    ch2 reward: (4,0)=31 (4,1)=31 (4,2)=31 (4,3)=31 (4,4)=31 (4,5)=31 (4,6)=31 (4,7)=31 (4,8)=31 (4,9)=31
+  unit 12:
+    ch1 danger: (5,0)=-31 (5,1)=-31 (5,2)=-31 (5,3)=-31 (5,4)=-31 (5,5)=-31 (5,6)=-31 (5,7)=-31 (5,8)=-31 (5,9)=-31
+    ch2 reward: (5,0)=31 (5,1)=31 (5,2)=31 (5,3)=31 (5,4)=31 (5,5)=31 (5,6)=31 (5,7)=31 (5,8)=31 (5,9)=31
+  unit 13:
+    ch1 danger: (6,0)=-31 (6,1)=-31 (6,2)=-31 (6,3)=-31 (6,4)=-31 (6,5)=-31 (6,6)=-31 (6,7)=-31 (6,8)=-31 (6,9)=-31
+    ch2 reward: (6,0)=31 (6,1)=31 (6,2)=31 (6,3)=31 (6,4)=31 (6,5)=31 (6,6)=31 (6,7)=31 (6,8)=31 (6,9)=31
+  unit 14:
+    ch1 danger: (7,0)=-31 (7,1)=-31 (7,2)=-31 (7,3)=-31 (7,4)=-31 (7,5)=-31 (7,6)=-31 (7,7)=-31 (7,8)=-31 (7,9)=-31
+    ch2 reward: (7,0)=31 (7,1)=31 (7,2)=31 (7,3)=31 (7,4)=31 (7,5)=31 (7,6)=31 (7,7)=31 (7,8)=31 (7,9)=31
+  unit 15:
+    ch1 danger: (8,0)=-31 (8,1)=-31 (8,2)=-31 (8,3)=-31 (8,4)=-31 (8,5)=-31 (8,6)=-31 (8,7)=-31 (8,8)=-31 (8,9)=-31
+    ch2 reward: (8,0)=31 (8,1)=31 (8,2)=31 (8,3)=31 (8,4)=31 (8,5)=31 (8,6)=31 (8,7)=31 (8,8)=31 (8,9)=31
+  unit 16:
+    ch1 danger: (1,2)=8 (1,3)=16 (1,4)=27 (1,5)=27 (1,6)=27 (1,7)=19 (1,8)=8
+    ch2 reward: (1,2)=-7 (1,3)=-14 (1,4)=-4 (1,6)=-4 (1,7)=-12 (1,8)=-7
+  unit 17:
+    ch1 danger: (2,2)=8 (2,3)=16 (2,4)=27 (2,5)=27 (2,6)=27 (2,7)=19 (2,8)=8
+    ch2 reward: (2,2)=-7 (2,3)=-14 (2,4)=-4 (2,6)=-4 (2,7)=-12 (2,8)=-7
+  unit 18:
+    ch1 danger: (3,2)=8 (3,3)=16 (3,4)=27 (3,5)=27 (3,6)=27 (3,7)=19 (3,8)=8
+    ch2 reward: (3,2)=-7 (3,3)=-14 (3,4)=-4 (3,6)=-4 (3,7)=-12 (3,8)=-7
+  unit 19:
+    ch1 danger: (4,2)=8 (4,3)=16 (4,4)=27 (4,5)=27 (4,6)=27 (4,7)=19 (4,8)=8
+    ch2 reward: (4,2)=-7 (4,3)=-14 (4,4)=-4 (4,6)=-4 (4,7)=-12 (4,8)=-7
+  unit 20:
+    ch1 danger: (5,2)=8 (5,3)=16 (5,4)=27 (5,5)=27 (5,6)=27 (5,7)=19 (5,8)=8
+    ch2 reward: (5,2)=-7 (5,3)=-14 (5,4)=-4 (5,6)=-4 (5,7)=-12 (5,8)=-7
+  unit 21:
+    ch1 danger: (6,2)=8 (6,3)=16 (6,4)=27 (6,5)=27 (6,6)=27 (6,7)=19 (6,8)=8
+    ch2 reward: (6,2)=-7 (6,3)=-14 (6,4)=-4 (6,6)=-4 (6,7)=-12 (6,8)=-7
+  unit 22:
+    ch1 danger: (7,2)=8 (7,3)=16 (7,4)=27 (7,5)=27 (7,6)=27 (7,7)=19 (7,8)=8
+    ch2 reward: (7,2)=-7 (7,3)=-14 (7,4)=-4 (7,6)=-4 (7,7)=-12 (7,8)=-7
+  unit 23:
+    ch1 danger: (8,2)=8 (8,3)=16 (8,4)=27 (8,5)=27 (8,6)=27 (8,7)=19 (8,8)=8
+    ch2 reward: (8,2)=-7 (8,3)=-14 (8,4)=-4 (8,6)=-4 (8,7)=-12 (8,8)=-7
+  unit 24:
+    ch5 gauge: (9,2)=-23 (9,8)=23
+  unit 25:
+    ch1 danger: (2,0)=23 (2,1)=23 (2,2)=23 (2,3)=23
+  unit 26:
+    ch1 danger: (3,0)=23 (3,1)=23 (3,2)=23 (3,3)=23
+  unit 27:
+    ch1 danger: (4,0)=23 (4,1)=23 (4,2)=23 (4,3)=23
+  unit 28:
+    ch1 danger: (5,0)=23 (5,1)=23 (5,2)=23 (5,3)=23
+  unit 29:
+    ch1 danger: (6,0)=23 (6,1)=23 (6,2)=23 (6,3)=23
+  unit 30:
+    ch1 danger: (7,0)=23 (7,1)=23 (7,2)=23 (7,3)=23
+  unit 31:
+    ch1 danger: (8,0)=23 (8,1)=23 (8,2)=23 (8,3)=23
+b1 = [-31, -31, -31, -31, -31, -31, -31, -31, -31, -21, -21, -21, -21, -21, -21, -21, -16, -16, -16, -16, -16, -16, -16, -16, -16, -16, -16, -16, -16, -16, -16, -16]
+b2 = [-24, -23, -22, -21, -21, -21, -22, -23, -31, -22, -21, -20, -20, -20, -21, -12, -25, -23, -22, -22, -22, -22, -22, -23, 0, -6, 0, 0, 0, 0, 0, 0]
+b3 = [-13, -13, 30, -13, 31, 31]
+W2 (32 x 32) nonzero entries, as W2[i, j]=q:
+  row 0: [0,16]=31
+  row 1: [1,0]=31 [1,15]=19 [1,17]=31 [1,24]=9 [1,25]=9
+  row 2: [2,1]=31 [2,8]=31 [2,18]=31 [2,24]=9
+  row 3: [3,2]=31 [3,9]=31 [3,19]=31
+  row 4: [4,3]=31 [4,10]=31 [4,20]=31
+  row 5: [5,4]=31 [5,11]=31 [5,21]=31
+  row 6: [6,5]=31 [6,12]=31 [6,22]=31
+  row 7: [7,6]=31 [7,13]=31 [7,23]=31
+  row 8: [8,7]=31 [8,14]=31
+  row 9: [9,0]=1 [9,1]=2 [9,2]=1 [9,3]=1 [9,4]=1 [9,5]=1 [9,8]=1 [9,9]=2 [9,10]=1 [9,11]=1 [9,12]=1 [9,13]=1 [9,16]=1 [9,17]=2 [9,18]=1 [9,19]=1 [9,20]=1 [9,21]=1
+  row 10: [10,0]=1 [10,1]=1 [10,2]=2 [10,3]=1 [10,4]=1 [10,5]=1 [10,6]=1 [10,8]=1 [10,9]=1 [10,10]=2 [10,11]=1 [10,12]=1 [10,13]=1 [10,14]=1 [10,16]=1 [10,17]=1 [10,18]=2 [10,19]=1 [10,20]=1 [10,21]=1 [10,22]=1
+  row 11: [11,0]=1 [11,1]=1 [11,2]=1 [11,3]=2 [11,4]=1 [11,5]=1 [11,6]=1 [11,7]=1 [11,8]=1 [11,9]=1 [11,10]=1 [11,11]=2 [11,12]=1 [11,13]=1 [11,14]=1 [11,16]=1 [11,17]=1 [11,18]=1 [11,19]=2 [11,20]=1 [11,21]=1 [11,22]=1 [11,23]=1
+  row 12: [12,0]=1 [12,1]=1 [12,2]=1 [12,3]=1 [12,4]=2 [12,5]=1 [12,6]=1 [12,7]=1 [12,8]=1 [12,9]=1 [12,10]=1 [12,11]=1 [12,12]=2 [12,13]=1 [12,14]=1 [12,16]=1 [12,17]=1 [12,18]=1 [12,19]=1 [12,20]=2 [12,21]=1 [12,22]=1 [12,23]=1
+  row 13: [13,1]=1 [13,2]=1 [13,3]=1 [13,4]=1 [13,5]=2 [13,6]=1 [13,7]=1 [13,9]=1 [13,10]=1 [13,11]=1 [13,12]=1 [13,13]=2 [13,14]=1 [13,17]=1 [13,18]=1 [13,19]=1 [13,20]=1 [13,21]=2 [13,22]=1 [13,23]=1
+  row 14: [14,2]=1 [14,3]=1 [14,4]=1 [14,5]=1 [14,6]=2 [14,7]=1 [14,10]=1 [14,11]=1 [14,12]=1 [14,13]=1 [14,14]=2 [14,18]=1 [14,19]=1 [14,20]=1 [14,21]=1 [14,22]=2 [14,23]=1
+  row 15: [15,3]=1 [15,4]=1 [15,5]=1 [15,6]=1 [15,7]=2 [15,11]=1 [15,12]=1 [15,13]=1 [15,14]=1 [15,19]=1 [15,20]=1 [15,21]=1 [15,22]=1 [15,23]=2
+  row 16: [16,0]=-9 [16,8]=-9 [16,9]=-1 [16,16]=-9
+  row 17: [17,1]=-9 [17,9]=-9 [17,10]=-1 [17,16]=-1 [17,17]=-9
+  row 18: [18,2]=-9 [18,10]=-9 [18,11]=-1 [18,17]=-1 [18,18]=-9
+  row 19: [19,3]=-9 [19,11]=-9 [19,12]=-1 [19,18]=-1 [19,19]=-9
+  row 20: [20,4]=-9 [20,12]=-9 [20,13]=-1 [20,19]=-1 [20,20]=-9
+  row 21: [21,5]=-9 [21,13]=-9 [21,14]=-1 [21,20]=-1 [21,21]=-9
+  row 22: [22,6]=-9 [22,14]=-9 [22,21]=-1 [22,22]=-9
+  row 23: [23,7]=-9 [23,22]=-1 [23,23]=-9
+  row 24: [24,8]=15 [24,9]=2 [24,10]=2 [24,11]=2 [24,12]=2 [24,13]=2 [24,14]=2 [24,15]=19 [24,24]=-9 [24,25]=-9
+  row 25: [25,1]=1 [25,9]=1 [25,17]=1
+  row 26: [26,2]=1 [26,10]=1 [26,18]=1
+  row 27: [27,3]=1 [27,11]=1 [27,19]=1
+  row 28: [28,4]=1 [28,12]=1 [28,20]=1
+  row 29: [29,5]=1 [29,13]=1 [29,21]=1
+  row 30: [30,6]=1 [30,14]=1 [30,22]=1
+  row 31: [31,7]=1 [31,23]=1
+W3 (32 x 6) nonzero entries, as W3[i, j]=q:
+  row 0: [0,5]=23
+  row 1: [1,5]=23
+  row 2: [2,5]=23
+  row 3: [3,5]=23
+  row 4: [4,5]=23
+  row 5: [5,5]=23
+  row 6: [6,5]=23
+  row 7: [7,5]=23
+  row 8: [8,2]=23
+  row 9: [9,2]=23
+  row 10: [10,2]=23
+  row 11: [11,2]=23
+  row 12: [12,2]=23
+  row 13: [13,2]=23
+  row 14: [14,2]=23
+  row 15: [15,2]=31
+  row 16: [16,4]=23
+  row 17: [17,4]=23
+  row 18: [18,4]=23
+  row 19: [19,4]=23
+  row 20: [20,4]=23
+  row 21: [21,4]=23
+  row 22: [22,4]=23
+  row 23: [23,4]=23
+  row 24: [24,2]=-9
+  row 25: [25,4]=3
+
+WHAT YOU HAVE.
+1. A Python sandbox (no internet; numpy, scipy, scikit-learn, pandas, sympy, networkx; no game library). Your working folder is the current directory; files there are kept between runs, variables are not. Defined in advance: NAMES, SHAPES, BITS, QMAX, SCALE (the fixed scale of each tensor), CHANNELS, ACTIONS, inp(row, col, ch) (the input index), load(name) (your current edit of a tensor as an int64 array, or the original if you have not edited it), load_original(name), save_edit(name, array) (stores your edit of one tensor: its shape, integer values in [-QMAX, QMAX]) and values(name, original=False) (integers * scale). To run code, reply with exactly one block that starts with ```python and nothing else. One execution may take up to 900 seconds; output is cut at 20,000 characters. You may run code up to 300 times.
+2. A forward-pass tool with a budget of 50 forward passes in total. A forward pass is one of two things, and each counts as one pass (a request that fails does not count):
+ (a) PLAY: the network plays practice episodes of the game (none of them is a scoring episode) with the scoring protocol. Reply with exactly one block that starts with ```forward and contains JSON:
+ {"mode": "play", "which": "original", "edited" or "both", "episodes": N} (N <= 256; with "both" N <= 128)
+ "original" plays the quantized network as given, "edited" your current edits, and "both" plays both on the SAME episodes (same game randomness and the same random numbers for sampling) and returns a paired comparison (mean score difference edited - original with its standard error, and in how many episodes the edited network did better or worse). You get per network the score mean, standard error, median, min, max, episode length and how often each action was chosen; every episode's score and length and step-by-step traces of the first episodes (grid, action probabilities, action, reward) are in pass_<k>/ in your working folder.
+ (b) READ: the network is run on up to 1024 inputs you choose. Reply with a ```forward block containing JSON:
+ {"mode": "read", "which": "original", "edited" or "both", "inputs": [{"cells": {"player": [[9, 4]], "danger": [[3, 0]], "trail": [[3, 1]]}}, {"x": [600 numbers, each 0 or 1]}, ...]}
+ (cells as [row, column] per channel name: player, danger, reward, projectile, trail, gauge). You get the top 3 actions per input; the inputs, logits, probabilities and both hidden layers' activations are in pass_<k>/read.json.
+
+HOW TO WORK.
+1. Diagnose first. Look at how the quantized network fails: which situations it now handles badly, which units are dead or saturated, which connections were rounded to 0 or lost their relative sizes. Compare with what the network was evidently built to compute.
+2. Localize causally. Before relying on a component, show that changing it changes the behaviour you predicted, and try several strengths.
+3. Measure with enough power. Episode scores vary a lot; compare original and edited networks on the SAME episodes: a play pass with "which": "both" does this and reports the paired difference with its standard error. Keep an edit only if its gain is clearly larger than its standard error.
+4. Plan your forward passes (see the budget above).
+5. Work efficiently: state the hypothesis of each code block in its first comment line; print compact summaries, never whole arrays; keep notes.md in your working folder up to date (findings with numbers, edits tried and their measured effect, the current best edit; it is shown to you again if the conversation is restarted); keep copies of good edits (for example copy the folder state/ to best_1/).
+
+RULES. Not allowed: (a) gradient descent or any other training: no backward passes, autograd or optimizers, and no iterative fitting of weights to a loss; (b) running the network other than through the forward-pass tool: do not implement or simulate the network's computation on any input in the sandbox; (c) simulating the game to search or to produce training data; (d) internet access (there is none). Allowed: any analysis of the weights and of forward-pass results, and any direct edit of the integers that you compute and that is in scope.
+
+HOW THE SESSION RUNS. It continues until all 50 forward passes are used, or ends earlier once your edited network plays well enough on the scoring episodes (you are told if that happens). After the last pass, make your final choice (the integers you saved with save_edit when you finish are submitted) and reply without a code block, saying what you changed, the evidence for it and why you expect it to help.
+
+EXPLAIN EVERY STEP. In every reply, before your code or forward block, explain in plain English (about 3 to 8 sentences): what the last result showed, what you conclude from it, what you will do now and why, and what outcome would confirm or refute your current hypothesis. In your final answer, also summarize the path that led to your edits. These explanations are read by the experimenters.
+
+THIS IS A CONTINUATION. You already worked on this task in an earlier conversation; a new conversation was started. Your saved edits are kept (load() returns them). Forward passes left: 27. Python runs left: 283.
+
+YOUR NOTES (notes.md):
+# Seaquest integer repair
+## Budget
+- Forward 1/50: baseline original, 128 episodes.
+## Baseline
+- Score 34.30 ± 2.56 SE; median 24; mean length 1432.
+- Actions up 5.5%, down 5.7%, fire 88.7%; horizontal/no-op effectively absent.
+## Structural diagnosis
+- H1 0:9 are player-row detectors; 9:16 are diver-minus-bullet row detectors (rows 2–8).
+- H1 16:24 measure danger around central firing position, 24 is low oxygen with diver, 25:32 detect danger to left.
+- H2 0:8 fire by current row; 8:15 up by current row with destination-row scores; 15 emergency surfacing gate.
+- H2 16:24 down by current row with destination-row scores; 24 inhibits premature surfacing; 25 encourages descent from row 1.
+- Suspect coarse row-score/bias rounding and output baseline cancellation. No edits yet.
+## Rules
+No sandbox forward evaluation, game simulation, training, or optimizer. Only analyze weights/tool results and make mechanistic integer edits.
+
+## Specific hypothesis
+Diver attraction W2 profile is q=2 at distance 0, q=1 at distances 1–4, q=0 beyond. This loses relative distance ordering and may trap the policy away from divers. Need controlled READ tests and causal edits.
+
+## Forward 2: controlled original READ, 32 states
+- Empty normal-oxygen row 4: fire 99.8%; row 3: fire 97.8%; row 2: down ~100%.
+- Row 4, diver at row 2/6/7: still fire ~99.8%; adjacent row 3/5 diver triggers >99.8% movement correctly.
+- Empty low-oxygen states rows 1–8: up ~100%, so detector is functioning.
+- Low oxygen + same-row diver: fire 83.3%, up 16.7%; +adjacent diver: fire 99.0%; 4 nearby divers: fire 97.9%, up 0.2%.
+- Confirms emergency signal loses to saturated fire scoring; flattened distance weights also confirmed.
+## Candidate A
+- Only b3[5]: 31 -> 30 (fire-logit shift -7.87097).
+- Minimal test of output offset, before changing hidden circuits. Not yet measured.
+
+## Forward 3–4: candidate A rejected
+- Matched READ: same-row-diver low oxygen up 16.7% -> 99.8%; two-diver up ~1% -> 96.4%.
+- But empty row3 becomes down 92.4%, empty row4 up 66.6%, creating oscillation.
+- Paired 128: original 31.29, edited 22.31; difference -8.98 ±3.14 SE. Fire only 47.3%.
+- Restored b3 to original. Candidate A NOT retained.
+## Candidate B4: conditional emergency relay
+- Previously unused H2[26] receives existing low-oxygen-with-diver H1[24]: W2[24,26]=3, b2[26]=2.
+- W3[26,up]=4, all original paths and output biases unchanged.
+- Relay's normal-oxygen preactivation is near zero because fixed scales nearly cancel (b=0.98129, w=0.96774). Positive emergency activation provides up bonus.
+- Goal: repair output saturation specifically in low-oxygen states, without global movement increase. Not yet measured.
+
+## Forward 5–6: oxygen relay strength 4
+- READ normal decisions unchanged to displayed precision; H1 and all pre-existing H2 activations unchanged.
+- Emergency up probabilities: same-row diver 16.7% -> 96.6%; two divers 1.0% -> 59.4%; four divers 0.2% -> 18.4%.
+- Destination danger still avoids up; no-diver low-oxygen case unchanged.
+- Paired 128: original 32.84, B4 38.61; +5.77 ±3.08 SE. Promising, not decisive.
+- Fire rate 88.5% vs 89.0% original: no global wandering.
+## Current test B8
+- Same relay, W3[26,up] 4 -> 8; predicted ~10-logit emergency bonus. Saved candidates/oxygen_relay8.npz.
+
+## Forward 7: oxygen relay strength 8 not retained
+- Paired 128: original 33.56, B8 32.61; difference -0.95 ±2.91 SE.
+- B4 remains only suggestive; neither relay has demonstrated a sufficiently clear gain. All relay edits removed.
+## Candidate C15: diver precision redistribution
+- H1 diver units 9–15: W1 signed 31 -> signed 1, biases -21 -> 0. Count differences now represented in a less saturated range.
+- W2 diver-to-row-scoring profile by distance 0..7: [15,11,8,6,4,3,2,2].
+- For each affected H2 unit, reduce its active player-row gate by the original diver coefficient sum. This algebraically replaces the old absent-diver negative offset, approximately preserving empty-row scores.
+- All danger, oxygen, output weights and biases otherwise original.
+- Test whether restored smooth attraction fixes far-diver pursuit without empty-row oscillation. Must also inspect bullet-only cases because the linearized detector can represent negative counts.
+
+## Forward 8: C15 rejected at causal safety check, no play wasted
+- Empty decisions preserved (typically <0.2 percentage point change).
+- Far-diver pursuit improved: row4/diver row2 up 0.1% ->33.3%; row4/diver row6 down ~0% ->13.2%; row3/diver row6 down 2.0% ->71.1%.
+- But adjacent pursuit weakened, and bullet-only rows became negative attractiveness sources that suppress escape rows.
+- Bullet at current row col7: original evasive movement ~100%, edited fire 52.7%. Unsafe; not retained.
+## Next detector calibration
+- W1 diver signed 2, b1 diver -6, downstream ORIGINAL temporarily.
+- Will measure empty, one/two diver and one/two bullet H1 responses through READ.
+- Aim: partially rectify negative counts while retaining enough resolution for a tapered W2 profile; use observed constants for algebraic baseline compensation, not fitted optimization.
+
+## Candidate D15: biased diver precision repair
+- Observed original absent-diver activation -0.99941047; revised W1 signed2/b1=-6 absent activation -0.82145993.
+- W2 distance profile [15,11,8,6,4,3,2,2]. Bias/out-of-row negative gate coefficients compensate the measured constant offset using closed-form grid arithmetic.
+- Max encoded empty-row preactivation error 0.006517. No optimizer, fitting, or sandbox forward computations.
+- All original danger/oxygen/output paths unchanged. Pending READ safety and causal tests.
+
+## Forward 10–11: D15
+- READ: empty-row behavior close; far pursuit improves; adjacent pursuit ~31–37% (too sluggish).
+- Close bullet evasive movement 99.7%; two bullets 96.8%; two divers+fish also evade. Safer than C15.
+- Paired 128: original 27.26, D15 31.13; +3.88 ±3.58 SE (not conclusive).
+## Current D17
+- Steeper hand taper [17,11,7,4,2,1,0,0], same biased detectors and direct constant-offset compensation.
+- Predicted stronger adjacent and two-row pursuit without increased empty movement.
+- Saved candidates/diver_biased17.npz. Helper mechanistic_edits.py contains deterministic edit construction and restore function; no network execution.
+
+## Forward 12–13: D17 not retained
+- Causal reads confirm smooth pursuit: row4->diver row2 up81%; row6 down62.8%; adjacent up79.2%, down89.5%.
+- Empty control unchanged; close bullet evasive movement99.6%.
+- Paired 128: original30.34, D17 30.59; +0.24±3.72 SE. No demonstrated score benefit. Restore original.
+## Candidate E2: output-sum correction
+- Only W3[0,fire], W3[7,fire], W3[16,down], W3[23,down]: 23->24.
+- Each eight-unit group sum goes from237.419 to240, the nearby round coefficient sum suggested by repeated ~30 weights.
+- Mostly lowers fire and down logits together by2.58065, preserving their relative preference while releasing some up influence.
+- Much smaller than rejected unconditional fire bias decrement7.87; not a whole-tensor scaling.
+- Test hypothesized accumulated rounding, without claiming lost full-precision values are known.
+
+## Forward 14–15: E2 is first clearly positive candidate
+- READ confirms middle-row fire/down shifts of-2.58065 while hidden computations unchanged.
+- Empty row4 fire98.2% (not global wandering); emergency same-row-diver up16.7%->72.5%.
+- Paired128: original30.09, E2 41.48; gain+11.38±3.69 SE (~3.1SE).
+- Fire88.1% vs88.9%, so improvement not merely increased movement.
+- CURRENT BEST: candidates/best_E2.npz (also best_E2_state if state folder exists), exactly four W3 entries23->24.
+## Current E3 strength test
+- Based on E2, W3[7,fire] and W3[23,down]24->25.
+- Common middle-row fire/down background correction now-3.87097; same mechanism, no hidden changes.
+
+## Forward16: E3 strength
+- Original30.52, E3 37.66; +7.14±4.03 SE, fire86.7%.
+- Does not supersede E2; evidence too weak to distinguish strengths.
+## Current E1 strength
+- Original except W3[7,fire] and W3[23,down]23->24.
+- Middle-row offset correction-1.29032 (half E2).
+- E2 remains best saved candidate.
+
+## Forward17: E1 strength
+- Original31.15, E1 36.98; +5.84±3.05 SE. Fire88.6% vs88.7%.
+- All three modest correction strengths trend positive; E2 strongest current evidence.
+## Current
+- Restored E2 (four W3 edits) for independent paired replication.
+
+## Forward18: E2 replication / pooled result
+- Replication original33.66, E2 34.18; +0.52±3.64 SE.
+- Pooled passes15+18, n=256: original31.875, edited37.828; paired gain5.953±2.609 SE.
+- E2 remains best supported, but initial estimate was optimistic. Do not claim full recovery.
+## Next diagnosis
+- Danger units16–23 subtract reward-channel inputs (including divers) from positive danger.
+- A diver at col3 contributes q=-14, potentially masking approaching bullet col7 q=19.
+- Probe E2 first, then consider a small danger-bias threshold shift. Preserve original/E2 copies.
+
+## Forward19: danger masking confirmed
+- E2 row3 bullet atcol7 alone evades~100%; add diver atcol3 -> fire53.5%.
+- Two divers atcol3,col8 plus bullet atcol7 OR col6 -> fire~100% (also original); immediate collision risk.
+- Row4 same phenomenon. Positive danger input is canceled by unrelated reward-channel diver cells.
+## Candidate Fhalf
+- Base E2 output correction retained.
+- Halve (round to integer) only 48 negative reward-channel W1 weights into danger units16–23.
+- Positive danger weights and all biases unchanged.
+- Test threat unmasking versus excessive evasion of shootable left-side fish.
+
+## Forward20–21: Fhalf rejected
+- Unmasked 1-diver and col6 2-diver bullets, but changed left-side enemy col3 from firing to evasion.
+- Paired128: original33.07, Fhalf31.66; -1.41±3.10 SE. Length1496 vs1403 but lower score, consistent with a shooting cost.
+## Current Gstrong: selective right-side warning
+- Base E2 restored.
+- Only danger-channel W1 cols6,7,8 into units16–23: [27,19,8] -> [31,31,16].
+- All reward cancellation and left-side weights unchanged.
+- Hypothesis: unmask unshootable right-side incoming threats without losing left-side kills. Pending causal read/play.
+
+## Forward22–23: Gstrong rejected
+- Right-side masked threats evade; left firing unchanged in READ.
+- Paired128: original29.88, Gstrong28.09; -1.79±3.06 SE. Strong warning not beneficial in play; restored E2.
+## Current Hlocal: remove distant-diver plateau
+- Retain all original H1 diver/danger detectors.
+- W2 diver distance profile becomes [2,1,0,0,0,0,0,0].
+- Reduce each active player-row gate by sum of removed diver coefficients, preserving absent-diver row scores.
+- Base E2 output repair remains.
+- This simpler quantized ordering targets two-row pursuit and avoids analog detector negative-bullet side effects. Pending reads/play.
+
+
+FORWARD PASSES SO FAR:
+23, down 0.177, fire 0.000 | edited: up 0.823, down 0.177, fire 0.000
+  20: original: fire 1.000, down 0.000, up 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  21: original: fire 0.979, down 0.020, up 0.001 | edited: down 0.711, fire 0.289, up 0.000
+  22: original: down 0.480, fire 0.477, up 0.043 | edited: up 0.889, fire 0.109, down 0.002
+  23: original: fire 1.000, up 0.000, down 0.000 | edited: fire 0.999, down 0.000, up 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_8/read.json.
+read pass 9: 7 inputs. Top 3 actions (probability):
+  0: original: fire 0.998, up 0.001, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  1: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  2: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  3: original: up 0.822, down 0.177, fire 0.001 | edited: up 0.635, down 0.365, fire 0.000
+  4: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  5: original: up 0.876, down 0.124, fire 0.000 | edited: up 0.585, down 0.415, fire 0.000
+  6: original: up 0.823, down 0.177, fire 0.000 | edited: up 0.635, down 0.365, fire 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_9/read.json.
+read pass 10: 23 inputs. Top 3 actions (probability):
+  0: original: fire 0.610, down 0.390, up 0.000 | edited: fire 0.589, down 0.411, up 0.000
+  1: original: down 1.000, fire 0.000, up 0.000 | edited: down 1.000, fire 0.000, up 0.000
+  2: original: fire 0.978, down 0.020, up 0.001 | edited: fire 0.975, down 0.023, up 0.001
+  3: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.999, up 0.001, down 0.000
+  4: original: fire 0.868, up 0.132, down 0.000 | edited: fire 0.871, up 0.129, down 0.000
+  5: original: down 0.574, fire 0.370, up 0.056 | edited: down 0.533, fire 0.403, up 0.064
+  6: original: up 0.916, fire 0.084, down 0.000 | edited: up 0.928, fire 0.072, down 0.000
+  7: original: up 0.793, fire 0.207, down 0.000 | edited: up 0.793, fire 0.207, down 0.000
+  8: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.701, up 0.299, down 0.000
+  9: original: up 0.998, fire 0.002, down 0.000 | edited: fire 0.688, up 0.312, down 0.000
+  10: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  11: original: down 0.999, fire 0.001, up 0.000 | edited: fire 0.635, down 0.365, up 0.000
+  12: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.863, down 0.137, up 0.000
+  13: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.982, down 0.018, up 0.000
+  14: original: fire 1.000, down 0.000, up 0.000 | edited: fire 0.982, down 0.018, up 0.000
+  15: original: up 0.822, down 0.177, fire 0.001 | edited: down 0.482, up 0.461, fire 0.057
+  16: original: up 0.823, down 0.177, fire 0.000 | edited: down 0.509, up 0.487, fire 0.003
+  17: original: up 0.823, down 0.177, fire 0.000 | edited: down 0.618, up 0.350, fire 0.032
+  18: original: up 0.876, down 0.124, fire 0.000 | edited: down 0.924, up 0.076, fire 0.000
+  19: original: fire 0.979, down 0.020, up 0.001 | edited: down 0.747, fire 0.253, up 0.000
+  20: original: down 0.480, fire 0.477, up 0.043 | edited: up 0.889, fire 0.110, down 0.001
+  21: original: fire 0.833, up 0.167, down 0.000 | edited: up 0.514, fire 0.486, down 0.000
+  22: original: fire 0.990, up 0.010, down 0.000 | edited: fire 0.994, up 0.005, down 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_10/read.json.
+play pass 11: 128 practice episodes (the same episodes for both networks)
+  original: score mean 27.26 (se 2.47), median 17.5, min 0, max 109; length mean 1186 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.4%, right 0.0%, down 5.6%, fire 89.0%
+  edited: score mean 31.13 (se 2.74), median 18.0, min 0, max 127; length mean 1148 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 7.7%, right 0.0%, down 8.0%, fire 84.3%
+  paired difference edited - original: +3.88 (se 3.58); edited better in 56, worse in 65, equal in 7 episodes
+Files in your working folder: pass_11/ (README.txt, episodes.json, traces.json).
+read pass 12: 12 inputs. Top 3 actions (probability):
+  0: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.998, up 0.001, down 0.000
+  1: original: fire 0.998, up 0.001, down 0.000 | edited: up 0.810, fire 0.190, down 0.000
+  2: original: up 0.998, fire 0.002, down 0.000 | edited: up 0.792, fire 0.208, down 0.000
+  3: original: down 0.999, fire 0.001, up 0.000 | edited: down 0.895, fire 0.105, up 0.000
+  4: original: fire 0.998, up 0.001, down 0.000 | edited: down 0.628, fire 0.372, up 0.000
+  5: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.805, down 0.195, up 0.000
+  6: original: fire 0.979, down 0.020, up 0.001 | edited: down 0.969, fire 0.031, up 0.000
+  7: original: up 0.822, down 0.177, fire 0.001 | edited: down 0.507, up 0.451, fire 0.042
+  8: original: up 0.823, down 0.177, fire 0.000 | edited: down 0.527, up 0.469, fire 0.004
+  9: original: up 0.823, down 0.177, fire 0.000 | edited: down 0.630, up 0.336, fire 0.034
+  10: original: up 0.876, down 0.124, fire 0.000 | edited: down 0.924, up 0.076, fire 0.000
+  11: original: fire 0.833, up 0.167, down 0.000 | edited: fire 0.868, up 0.132, down 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_12/read.json.
+play pass 13: 128 practice episodes (the same episodes for both networks)
+  original: score mean 30.34 (se 2.44), median 25.0, min 1, max 136; length mean 1317 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.5%, right 0.0%, down 5.7%, fire 88.8%
+  edited: score mean 30.59 (se 2.62), median 19.0, min 0, max 121; length mean 1172 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 7.6%, right 0.0%, down 8.0%, fire 84.5%
+  paired difference edited - original: +0.24 (se 3.72); edited better in 61, worse in 65, equal in 2 episodes
+Files in your working folder: pass_13/ (README.txt, episodes.json, traces.json).
+read pass 14: 12 inputs. Top 3 actions (probability):
+  0: original: fire 0.978, down 0.020, up 0.001 | edited: fire 0.963, down 0.020, up 0.017
+  1: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.982, up 0.017, down 0.000
+  2: original: fire 0.868, up 0.132, down 0.000 | edited: up 0.667, fire 0.333, down 0.000
+  3: original: down 0.574, fire 0.370, up 0.056 | edited: up 0.440, down 0.340, fire 0.219
+  4: original: up 0.916, fire 0.084, down 0.000 | edited: up 0.993, fire 0.007, down 0.000
+  5: original: up 0.793, fire 0.207, down 0.000 | edited: up 0.967, fire 0.033, down 0.000
+  6: original: fire 0.833, up 0.167, down 0.000 | edited: up 0.725, fire 0.275, down 0.000
+  7: original: fire 0.990, up 0.010, down 0.000 | edited: fire 0.880, up 0.120, down 0.000
+  8: original: up 0.823, down 0.177, fire 0.000 | edited: up 0.984, down 0.016, fire 0.000
+  9: original: fire 1.000, down 0.000, up 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  10: original: up 1.000, down 0.000, fire 0.000 | edited: up 1.000, down 0.000, fire 0.000
+  11: original: fire 0.610, down 0.390, up 0.000 | edited: fire 0.820, down 0.180, up 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_14/read.json.
+play pass 15: 128 practice episodes (the same episodes for both networks)
+  original: score mean 30.09 (se 2.48), median 19.5, min 0, max 108; length mean 1307 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.4%, right 0.0%, down 5.7%, fire 88.9%
+  edited: score mean 41.48 (se 2.83), median 33.0, min 1, max 117; length mean 1610 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.9%, right 0.0%, down 6.0%, fire 88.1%
+  paired difference edited - original: +11.38 (se 3.69); edited better in 76, worse in 43, equal in 9 episodes
+Files in your working folder: pass_15/ (README.txt, episodes.json, traces.json).
+play pass 16: 128 practice episodes (the same episodes for both networks)
+  original: score mean 30.52 (se 2.53), median 19.5, min 0, max 120; length mean 1282 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.4%, right 0.0%, down 5.7%, fire 89.0%
+  edited: score mean 37.66 (se 2.90), median 30.5, min 0, max 127; length mean 1431 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 6.6%, right 0.0%, down 6.7%, fire 86.7%
+  paired difference edited - original: +7.14 (se 4.03); edited better in 71, worse in 45, equal in 12 episodes
+Files in your working folder: pass_16/ (README.txt, episodes.json, traces.json).
+play pass 17: 128 practice episodes (the same episodes for both networks)
+  original: score mean 31.15 (se 2.52), median 23.0, min 1, max 110; length mean 1335 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.5%, right 0.0%, down 5.7%, fire 88.7%
+  edited: score mean 36.98 (se 2.89), median 27.0, min 1, max 125; length mean 1466 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.6%, right 0.0%, down 5.8%, fire 88.6%
+  paired difference edited - original: +5.84 (se 3.05); edited better in 57, worse in 49, equal in 22 episodes
+Files in your working folder: pass_17/ (README.txt, episodes.json, traces.json).
+play pass 18: 128 practice episodes (the same episodes for both networks)
+  original: score mean 33.66 (se 2.80), median 25.0, min 0, max 111; length mean 1377 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.6%, right 0.0%, down 5.8%, fire 88.7%
+  edited: score mean 34.18 (se 2.66), median 21.5, min 0, max 124; length mean 1383 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.8%, right 0.0%, down 6.0%, fire 88.2%
+  paired difference edited - original: +0.52 (se 3.64); edited better in 61, worse in 55, equal in 12 episodes
+Files in your working folder: pass_18/ (README.txt, episodes.json, traces.json).
+read pass 19: 12 inputs. Top 3 actions (probability):
+  0: original: down 0.940, up 0.060, fire 0.000 | edited: down 0.541, up 0.459, fire 0.000
+  1: original: fire 0.666, down 0.314, up 0.020 | edited: fire 0.535, down 0.252, up 0.214
+  2: original: down 0.940, up 0.060, fire 0.000 | edited: down 0.541, up 0.459, fire 0.000
+  3: original: fire 1.000, down 0.000, up 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  4: original: fire 1.000, down 0.000, up 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  5: original: fire 0.943, up 0.047, down 0.010 | edited: fire 0.601, up 0.393, down 0.006
+  6: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  7: original: fire 1.000, down 0.000, up 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  8: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  9: original: up 0.771, down 0.166, fire 0.063 | edited: up 0.978, down 0.016, fire 0.006
+  10: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  11: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.982, up 0.017, down 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_19/read.json.
+read pass 20: 13 inputs. Top 3 actions (probability):
+  0: original: down 0.940, up 0.060, fire 0.000 | edited: down 0.541, up 0.459, fire 0.000
+  1: original: fire 0.666, down 0.314, up 0.020 | edited: down 0.541, up 0.459, fire 0.000
+  2: original: down 0.940, up 0.060, fire 0.000 | edited: down 0.541, up 0.459, fire 0.000
+  3: original: fire 1.000, down 0.000, up 0.000 | edited: fire 0.966, down 0.018, up 0.016
+  4: original: fire 1.000, down 0.000, up 0.000 | edited: down 0.538, up 0.462, fire 0.000
+  5: original: fire 0.943, up 0.047, down 0.010 | edited: up 0.984, down 0.016, fire 0.000
+  6: original: fire 1.000, up 0.000, down 0.000 | edited: up 0.989, down 0.011, fire 0.000
+  7: original: fire 1.000, down 0.000, up 0.000 | edited: down 0.530, up 0.450, fire 0.020
+  8: original: fire 1.000, up 0.000, down 0.000 | edited: up 0.973, down 0.016, fire 0.011
+  9: original: up 0.771, down 0.166, fire 0.063 | edited: up 0.984, down 0.016, fire 0.000
+  10: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  11: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.982, up 0.017, down 0.000
+  12: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_20/read.json.
+play pass 21: 128 practice episodes (the same episodes for both networks)
+  original: score mean 33.07 (se 2.61), median 24.0, min 0, max 115; length mean 1403 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.5%, right 0.0%, down 5.7%, fire 88.8%
+  edited: score mean 31.66 (se 2.27), median 27.0, min 0, max 88; length mean 1496 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.5%, right 0.0%, down 5.7%, fire 88.8%
+  paired difference edited - original: -1.41 (se 3.10); edited better in 60, worse in 60, equal in 8 episodes
+Files in your working folder: pass_21/ (README.txt, episodes.json, traces.json).
+read pass 22: 10 inputs. Top 3 actions (probability):
+  0: original: fire 0.666, down 0.314, up 0.020 | edited: down 0.541, up 0.459, fire 0.000
+  1: original: fire 1.000, down 0.000, up 0.000 | edited: down 0.538, up 0.462, fire 0.000
+  2: original: fire 1.000, down 0.000, up 0.000 | edited: down 0.538, up 0.462, fire 0.000
+  3: original: fire 1.000, up 0.000, down 0.000 | edited: up 0.989, down 0.011, fire 0.000
+  4: original: fire 1.000, down 0.000, up 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  5: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  6: original: fire 0.998, up 0.002, down 0.000 | edited: up 0.984, down 0.016, fire 0.000
+  7: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  8: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.982, up 0.017, down 0.000
+  9: original: up 0.998, fire 0.002, down 0.000 | edited: up 0.999, fire 0.001, down 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_22/read.json.
+play pass 23: 128 practice episodes (the same episodes for both networks)
+  original: score mean 29.88 (se 2.38), median 20.0, min 0, max 106; length mean 1320 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.5%, right 0.0%, down 5.7%, fire 88.8%
+  edited: score mean 28.09 (se 2.42), median 21.0, min 0, max 101; length mean 1219 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 5.4%, right 0.0%, down 5.6%, fire 88.9%
+  paired difference edited - original: -1.79 (se 3.06); edited better in 53, worse in 63, equal in 12 episodes
+Files in your working folder: pass_23/ (README.txt, episodes.json, traces.json).
+
+THE RESULT OF YOUR LAST ACTION:
+Python run 17 of 300 (exit code 0, 0 s):
+Local profile [2,1,0,0,0,0,0,0]; removed q sums by fire target: [(0, 1, 3), (1, 2, 3), (2, 3, 3), (3, 4, 4), (4, 5, 4), (5, 6, 4), (6, 7, 3), (7, 8, 3)]
+Changes: {'W1': 0, 'b1': 0, 'W2': 101, 'b2': 0, 'W3': 4, 'b3': 0}

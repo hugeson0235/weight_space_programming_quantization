@@ -1,0 +1,79 @@
+Python run 6 of 300 (exit code 0, 0 s):
+episodes.json: per network, the score and length of every episode (episode i is the same game for both).
+traces.json: the first 4 episodes of the edited network; each step: t, grid (10 rows, cells '|'-separated; letters P player, D danger, R reward, J projectile, T trail, G gauge; '.' empty), probs (6 actions), action, reward, terminal. Long episodes keep the first 300 and last 100 steps.
+
+Trace top keys: ['network', 'episodes']
+Trace network: edited
+original keys ['scores', 'lengths']
+  scores quantiles [0.0, 1.0, 1.0, 3.0, 5.0, 17.0]
+  lengths quantiles [144.0, 201.0, 334.0, 558.5, 1124.3, 2448.0]
+edited keys ['scores', 'lengths']
+  scores quantiles [0.0, 1.0, 2.0, 5.0, 9.3, 21.0]
+  lengths quantiles [44.0, 201.0, 344.0, 470.5, 748.8, 1431.0]
+NETWORK edited
+
+EP 0 score 3.0 length 390
+t 0 row 0 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 1 row 1 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 2 row 2 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 r 0.0 end False
+t 40 row 4 div [(4, 1)] danger [(5, 3)] G [0, 1, 2, 3, 4, 5, 6, 7] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 65 row 7 div [(8, 0)] danger [(1, 5), (5, 7), (7, 9)] G [0, 1, 2, 3, 4, 5, 8] pUDF [0.0, 0.999, 0.001] a 4 r 0.0 end False
+t 80 row 8 div [(8, 3)] danger [(1, 3), (7, 6)] G [0, 1, 2, 3, 4, 5, 8] pUDF [0.0, 0.0, 1.0] a 5 r 1.0 end False
+t 120 row 6 div [(5, 5)] danger [(5, 6)] G [0, 1, 2, 3, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 r 0.0 end False
+t 135 row 5 div [(5, 2), (5, 7)] danger [(5, 1), (5, 4), (7, 2)] G [0, 1, 2, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 r 1.0 end False
+t 150 row 5 div [] danger [(6, 8), (7, 5)] G [0, 1, 6, 7, 8] pUDF [0.999, 0.0, 0.001] a 2 r 0.0 end False
+t 160 row 5 div [(5, 1)] danger [(6, 6), (7, 6)] G [0, 1, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 180 row 5 div [] danger [(6, 3), (6, 6)] G [0, 5, 6, 7, 8] pUDF [0.999, 0.0, 0.001] a 2 r 0.0 end False
+t 185 row 2 div [(6, 0)] danger [(6, 2), (6, 5), (7, 0)] G [5, 6, 7, 8] pUDF [0.216, 0.782, 0.001] a 4 r 0.0 end False
+t 190 row 1 div [] danger [(6, 1), (6, 4), (7, 1)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 200 row 5 div [] danger [(6, 3), (7, 3)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.001, 0.0, 0.999] a 5 r 0.0 end False
+t 205 row 6 div [(6, 4)] danger [(5, 9), (6, 0), (6, 2), (7, 4)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.001, 0.0, 0.999] a 5 r 1.0 end False
+t 240 row 2 div [] danger [(5, 3), (5, 9)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 r 0.0 end False
+t 245 row 6 div [(7, 0)] danger [(5, 2), (5, 8)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.999, 0.001] a 4 r 0.0 end False
+t 280 row 8 div [(8, 1)] danger [(4, 6), (5, 2), (5, 9)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 320 row 8 div [(7, 3), (8, 8)] danger [(4, 8), (5, 1), (5, 2), (6, 4)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.001, 0.0, 0.999] a 5 r 0.0 end False
+t 330 row 8 div [(7, 5)] danger [(4, 2), (4, 7), (5, 0), (6, 5)] G [0, 1, 3, 4, 5, 6, 7, 8] pUDF [0.999, 0.0, 0.001] a 2 r 0.0 end False
+t 360 row 7 div [(1, 4)] danger [(2, 1), (2, 4), (2, 9), (4, 2)] G [0, 3, 4, 5, 6, 7, 8] pUDF [0.999, 0.0, 0.001] a 2 r 0.0 end False
+t 389 row 3 div [(1, 0), (3, 5)] danger [(2, 6), (2, 9), (8, 0), (8, 6)] G [3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end True
+
+EP 1 score 1.0 length 201
+t 0 row 0 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 1 row 1 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 2 row 2 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 r 0.0 end False
+t 40 row 6 div [(7, 8)] danger [(4, 6)] G [0, 1, 2, 3, 4, 5, 6, 7] pUDF [0.0, 0.999, 0.001] a 4 r 0.0 end False
+t 66 row 4 div [(4, 1)] danger [(1, 5), (4, 2), (5, 8)] G [0, 1, 2, 3, 4, 5, 8] pUDF [0.0, 0.0, 1.0] a 5 r 1.0 end False
+t 80 row 4 div [(4, 3)] danger [(1, 3), (5, 6)] G [0, 1, 2, 3, 4, 5, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 120 row 7 div [] danger [(4, 6)] G [0, 1, 2, 3, 6, 7, 8] pUDF [0.001, 0.001, 0.999] a 5 r 0.0 end False
+t 150 row 7 div [] danger [(4, 1), (5, 4), (8, 8)] G [0, 1, 5, 6, 7, 8] pUDF [0.999, 0.0, 0.001] a 2 r 0.0 end False
+t 160 row 7 div [(7, 1)] danger [(5, 3), (8, 6)] G [0, 1, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 180 row 7 div [] danger [(4, 6), (8, 3)] G [0, 4, 5, 6, 7, 8] pUDF [0.999, 0.0, 0.001] a 2 r 0.0 end False
+t 200 row 1 div [(1, 6)] danger [(4, 3)] G [4, 5, 6, 7, 8] pUDF [1.0, 0.0, 0.0] a 2 r 0.0 end True
+
+EP 2 score 3.0 length 523
+t 0 row 0 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 1 row 1 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 2 row 2 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 r 0.0 end False
+t 40 row 4 div [(4, 8)] danger [(1, 3)] G [0, 1, 2, 3, 4, 5, 6, 7] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 80 row 4 div [(4, 3)] danger [(1, 3), (7, 6)] G [0, 1, 2, 3, 4, 5, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 82 row 4 div [(4, 3)] danger [(1, 3), (1, 4), (4, 0), (7, 7)] G [0, 1, 2, 3, 4, 8] pUDF [0.0, 0.0, 1.0] a 5 r 1.0 end False
+t 120 row 5 div [] danger [(4, 6)] G [0, 1, 2, 3, 6, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 r 0.0 end False
+t 145 row 4 div [] danger [(1, 4), (4, 0), (4, 2)] G [0, 1, 5, 6, 7, 8] pUDF [0.999, 0.0, 0.001] a 2 r 0.0 end False
+t 160 row 2 div [(1, 1)] danger [(1, 6)] G [0, 1, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 165 row 1 div [(1, 2)] danger [(1, 0), (1, 7)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 200 row 3 div [(1, 8), (3, 3)] danger [(1, 3), (1, 6), (2, 9)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 240 row 6 div [] danger [(2, 3), (3, 3), (3, 4), (8, 0)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.001, 0.001, 0.999] a 5 r 0.0 end False
+t 280 row 3 div [(3, 1)] danger [(1, 0), (6, 4), (8, 7)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 426 row 8 div [(8, 1)] danger [(5, 9), (8, 2)] G [0, 1, 2, 3, 4, 8] pUDF [0.0, 0.0, 1.0] a 5 r 1.0 end False
+t 440 row 8 div [(8, 3)] danger [(5, 0), (5, 6)] G [0, 1, 2, 3, 4, 8] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end False
+t 480 row 8 div [(1, 5)] danger [(2, 2), (3, 4), (7, 0)] G [0, 1, 2, 7, 8] pUDF [0.001, 0.0, 0.999] a 5 r 0.0 end False
+t 510 row 3 div [] danger [(4, 3), (4, 7), (7, 6)] G [0, 6, 7, 8] pUDF [0.999, 0.0, 0.001] a 2 r 0.0 end False
+t 515 row 2 div [(6, 0)] danger [(4, 4), (7, 7), (8, 0)] G [0, 6, 7, 8] pUDF [0.216, 0.782, 0.001] a 4 r 0.0 end False
+t 520 row 1 div [(6, 1)] danger [(4, 5), (4, 8), (7, 8), (8, 1)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 522 row 3 div [(6, 2)] danger [(4, 5), (7, 9), (8, 1)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.001, 0.0, 0.999] a 5 r 0.0 end True
+
+EP 3 score 0.0 length 44
+t 0 row 0 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 1 row 1 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4 r 0.0 end False
+t 2 row 2 div [] danger [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.001, 0.999] a 5 r 0.0 end False
+t 40 row 2 div [(3, 8)] danger [(3, 6)] G [0, 1, 2, 3, 4, 5, 6, 7] pUDF [0.0, 0.001, 0.999] a 5 r 0.0 end False
+t 43 row 3 div [(3, 7)] danger [(2, 0), (3, 6)] G [0, 1, 2, 3, 4, 5, 6] pUDF [0.0, 0.0, 1.0] a 5 r 0.0 end True

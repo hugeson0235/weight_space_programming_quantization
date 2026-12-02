@@ -1,0 +1,63 @@
+{
+ "outcome": "passes_used",
+ "turns": 89,
+ "passes_used": 50,
+ "python_runs": 35,
+ "handoffs": 2,
+ "integers_changed": 419,
+ "refused_tensors": [],
+ "hidden_eval": {
+  "game": "seaquest",
+  "episodes": 1000,
+  "mean": 38.114,
+  "se": 0.7046925539521441,
+  "max": 92.0,
+  "mean_length": 2087.679,
+  "seconds": 4.966392993927002,
+  "action_freq": [
+   0.0,
+   0.0,
+   0.06722489424858899,
+   0.0,
+   0.06899480236185736,
+   0.8637803033895537
+  ]
+ },
+ "recovery_of_fp": 0.7423841059602648,
+ "fp_final": {
+  "game": "seaquest",
+  "episodes": 1000,
+  "mean": 51.34,
+  "se": 1.3061494655767487,
+  "max": 168.0,
+  "mean_length": 1390.808,
+  "seconds": 3.391824722290039,
+  "action_freq": [
+   0.0,
+   0.0,
+   0.10422718304755221,
+   0.0,
+   0.10687240798154742,
+   0.7889004089709004
+  ]
+ },
+ "quant_final": {
+  "game": "seaquest",
+  "episodes": 1000,
+  "mean": 2.109,
+  "se": 0.1137367796935321,
+  "max": 37.0,
+  "mean_length": 441.532,
+  "seconds": 1.4315619468688965,
+  "action_freq": [
+   0.0,
+   0.0,
+   0.012952628575052317,
+   0.0,
+   0.019649764909451636,
+   0.967397606515496
+  ]
+ },
+ "target": 46.206,
+ "spent_usd_run": 13.651
+}

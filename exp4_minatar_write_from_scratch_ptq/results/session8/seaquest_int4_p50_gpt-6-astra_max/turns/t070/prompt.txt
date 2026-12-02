@@ -1,0 +1,6 @@
+Python run 29 of 300 (exit code 0, 0 s):
+unmask2 episode 0 score 49.0 length 2844 last row [4] oxygen>=20? True last pUDF [0.0, 0.0, 1.0]
+unmask2 episode 1 score 50.0 length 2729 last row [3] oxygen>=20? True last pUDF [0.5804, 0.4184, 0.0013]
+unmask2 episode 2 score 38.0 length 2539 last row [5] oxygen>=20? False last pUDF [0.0009, 0.0, 0.9991]
+unmask2 episode 3 score 18.0 length 1536 last row [1] oxygen>=20? True last pUDF [0.0, 1.0, 0.0]
+Loaded unmask1 for paired strength comparison.

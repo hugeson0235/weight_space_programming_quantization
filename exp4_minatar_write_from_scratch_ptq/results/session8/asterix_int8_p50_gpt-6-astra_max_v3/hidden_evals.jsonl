@@ -1,0 +1,4 @@
+{"pass": 3, "turn": 8, "digest": "ad4a834f367c0a61", "set": "validation", "game": "asterix", "episodes": 3000, "mean": 48.14233333333333, "se": 0.5859844856800144, "max": 223.0, "mean_length": 803.4896666666667, "seconds": 7.5497143268585205, "action_freq": [0.5928277857960422, 0.0, 0.20193331671139517, 0.0, 0.20523889749256266, 0.0], "recovery_of_fp": 0.8964607592422474}
+{"pass": 3, "paired_vs_original": -0.5126666666666667, "paired_se": 0.3033387475439795}
+{"pass": 5, "turn": 11, "digest": "edccadbf43f091bf", "set": "validation", "game": "asterix", "episodes": 3000, "mean": 53.14966666666667, "se": 0.6163726817721719, "max": 248.0, "mean_length": 854.76, "seconds": 7.717851161956787, "action_freq": [0.599696990968225, 0.0, 0.19866668226558723, 0.0, 0.20163632676618778, 0.0], "recovery_of_fp": 0.9897025597735681}
+{"pass": 5, "paired_vs_original": 4.494666666666666, "paired_se": 0.5684537833044151}

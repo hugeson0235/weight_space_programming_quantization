@@ -1,0 +1,6 @@
+Python run 15 of 300 (exit code 0, 0 s):
+row0 immediate danger saved U/D/F logits [20.922, 20.995, 15.429]
+row0 two-step danger saved U/D/F logits [20.922, 21.087, 15.429]
+row1 immediate danger saved U/D/F logits [-1.784, 32.271, 34.139]
+row1 two-step danger saved U/D/F logits [-1.784, 32.673, 34.139]
+Returned to best_4 guard1; added surface-wait strength1.

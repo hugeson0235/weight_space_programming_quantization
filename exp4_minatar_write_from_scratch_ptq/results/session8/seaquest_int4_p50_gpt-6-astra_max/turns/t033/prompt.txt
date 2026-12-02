@@ -1,0 +1,4 @@
+Python run 14 of 300 (exit code 0, 0 s):
+Position-reference biases: [-2, -2] matching danger bias -2
+Row0 retained W2 links: [(9, 2), (10, 2), (11, 2), (12, 2), (13, 2), (14, 2), (16, 7)]
+Changed entries vs unmatched guard2: {'W1': 0, 'b1': 2, 'W2': 34, 'b2': 0, 'W3': 0, 'b3': 0}

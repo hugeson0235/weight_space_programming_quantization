@@ -1,0 +1,123 @@
+{
+ "game": "breakout",
+ "grid": {
+  "bits": 4,
+  "qmax": 7,
+  "scale": {
+   "W1": 25.714285714285715,
+   "b1": 0.7142857142857143,
+   "W2": 142.85714285714286,
+   "b2": 59.285714285714285,
+   "W3": 4.285714285714286,
+   "b3": 14.285714285714286
+  }
+ },
+ "fp_final": {
+  "game": "breakout",
+  "episodes": 1000,
+  "mean": 500.602,
+  "se": 7.766602456010589,
+  "max": 834.0,
+  "mean_length": 7130.348,
+  "seconds": 11.92821979522705,
+  "action_freq": [
+   0.5068302416656242,
+   0.24656903141333356,
+   0.0,
+   0.2466007269210423,
+   0.0,
+   0.0
+  ]
+ },
+ "quant_final": {
+  "game": "breakout",
+  "episodes": 1000,
+  "mean": 0.501,
+  "se": 0.015819268290576817,
+  "max": 1.0,
+  "mean_length": 11.01,
+  "seconds": 0.19895195960998535,
+  "action_freq": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "target": 450.54179999999997,
+ "fp_stop": {
+  "game": "breakout",
+  "episodes": 3000,
+  "mean": 500.381,
+  "se": 4.5100438653200765,
+  "max": 835.0,
+  "mean_length": 7121.502,
+  "seconds": 36.17980885505676,
+  "action_freq": [
+   0.5065765620791793,
+   0.24666683142591736,
+   0.0,
+   0.24675660649490327,
+   0.0,
+   0.0
+  ]
+ },
+ "quant_stop": {
+  "game": "breakout",
+  "episodes": 3000,
+  "mean": 0.508,
+  "se": 0.009129062379381696,
+  "max": 1.0,
+  "mean_length": 11.08,
+  "seconds": 0.3370809555053711,
+  "action_freq": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "target_stop": 450.3429,
+ "config": {
+  "game": "breakout",
+  "run_name": "breakout_int4_p50_gpt-6-astra_max",
+  "passes": 50,
+  "python_runs": 300,
+  "run_timeout_s": 900,
+  "max_turns": 400,
+  "handoff_every_turns": 40,
+  "checkpoint_every": 5,
+  "target_fraction": 0.9,
+  "final_spec": {
+   "game": "breakout",
+   "episodes": 1000,
+   "seed": 0,
+   "sticky_action_prob": 0.1,
+   "max_steps": 10000,
+   "workers": 17
+  },
+  "stop_spec": {
+   "game": "breakout",
+   "episodes": 3000,
+   "seed": 101,
+   "sticky_action_prob": 0.1,
+   "max_steps": 10000,
+   "workers": 17
+  },
+  "sticky": 0.1,
+  "max_steps": 10000,
+  "workers": 17,
+  "ledger": "runs/exp5/spend.jsonl",
+  "budget_usd": 40.0,
+  "price_per_m": {
+   "input": 10.0,
+   "cached_input": 1.0,
+   "output": 50.0
+  },
+  "stop_z": 1.96
+ }
+}

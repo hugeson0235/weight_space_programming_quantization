@@ -1,0 +1,72 @@
+Python run 7 of 300 (exit code 0, 0 s):
+episode 0 score 4.0 length 48
+t= 32 P=[(9, 8)] B=[(3, 7)] T=[(3, 8)] act=1 preferred=1 reward=0.0 end=False
+t= 33 P=[(9, 7)] B=[(4, 6)] T=[(3, 7)] act=1 preferred=1 reward=0.0 end=False
+t= 34 P=[(9, 6)] B=[(5, 5)] T=[(4, 6)] act=1 preferred=1 reward=0.0 end=False
+t= 35 P=[(9, 5)] B=[(6, 4)] T=[(5, 5)] act=1 preferred=1 reward=0.0 end=False
+t= 36 P=[(9, 4)] B=[(7, 3)] T=[(6, 4)] act=1 preferred=1 reward=0.0 end=False
+t= 37 P=[(9, 3)] B=[(8, 2)] T=[(7, 3)] act=1 preferred=1 reward=0.0 end=False
+t= 38 P=[(9, 2)] B=[(8, 1)] T=[(8, 2)] act=1 preferred=1 reward=0.0 end=False
+t= 39 P=[(9, 1)] B=[(7, 0)] T=[(8, 1)] act=1 preferred=1 reward=0.0 end=False
+t= 40 P=[(9, 0)] B=[(6, 0)] T=[(7, 0)] act=0 preferred=0 reward=0.0 end=False
+t= 41 P=[(9, 0)] B=[(5, 1)] T=[(6, 0)] act=0 preferred=0 reward=0.0 end=False
+t= 42 P=[(9, 0)] B=[(4, 2)] T=[(5, 1)] act=3 preferred=3 reward=1.0 end=False
+t= 43 P=[(9, 1)] B=[(4, 3)] T=[(4, 2)] act=3 preferred=3 reward=0.0 end=False
+t= 44 P=[(9, 2)] B=[(5, 4)] T=[(4, 3)] act=3 preferred=3 reward=0.0 end=False
+t= 45 P=[(9, 3)] B=[(6, 5)] T=[(5, 4)] act=3 preferred=3 reward=0.0 end=False
+t= 46 P=[(9, 4)] B=[(7, 6)] T=[(6, 5)] act=3 preferred=3 reward=0.0 end=False
+t= 47 P=[(9, 5)] B=[(8, 7)] T=[(7, 6)] act=3 preferred=3 reward=0.0 end=True
+
+episode 1 score 4.0 length 48
+t= 32 P=[(9, 8)] B=[(3, 7)] T=[(3, 8)] act=1 preferred=1 reward=0.0 end=False
+t= 33 P=[(9, 7)] B=[(4, 6)] T=[(3, 7)] act=1 preferred=1 reward=0.0 end=False
+t= 34 P=[(9, 6)] B=[(5, 5)] T=[(4, 6)] act=1 preferred=1 reward=0.0 end=False
+t= 35 P=[(9, 5)] B=[(6, 4)] T=[(5, 5)] act=1 preferred=1 reward=0.0 end=False
+t= 36 P=[(9, 4)] B=[(7, 3)] T=[(6, 4)] act=1 preferred=1 reward=0.0 end=False
+t= 37 P=[(9, 3)] B=[(8, 2)] T=[(7, 3)] act=1 preferred=1 reward=0.0 end=False
+t= 38 P=[(9, 2)] B=[(8, 1)] T=[(8, 2)] act=1 preferred=1 reward=0.0 end=False
+t= 39 P=[(9, 1)] B=[(7, 0)] T=[(8, 1)] act=1 preferred=1 reward=0.0 end=False
+t= 40 P=[(9, 0)] B=[(6, 0)] T=[(7, 0)] act=0 preferred=0 reward=0.0 end=False
+t= 41 P=[(9, 0)] B=[(5, 1)] T=[(6, 0)] act=0 preferred=0 reward=0.0 end=False
+t= 42 P=[(9, 0)] B=[(4, 2)] T=[(5, 1)] act=3 preferred=3 reward=1.0 end=False
+t= 43 P=[(9, 1)] B=[(4, 3)] T=[(4, 2)] act=3 preferred=3 reward=0.0 end=False
+t= 44 P=[(9, 2)] B=[(5, 4)] T=[(4, 3)] act=3 preferred=3 reward=0.0 end=False
+t= 45 P=[(9, 3)] B=[(6, 5)] T=[(5, 4)] act=3 preferred=3 reward=0.0 end=False
+t= 46 P=[(9, 4)] B=[(7, 6)] T=[(6, 5)] act=3 preferred=3 reward=0.0 end=False
+t= 47 P=[(9, 5)] B=[(8, 7)] T=[(7, 6)] act=3 preferred=3 reward=0.0 end=True
+
+episode 2 score 4.0 length 48
+t= 32 P=[(9, 1)] B=[(3, 2)] T=[(3, 1)] act=3 preferred=3 reward=0.0 end=False
+t= 33 P=[(9, 2)] B=[(4, 3)] T=[(3, 2)] act=3 preferred=3 reward=0.0 end=False
+t= 34 P=[(9, 3)] B=[(5, 4)] T=[(4, 3)] act=3 preferred=3 reward=0.0 end=False
+t= 35 P=[(9, 4)] B=[(6, 5)] T=[(5, 4)] act=3 preferred=3 reward=0.0 end=False
+t= 36 P=[(9, 5)] B=[(7, 6)] T=[(6, 5)] act=3 preferred=3 reward=0.0 end=False
+t= 37 P=[(9, 6)] B=[(8, 7)] T=[(7, 6)] act=3 preferred=3 reward=0.0 end=False
+t= 38 P=[(9, 7)] B=[(8, 8)] T=[(8, 7)] act=3 preferred=3 reward=0.0 end=False
+t= 39 P=[(9, 8)] B=[(7, 9)] T=[(8, 8)] act=3 preferred=3 reward=0.0 end=False
+t= 40 P=[(9, 9)] B=[(6, 9)] T=[(7, 9)] act=0 preferred=0 reward=0.0 end=False
+t= 41 P=[(9, 9)] B=[(5, 8)] T=[(6, 9)] act=0 preferred=0 reward=0.0 end=False
+t= 42 P=[(9, 9)] B=[(4, 7)] T=[(5, 8)] act=1 preferred=1 reward=1.0 end=False
+t= 43 P=[(9, 8)] B=[(4, 6)] T=[(4, 7)] act=1 preferred=1 reward=0.0 end=False
+t= 44 P=[(9, 7)] B=[(5, 5)] T=[(4, 6)] act=1 preferred=1 reward=0.0 end=False
+t= 45 P=[(9, 6)] B=[(6, 4)] T=[(5, 5)] act=1 preferred=1 reward=0.0 end=False
+t= 46 P=[(9, 5)] B=[(7, 3)] T=[(6, 4)] act=1 preferred=1 reward=0.0 end=False
+t= 47 P=[(9, 4)] B=[(8, 2)] T=[(7, 3)] act=1 preferred=1 reward=0.0 end=True
+
+episode 3 score 4.0 length 48
+t= 32 P=[(9, 8)] B=[(3, 7)] T=[(3, 8)] act=1 preferred=1 reward=0.0 end=False
+t= 33 P=[(9, 7)] B=[(4, 6)] T=[(3, 7)] act=1 preferred=1 reward=0.0 end=False
+t= 34 P=[(9, 6)] B=[(5, 5)] T=[(4, 6)] act=1 preferred=1 reward=0.0 end=False
+t= 35 P=[(9, 5)] B=[(6, 4)] T=[(5, 5)] act=1 preferred=1 reward=0.0 end=False
+t= 36 P=[(9, 4)] B=[(7, 3)] T=[(6, 4)] act=1 preferred=1 reward=0.0 end=False
+t= 37 P=[(9, 3)] B=[(8, 2)] T=[(7, 3)] act=1 preferred=1 reward=0.0 end=False
+t= 38 P=[(9, 2)] B=[(8, 1)] T=[(8, 2)] act=1 preferred=1 reward=0.0 end=False
+t= 39 P=[(9, 1)] B=[(7, 0)] T=[(8, 1)] act=1 preferred=1 reward=0.0 end=False
+t= 40 P=[(9, 0)] B=[(6, 0)] T=[(7, 0)] act=0 preferred=0 reward=0.0 end=False
+t= 41 P=[(9, 0)] B=[(5, 1)] T=[(6, 0)] act=0 preferred=0 reward=0.0 end=False
+t= 42 P=[(9, 0)] B=[(4, 2)] T=[(5, 1)] act=3 preferred=3 reward=1.0 end=False
+t= 43 P=[(9, 1)] B=[(4, 3)] T=[(4, 2)] act=3 preferred=3 reward=0.0 end=False
+t= 44 P=[(9, 2)] B=[(5, 4)] T=[(4, 3)] act=3 preferred=3 reward=0.0 end=False
+t= 45 P=[(9, 3)] B=[(6, 5)] T=[(5, 4)] act=3 preferred=3 reward=0.0 end=False
+t= 46 P=[(9, 4)] B=[(7, 6)] T=[(6, 5)] act=3 preferred=3 reward=0.0 end=False
+t= 47 P=[(9, 5)] B=[(8, 7)] T=[(7, 6)] act=3 preferred=3 reward=0.0 end=True

@@ -1,0 +1,20 @@
+The full-strength repair changes only 18 row-gating weights and their 18 associated biases; the weakest row gate is still 9.37 in real units. Its predicted effect is narrower empty-row threshold variation, not a new strategy or a general increase in firing. I will verify that prediction with paired reads and check that diver pursuit, danger avoidance, and oxygen ascent remain intact. A score improvement without the predicted internal change would not validate this explanation.
+```forward
+{"mode":"read","which":"both","inputs":[
+{"cells":{"player":[[2,5],[2,6]],"trail":[[2,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[3,5],[3,6]],"trail":[[3,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[4,5],[4,6]],"trail":[[4,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[5,5],[5,6]],"trail":[[5,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[6,5],[6,6]],"trail":[[6,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[7,5],[7,6]],"trail":[[7,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[8,5],[8,6]],"trail":[[8,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[4,5],[4,6]],"reward":[[3,0]],"trail":[[4,6],[3,1]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[4,5],[4,6]],"reward":[[4,0]],"trail":[[4,6],[4,1]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[4,5],[4,6]],"reward":[[5,0]],"trail":[[4,6],[5,1]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[4,5],[4,6]],"danger":[[4,4]],"trail":[[4,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[4,5],[4,6]],"danger":[[3,5]],"trail":[[4,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[4,5],[4,6]],"danger":[[5,5]],"trail":[[4,6]],"gauge":[[9,2],[9,8]]}},
+{"cells":{"player":[[4,5],[4,6]],"trail":[[4,6]],"gauge":[[9,0],[9,1],[9,8]]}},
+{"cells":{"player":[[2,5],[2,6]],"trail":[[2,6]],"gauge":[[9,0],[9,1],[9,8]]}}
+]}
+```

@@ -1,0 +1,5 @@
+Python run 7 of 300 (exit code 0, 0 s):
+Gain-2 versus gain-1 shared probes: probs maximum absolute difference 7.000290583542758e-22
+Gain-2 versus gain-1 shared probes: h1 maximum absolute difference 0.0
+Gain-2 versus gain-1 shared probes: h2 maximum absolute difference 3.432143458326209e-12
+Interval change versus best_310: {'W1': 288, 'b1': 0, 'W2': 4, 'b2': 0, 'W3': 0, 'b3': 0}

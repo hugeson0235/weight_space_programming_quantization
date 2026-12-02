@@ -1,0 +1,4 @@
+Python run 6 of 300 (exit code 0, 0 s):
+Diver q-profile by row distance: [15, 11, 8, 6, 4, 3, 2, 2]
+Gate compensation examples (unit,current,target,old diver q sum,new gate q): [(0, 1, 1, 4, 27), (1, 2, 2, 6, 25), (2, 3, 3, 7, 24), (3, 4, 4, 8, 23), (8, 2, 1, 4, 27), (9, 3, 2, 6, 25), (21, 5, 6, 8, 23), (22, 6, 7, 7, 24), (23, 7, 8, 6, 25)]
+Changed entries: {'W1': 140, 'b1': 7, 'W2': 184, 'b2': 0, 'W3': 0, 'b3': 0}

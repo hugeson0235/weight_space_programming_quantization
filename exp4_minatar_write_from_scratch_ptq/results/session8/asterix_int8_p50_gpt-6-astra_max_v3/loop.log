@@ -1,0 +1,18 @@
+[2026-12-01T18:05:01] turn 1: multiple; runs 0/300, passes 0/50, in 8809 (cached 8806) out 4459 | $0.23, run $0.23, 120s
+[2026-12-01T18:05:20] turn 2: python; runs 1/300, passes 0/50, in 13296 (cached 8806) out 944 | $0.10, run $0.33, 19s
+[2026-12-01T18:05:28] turn 3: forward; runs 1/300, passes 1/50, in 14758 (cached 13293) out 154 | $0.04, run $0.37, 7s
+[2026-12-01T18:05:40] turn 4: python; runs 2/300, passes 1/50, in 15039 (cached 14755) out 442 | $0.04, run $0.41, 12s
+[2026-12-01T18:05:58] turn 5: python; runs 3/300, passes 1/50, in 15676 (cached 15036) out 728 | $0.06, run $0.47, 18s
+[2026-12-01T18:07:34] turn 6: forward; runs 3/300, passes 2/50, in 22239 (cached 15673) out 3523 | $0.26, run $0.72, 95s
+[2026-12-01T18:08:20] turn 7: python; runs 4/300, passes 2/50, in 26748 (cached 22236) out 1517 | $0.14, run $0.87, 47s
+[2026-12-01T18:08:39] [asterix] validation check after pass 3: 48.14 ± 0.59 (89.6% of fp 53.70 on the same episodes; lower bound 87.5%)
+[2026-12-01T18:08:47] [asterix]   paired vs original on validation: -0.51 ± 0.30
+[2026-12-01T18:08:47] turn 8: forward; runs 4/300, passes 3/50, in 28342 (cached 26745) out 473 | $0.07, run $0.93, 11s
+[2026-12-01T18:08:56] turn 9: forward; runs 4/300, passes 4/50, in 29428 (cached 28339) out 127 | $0.05, run $0.98, 7s
+[2026-12-01T18:09:11] turn 10: python; runs 5/300, passes 4/50, in 29806 (cached 29425) out 595 | $0.06, run $1.04, 15s
+[2026-12-01T18:09:31] [asterix] checkpoint pass 5: hidden 53.55 ± 1.12 (97.7% of fp 54.82)
+[2026-12-01T18:09:38] [asterix] validation check after pass 5: 53.15 ± 0.62 (99.0% of fp 53.70 on the same episodes; lower bound 96.7%)
+[2026-12-01T18:09:38] [asterix]   paired vs original on validation: +4.49 ± 0.57
+[2026-12-01T18:09:38] turn 11: forward; runs 5/300, passes 5/50, in 30923 (cached 29803) out 442 | $0.06, run $1.10, 17s
+[2026-12-01T18:10:07] turn 12: final; runs 5/300, passes 5/50, in 31987 (cached 30920) out 877 | $0.09, run $1.19, 29s
+[2026-12-01T18:10:10] [asterix] FINAL (target_reached): hidden 53.55 (97.7% of fp), 2 integers changed, $1.19

@@ -1,0 +1,135 @@
+{
+ "id": "resp_04e3c0478925abd2006b0e874eb70487d0bce6c4e9da62ffb5",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796114255.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_04e3c0478925abd2006b0e8751095087d0bb816db82909f056",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDodSLsUuwGkxXB1F0yplF1S7A1ca5vUtKX2FFMO8EuZf3H-eE43W0YErNwLNZe4egdfyhxgmBUekobkwvN9wyvvV-Ta_YYFhiGvZOuwFZif0ebME-LqygCQoKP0AZcViNPLUSwZALVeJSDN65-KbeSK-2tSt7vreQgEB8j5QxKWj-3tR729h5dcULG20L2-Atswvei8IUWfpdeAwnNE-YkkwyVKJjAhbAbePDW_Sugw_ROwV7XE0A0bs_HPVpHKr3kYFGITcTremSiWyN4i85VrSJl47-jlqq9a1S_cySCDEu4v2WelD1kLWU7celGwEPWQaR-GVECmYVn9T_kjaVqnQSIB30bbj68iKuk4zCuGOhMHcZkdVFX-jAvrc5HoNPPuvZU-wFfee7VNkg3BK5IWdYPs9IOkddE98TOWJB3GNyWyjJSEGCmPvL4B6szLBHQ4W5zf63si2BBNaU-k_3Zeja__LRn56gjMZ89Ib851iorCXCTtcHlr63nBkQVY7QHsUmhsLOShaE0ErYOovn-kHKsP6N7QJ84H7Qp35DWCOLykhgJHcYLISjzxiKJkcBhXFFewv9LM9GpNqYgvWINKkiOPycSvMgaiPG5EZu2cXBznEAMoQvWeLSihQSDZAKH9NuB_342prEVlAoyS0VVtIy0CVEfJv39E2gKzYg_q1wvsvj6gP4y8i785P26TB1fh3_295KQEQDaeORc-i0z3o3-cZR5Q-E2Ot-gApRcaaodcGN_WHHIZmw14tpzO1U6iNfau249IlMyIVQ4JrxNmuTsf_JDBQw2S2lgBX0h52zWsF_u-Em7lJ_GBd0KnfFf3JXffwGHiB-vH4bDmuPeaWT7eI7wsiTNcQsqX5hfEwaTPD7WNm-kktURjv65TLGSRrJqxduDBjupkSGsCQo3gPa2zmwHfX1Azm_Kd9DNzSe6SRRgROw0Lol-HBUNKkU3Hv0cNxIwgvyU3TGoa3qqV8Nt8BL2CIr67BKZ3FkHk_cTyJHo93Eo51M1Tt4z2UJ5sdDwbWbzb8zfnfERpTaBtKD8oKsQ1J0gNFccI4LLrWRId1VC3czjFtwYzDxv0LohUOI6ZbCmD431vyFqjdz73pWPRkAPy8enybl7mQTMH7uNEoHjRGEnhs3WzG6QkcxNf9RvvIFo3acTqFAG7fzxT7Ptn-2FmxCWqBz-zN4jtXutKWESCJIJXLnpWslmv4le1cirIseqGY96wgqOHOb7kOBP5X9fw6Bnh2s7pIv5rmEiOMpVFSEEFdnyrcMPXIr6K0P2674rfQs-jEAY1pFKQAU8ihm5pU562iSrlLbRPbbQZT5Pfd03MiGJNtKqCyVqHUStNW1asYy_qrQrC3Ruo7Y1Uo7x0MYcbhHu7EO6suCgrdqfuH9OVF8KXWcAgjCGvvCAOlNhUL-FAX25KkVgnWetL_7sFQxYfw_BS6h_0CK6a_SsakSagUTB6seggPVfIgrOf9jTlvHgreVyEiQ0g1zv8KhYv31fXT8d0V6LfF4YUmHUlGokC29dqYcHUPu2FiqQhyNkvdAfckOwawr6kKJwBvUH2COjYct3ovg9j2Rx8KxuBFms3SsebOdfLB1UTPxsbth80kxHggd8EK4HiLmSr07MQiiUBL3uSa_RDaXz5Ii5NT7lS6ihYUxRPmwk4JvTaP8gIOGfGAP0_2H3ZbcuoWw3hYGoZPq3jl7mD1mduZ7ixzEFgbi3Cejx7gtJGh1BvugC35TNruV4n5VwTl87VByh67UltEprSmdVcbmQbqJqKVmxFhZjt9ntbVcQXBO1kjk1rL8hF0CQovoGZjRsztySvoAChXld7C1-ohPXrNEjcu-QyCdxaMoNbw-x_jzteKNj4gWWkJLTQcQizQ84tejUAUK968ddyLCjD9g8Rzzl4vaeLhmKePND_ymxWAtKw1eXRSPWPo2V9NUguUK-P-2Qut4OoSBdiGC6hZ6-cES5KZ6_tS51an8DWSzUIdeXoVsjVzDme1OqDukNabZLgC5qz6YGpa4WuyYDCyWnxeC6AL5Rdt9cezC2XVMDFL4b4f21RV217JlJXwE8s_nagLiJTTkjnqMlFafHjzZSbso0NE7zO76IOpJLrgf-LkeAmMlVbeikDC5d4VPQatG7ajj4U6gPUKxDTJq93DUhaOsrPZN5LEgkxhYu6Y_MI9tYmQ9HPFbeFfr3OZ1VSayaarMPNShgap9Su-jFuXxQTD6W_9cY_L5ME_hHk31fmFl6CJyFf00yVoyZYnoYie3Znchg4Y2pRziwnbVzwDWJ95RPxl5VY93e4AADw8Ctr6lGx6IXejXs4MFFoK6mLOdCyNgmgBzispq0IhK-bDDMduJOfkbiRRDPKxA6Koz9fEXm1Q_KBlCyh3pTzCrHM5bD16xs2AiMGEw57z1UwhOtRk7gGCVJusc_-jFbxxoFb7-7KYvzxki2CZ1Nuazfu0E2TJG9mrhv7OhSY6x3uPBqp6bqYdWDx4fQ6m8mA989cqOWfFoM6Qt-HjCsRZ6iU-M47VRUH8VrTojpIG2R5VvABx3lHIsCE-c5zM4joefwVQ_jpcqmowya7AIomlfIUmuOKoR4QYTjTkL_zppdE08cdoSE_PFdbR06XNhE3uALq8N5QH57o_9V1VxIE-gy8e24-eQtkMFvpY6WUamiV2aqMsEW3pzfZsXri8RFKFy6xMmQe4O1ZefJLJAxWGondl4FlrGFTj4ZAGv39aV-_qoVB0hUPCZ2Tr2PGILVlJ7YhJ5QslPTC5e4oTmQH9P1yg99X81FqVRq5Bdnzd0LxcFnRlxNzDQGvp-mSdc60RLSSyEz-6zdNSYUvAXUV4wCv8_gvHs_3Xg_F0QyU6xEb-uzXk34PuMrKWp8sjEiefgaBkdpWDgSU7VPab3N6feHL5ISGKklaXBG842EA7tA5tbGQZ4kYWTfFEaR4DVxhmIDIH2Dauc8u38G4U4HjR2OBvonvK5smWKiUFZEG88cjuhuMC7t5XeFb6k3kogj6hYoloZhyl3sEfjrV1xoSltQcEW3KCFbN-KmTzpPx4AHfsGP4BdiLLEdve__ZrEbWJvYmnorYHbuOsziIU4k6pRrY0cfHR67LZRtaPktxdaRe2NScxGKiM_WBgzTwqAyvu_yBP51IFHDILBBdJQmFPAqTo7AVNbEGVD6DESTUp76ZG-75YlxLqCvAJkexy2S4_sDtnOW9pCbxopIVO7zSh3ZK_L4u1TrxEe1_rH7vr-M2jhRf5-EmfgKgsHyeI5oYOo4dTiTiYxXWLNPeC9LXYdz9MnfRpHqs1KwAGVuq1iAJA5Fyh4fTD__Kb9T6JxKZY6wuGOtejSErS3hdL2qD8Ae1Y2Ww9qEH7E9gfpDg9t5suUUBLtnTX5gGitVXftia3zWgc",
+   "status": null
+  },
+  {
+   "id": "msg_04e3c0478925abd2006b0e8752a8e087d0adffd72f14fdd3ab",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The stored tensors match the supplied sparse design, and I\u2019ve backed up the original. One sensitive feature is that each active action combines several roughly 30-unit output weights with a bias near 240, so small rounding errors can shift action preferences. I\u2019ll now collect a baseline and inspect the traces to distinguish ordinary collision risk from systematic failures in movement or surfacing.\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "commentary"
+  },
+  {
+   "id": "msg_04e3c0478925abd2006b0e8754ab4c87d0979d9ed2a27217ce",
+   "content": [
+    {
+     "annotations": [],
+     "text": "```forward\n{\"mode\":\"play\",\"which\":\"original\",\"episodes\":256}\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796114261.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_04e3c0478925abd2006b0e86ee707087d08fcac78f6847b562",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 14857,
+  "input_tokens_details": {
+   "cache_write_tokens": 3640,
+   "cached_tokens": 11214,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 3640
+   }
+  },
+  "output_tokens": 127,
+  "output_tokens_details": {
+   "reasoning_tokens": 23
+  },
+  "total_tokens": 14984
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

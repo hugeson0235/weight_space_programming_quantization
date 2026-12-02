@@ -1,0 +1,135 @@
+{
+ "id": "resp_0137150e831ae0f5006b0f0e2099f087d08aaf8439175b2c5b",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796148769.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_0137150e831ae0f5006b0f0e23029887d08c06519e6f1f6d68",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDw4nn9duJvHOJ9lKJaMm41d0tCExADfw-XH7jcuwRqTxHZ2t3uAS8YHxp7c_9I1aBuiHHHo57wjQXQmfE9QwqyegxQ5OERn-MYis5_JOG12rIg3A59Wlk5Gla4DuNuAJT7AI0zUXSkKLXzV9BkbAscZ8AFZAocOtG6Xq1e2cJjg2lhCo-RT4SLCnloevQvQp9V3WNo4OuTXQPoO4uzL1-tQRWdqzZLB7eKuLbwOlRPkVGUSA8giITPLM_uld1eRFPE5Euw0TZpz3wqjGxzEcnZB-_VN28MrRjFhRpRZSTdpqlZl21zGNBruuvDQ3XjM7w2J7WKrUWsagq0TY474vm_2MPSjcVTnh-7HFtchsbchYVYE4U08sLzZ__NsEtA9ZI59bZI96bddZmYBT_kyANWIEb4rSpQgci92cdoFzNgOMkXWY1iQJPeeKzPYizbE3b0jXZU3Tm3h18g7RB28ccNJyOL4wSz5h-gnxn9BXcCADflF22M7C9CJYMU0tp8mMOgySS8gFJ7R4zmEehyAASVOc5IKuHRFM2uqXH5400VVO5bQ-3b-gBdm250dLca3TFv-H6pbDuWuM77U7qINAd76YQXV2A4iBFIcv-QK9QmCxJGmBULu6HUhed_DeLF5OIXexJVD9mu6LhSib4SOjUhr3YbKAExAxeH6jMMMElkatNG_p6wrkfhdbD-rx2Obx9yLcFdLQBYdkH6tcEQ13boTSBBY_zPZK5Qy2lf1K-eY-tnuOfwnsro4rlJR5_Tuk5K98eFBgKkxc1vKr_e6zoVXbv0OX_HLmF3SCPksPEN9vHBaDqHPZBJMHkPcmJ-QdMbE0cvlb7p6sZU-aBT4jrAaQT30RkhUO63pJUi1mgzxpx2_RIJT3Y6bFE-x-xqepC4FqANd_IMe_b7hxsRMmSBmXvA15sub7A8zbBnPZYve28GyTNKCf8c94d2Oz7JaJhYQb2p3uf0xT31_PFh0-l4ppcp0NqFECv3yw4vNJv7eJATTDEbyvonLrFp1cpNJ0SGSqHaJUMzt98ypvZ6RJS9lh1WvqUkd5TAbLbKMhdUAfuqYJoQNMEf4ZS8e5DlEt7Zj6b9XOkCc0z4rJKpBvfPFCcI-OLdRfir8bB7YyX0VR22gUL7DtYKSbtSoWO3_6G3IuuzNHEXBf_CojGNGAfWoCFrnJQdGCUthrSNkVgaSWX36THZHPnVW_WW2Uk1NyDUOAVPP7rrPcZk5Y0W7jUz2J44IX2ezrScwoqJa0YM941U96Q9nVCobILfjhiFU7LrOESqw47MiMz5s45onwjxCZmI80woXBBpNQXNawL0h7KngiTdFn27o5MvQIb48kJrsLgd1q3iUn4reKxgnYtIp2aBKoy7mxnPxlX1SUNAs5bc24TYoPHrNlPMMgHLln04mU0B9Jbd5VUTPvh5PkXVr3BQD01S7zgRMUwCzevXYLSSO9e7vZJemc4AGx5oa4UazxzozaGE2olzAZ2mKJVN_SX-87CtfOjlrI6CE4peT0XVY07KOpV6iGzvU9huEZMwF0W2OmW-sQgGwOhDx7k6w94KwLSgvk8uhHXC5fmYs8vL0Vn4PrxJLkqzr9Sjpesx026JiDPMxrxjTmNbbWfVuHXfKuYNKjffTYKhucTGQFiTDwvbpi_agWZWrpr9bRkTc9vRwzns3WWv82dqD5SFqFn0nyCekdo5x7FFiI0G_5UDyRnobEFo6X9IvGqXei9vNNP4cUE9lOR7XbvvMVwh3EV6vGCPEKyrz5CJjvg72wzGGPMAdUTK7Jfg8csG9ppsORo-LomAq9bjP8zpnDlHPcc7doxnOYBzMGSq3uZ0qMiUZCwQFOA8sqoRBdZPo-dkFvNeHCSLxKNi9V1lUXiF_rHqYxpBbtrzPmcgKkITL5AUFeZOLr4HTm7p2CueYclTNxF9DTZ_-Qk7pYB9IlBSBJlaQaCllgyhn096CIqx2Kscmto33nIRw9lP7I1YOdPNqevyWet3H-kNIsmmW1Za71HSaMAgVKEq9f6GDexlpG3YbJs6G5Bw0EDZyndE9wNFCjIx488yK0fvq3Pd8tkUtsi3stA6V0IPJ9fMk6mPJiFSK6OKkTbnumLB766RN8_SoCwfzWFXK_Ky53DN-GeNScGWtxOoz9u5_J31OG9ofv5tHecjkXy1kBcyK7ifjErqy19BHvZ4lkXLHq80ZVEvxFxR8DQnQo2Rnt4n0VohfxPqz6yd7d74MzOGW7F6AFm4uXehV0WHL6B8IBtPRkZFC_RvPqb5A49SuSV5Hcw_RM6u2aE7OdCP8daKUpGXtsYqF-BdFdaWTXFOOrkj3FBDH7DHc6hVZC-_dgiTl26wxdBlHFuOWgMHPZ2ecN-PLeayLjhmdABeREmToKUU39TBdH6Jfyaf5ENt3QSe7_4zBVI9UbTkCuBJ1x1Xs91MMRMzJO8S2hT7sQp0i9mU-kZPIco2NcOBKM0pNvf1DdFdx9xebRJVSn2G0rn72YdvjZUZepSAk8iGDjHIJk-s0kUJLBe_ClBIW3sk0t7TPlJnMvM8aT9HY7nQ0ko_pXl5Sp4rSwSRgnLnHQJpRcysTb-aOlukZ8pwH-DcCzjL9oRDEPP82rCIT9tbMfof_QyA7QyyaxZVOHk_sbAYXBd8UX6KggJPYqB2O_hCtzhlk1VhVaPaDv1UThDS4Ie-Nxpocl4wcVElJZusC653bpiqi3F5y1UWMaQZTyPfyb1oKQXWV7QCDtWooJrH-mkSByyH2UlAKQA72mmYahFBkoZ6ES2Wan7yG_tsk3xkj90Rs0y4u9v9c_IJepQWrmmgeaJePLHqn1eruZTXlFstHwH3LwkEN-HNlK7ZGKbU3wXXisALPCixTPOn65-N7401Zj5oe7R65P7jAUdoOsV2K0NUtnjBwqs1Ahn_Lj1GQNBM8jKKVkrqN22q5bWHta-RS1teIwpjMx6Waa_DgOweLMRBOEEQlen_QBbkJyHNbz_BHdBSD8yjb9bZwygqC8GPBbvB4E3rp9R5FGxFuEERI2rzROor8e-9WCR-AObA_FxvxGwRYvS-C4GstX6BmLGrDAhnGBo3UJ968PFp2T0ad02g-3qCw9fj4FG54zGWuZyxHPVZgJWSu0e2rgzrjcmoe0k0dJfkNTmq7MToDZfFDU7fzBHduOfWqupVnbflBIBUn-KsqmmNEVVpxXhXKJyl72pEBJUljXp_zKJ5CngC7lc2TxAgpAnhrZ8AMnRWDKVYVVvyvrCBWUK3PgVG94wJ7dDQevT9QQYFdiY7eLTdZ7m4pQAaboPzRInmYuADwq8xVwLgh65qYawV1_cWke3A4V8r0WB3LPdKZYreIL2O6ydt8eZfT_jLuV0LIGyKRLCiyx1s-J4kbYE1Gz72VA8Lj0pqXkXBm5KymW48PGf0mo8PWzA0vuKkTZCwDzgPiF-VC9NDVrOLAoeLbErVuDSSBHxBgIkSaFiUJ_OBpwah-6iUP1GN0tCliC-3UbOPUYcULhPFvLnrt2SxVcMGI7i-QB2Lub4CqTDdhPt28OZ0h0I_ENvZqx88aQO3Yks41nFxRFoYCZBLIaaJmveKqGGXp-S8ygcu7zyhsveG3_IXqiGE_VreTRC0RktCoOHqOw74Qf7Te36Y4qaiku5tALgtXNPEjvlbnM1v5nqxDg9M8kThBFjObUrF5Cc8khWOG1eiDrgPllunewotcwMEWTpBTXvFv6lTfFpoHvVdyc2JcrzTRSwhEMIevYGoKZgiTGDOVjoUM0vCvPOGY69GkE3YyK_UQ69i9QwCwmjjqdPceJJQV13JyAuxiiqbrn8kJGGqsetFNFdPXpyZNgS8LjsmLCCxdp6VYq6xvLdLctN8_pBR5U_kZanr5SZHYIJnPYjcfkbQBaa1UuaF3KEKdlauyTeN06u2KNHHZP8d1neZMzWnx-9PXg6ymRSJv_ECdQLwBoVmE3TvXwqQ93Csne9EQe1neytQApq3vf7s6nF32_p1_5F7_7xuVufWu9kYq6tg9fOp513t9aec3F0-2cmflIut_meLbXqtLhtcKLzNT2wGxqDVa8yBfxC9Oz28Oxp-2W93p9VWQVMfT3j8cTCtHS4n-2BwolZjjq13ShyJiY69Awtw24Rjm2ZLikXbRYqQQToyykaBKY7MLF7pFxMZeTaw5wmKZiara-AmAZWwe5nmtF578PV5xZIDYRXNxymCHaLYc_DBs2NvRJG4V9_aQ4e68b_UvXGLl8myCsOPVPukIZSk9bs1BByqMrUQiRq9RpPyqcZhU_rf0pLNSeGwgdryjo_dEdMM4830nKoKSOtG-y7ppC4x8IksumRxznZGc6iqfRNNiahj6Eqc2reaelshoj_ZXjhTIerPahfxkAPabgwvVFJRy09ZTUQ5fjThc5H0w-4WV4NsUg6bxVwhh0RK4JjRpY3MJ-jdpXHDVoRZ6men69xGQBVLdCYDseqBvv4PMIeQUCHauxNctOKXSuTyLT4KTQi2WFmjCH2-f0fniN3KTuYqx9FcHBcMylOOyvskpglNB_4iGvKzkI4wZYN_XBpKzf9eBCTR1h1RaRwOMWGl44Yivmq9EaIRvzbK4tpcphWn-jfWiGn5BMnlSUAlgavfClqEqV6xiq1Dva-1HLjDG8RbbW450XQJWixx7sRbFMus4bPbd7hZNY8q4NGxmy-luX-pASLT5P_EcJvazdxD76ooXnMXm6HncLiOOt5OdHHBylPBSfbhMoXoJZjUFKY-dVobHZNDMOb4wCIUWQTyonczz-fM0qntW-V9gmRgdQZK8QQ-L0-n8jZtuM0Chc5A6oP8YjvoadmOyIhS51h-PV9yfIXk70o_6sEwUuw5PDxS4WHV4a1ASKidgwa80XYna4_M0v-Xn8zNH-QeqGAuO0fXBktZp2qSnJTLz5d24NJcwXdNZ-JqpX5tGMs033PKrk27qiQrArxVm9wwJJmqzVXVwOMr8KY-jzQPGGc_tC-g9zl7Xcg4mtPgV_97W9GiVXjoRLi9ScdCe6LQ21etUGjVT5mHKXnglalBtPH3Z4RmJY-YOYw0dnzovGePNZwv92uDB8VPQL1ZJQIGy1nrvtP86f8TPZOlpntn8LmUyvtxjIPlVhcQVKlv07Ipl5aQ2fqddRnW4k_JiAzvEfaeHakDOmKC81KPTm0JovDNYJlVoA1skyXLc1S5g6eukfLqf_KbhxGXpPcBS98S-WqSbpWqs9UCjNdkJjwCYyw-FPIuA=",
+   "status": null
+  },
+  {
+   "id": "msg_0137150e831ae0f5006b0f0e277e0487d0b1ac1066fb4a7863",
+   "content": [
+    {
+     "annotations": [],
+     "text": "Only the eight danger biases changed; the escape connections and other repairs are unchanged. I\u2019ll repeat the same probes so we can distinguish threshold calibration from changes elsewhere in the network. Restored left-side firing together with reliable central-threat escape would support the adjustment. If masked threats are missed again, the stricter threshold will be too costly.\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "commentary"
+  },
+  {
+   "id": "msg_0137150e831ae0f5006b0f0e292f4487d0ba4ca766247c63de",
+   "content": [
+    {
+     "annotations": [],
+     "text": "```forward\n{\"mode\":\"read\",\"which\":\"both\",\"inputs\":[{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"reward\":[[3,0]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"reward\":[[5,0]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"danger\":[[4,6]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"danger\":[[4,6],[3,5],[6,5]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"danger\":[[4,6],[5,5],[2,5]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"danger\":[[4,6],[3,5],[5,5]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,8]],\"danger\":[[4,6],[3,5]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6],[4,8]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"danger\":[[4,7]],\"reward\":[[4,7]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6],[4,2]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"danger\":[[4,3]],\"reward\":[[4,3]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6],[4,7],[4,2]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"danger\":[[4,6]],\"reward\":[[4,6],[4,3]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"reward\":[[5,0]],\"danger\":[[6,5]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,2],[9,3],[9,4]],\"reward\":[[5,6],[5,3]],\"danger\":[[5,6]]}},{\"cells\":{\"player\":[[4,5],[4,6]],\"trail\":[[4,6]],\"gauge\":[[9,0],[9,1],[9,8]],\"reward\":[[4,0]]}}]}\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796148783.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_0137150e831ae0f5006b0f0e11f15887d09d46913a04bd2042",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 51405,
+  "input_tokens_details": {
+   "cache_write_tokens": 560,
+   "cached_tokens": 50842,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 560
+   }
+  },
+  "output_tokens": 1055,
+  "output_tokens_details": {
+   "reasoning_tokens": 106
+  },
+  "total_tokens": 52460
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

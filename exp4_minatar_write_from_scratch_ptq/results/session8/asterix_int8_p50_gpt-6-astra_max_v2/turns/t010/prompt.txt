@@ -1,0 +1,8 @@
+Python run 5 of 300 (exit code 0, 0 s):
+Current edit counts: {'W1': 96, 'b1': 8, 'W2': 0, 'b2': 0, 'W3': 0, 'b3': 0}
+Treasure row4 directional weight sums:
+1 [42, 42, 42, 42, 42, 42, 0, 0, 0, 0]
+-1 [0, 0, 0, 0, 0, 42, 42, 42, 42, 42]
+Treasure bias in W1 grid steps: -42.0
+Pass3 original empty-board hazard h2: [-0.526392, -0.526392, -0.526457]
+Pass3 edited empty-board hazard h2: [-0.728394, -0.728394, -0.728436]

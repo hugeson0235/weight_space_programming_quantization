@@ -1,0 +1,63 @@
+{
+ "outcome": "target_reached",
+ "turns": 14,
+ "passes_used": 6,
+ "python_runs": 6,
+ "handoffs": 0,
+ "integers_changed": 440,
+ "refused_tensors": [],
+ "hidden_eval": {
+  "game": "breakout",
+  "episodes": 1000,
+  "mean": 509.376,
+  "se": 5.450448055711384,
+  "max": 712.0,
+  "mean_length": 8515.212,
+  "seconds": 24.788983821868896,
+  "action_freq": [
+   0.5447252517024825,
+   0.2275798887919643,
+   0.0,
+   0.22769485950555313,
+   0.0,
+   0.0
+  ]
+ },
+ "recovery_of_fp": 1.0175268976152712,
+ "fp_final": {
+  "game": "breakout",
+  "episodes": 1000,
+  "mean": 500.602,
+  "se": 7.766602456010589,
+  "max": 834.0,
+  "mean_length": 7130.348,
+  "seconds": 24.71178889274597,
+  "action_freq": [
+   0.5068302416656242,
+   0.24656903141333356,
+   0.0,
+   0.2466007269210423,
+   0.0,
+   0.0
+  ]
+ },
+ "quant_final": {
+  "game": "breakout",
+  "episodes": 1000,
+  "mean": 0.501,
+  "se": 0.015819268290576817,
+  "max": 1.0,
+  "mean_length": 11.01,
+  "seconds": 0.22323203086853027,
+  "action_freq": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "target": 450.54179999999997,
+ "spent_usd_run": 1.1477
+}

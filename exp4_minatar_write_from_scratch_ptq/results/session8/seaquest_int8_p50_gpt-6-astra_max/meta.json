@@ -1,0 +1,79 @@
+{
+ "game": "seaquest",
+ "grid": {
+  "bits": 8,
+  "qmax": 127,
+  "scale": {
+   "W1": 0.06299212598425197,
+   "b1": 0.047244094488188976,
+   "W2": 0.07874015748031496,
+   "b2": 0.11976377982792892,
+   "W3": 0.31496062992125984,
+   "b3": 1.921259842519685
+  }
+ },
+ "fp_final": {
+  "game": "seaquest",
+  "episodes": 1000,
+  "mean": 51.34,
+  "se": 1.3061494655767487,
+  "max": 168.0,
+  "mean_length": 1390.808,
+  "seconds": 5.515989780426025,
+  "action_freq": [
+   0.0,
+   0.0,
+   0.10422718304755221,
+   0.0,
+   0.10687240798154742,
+   0.7889004089709004
+  ]
+ },
+ "quant_final": {
+  "game": "seaquest",
+  "episodes": 1000,
+  "mean": 44.742,
+  "se": 1.1632689416599373,
+  "max": 154.0,
+  "mean_length": 1395.227,
+  "seconds": 5.516411781311035,
+  "action_freq": [
+   0.0,
+   0.0,
+   0.10342259718311071,
+   0.0,
+   0.10621712452525646,
+   0.7903602782916328
+  ]
+ },
+ "target": 46.206,
+ "config": {
+  "game": "seaquest",
+  "run_name": "seaquest_int8_p50_gpt-6-astra_max",
+  "passes": 50,
+  "python_runs": 300,
+  "run_timeout_s": 900,
+  "max_turns": 400,
+  "handoff_every_turns": 40,
+  "checkpoint_every": 5,
+  "target_fraction": 0.9,
+  "final_spec": {
+   "game": "seaquest",
+   "episodes": 1000,
+   "seed": 0,
+   "sticky_action_prob": 0.1,
+   "max_steps": 10000,
+   "workers": 8
+  },
+  "sticky": 0.1,
+  "max_steps": 10000,
+  "workers": 8,
+  "ledger": "runs/exp5/spend.jsonl",
+  "budget_usd": 40.0,
+  "price_per_m": {
+   "input": 10.0,
+   "cached_input": 1.0,
+   "output": 50.0
+  }
+ }
+}

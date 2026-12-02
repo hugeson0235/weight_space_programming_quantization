@@ -1,0 +1,9 @@
+Python run 35 of 300 (exit code 0, 1 s):
+edited_validation: {"n": 768, "mean": 38.578125, "se": 0.805653795108035, "ci95": [36.99657688323311, 40.15967311676689], "median": 43.0, "min": 0.0, "max": 85.0}
+paired_edited: {"n": 256, "mean": 38.421875, "se": 1.3960204595449657, "ci95": [35.67267715329142, 41.17107284670858], "median": 42.0, "min": 0.0, "max": 85.0}
+paired_original: {"n": 256, "mean": 2.66796875, "se": 0.24274956027926844, "ci95": [2.1899194751156275, 3.1460180248843725], "median": 1.0, "min": 0.0, "max": 25.0}
+paired_gain: {"n": 256, "mean": 35.75390625, "se": 1.3896804105955383, "ci95": [33.01719392870089, 38.49061857129911], "median": 39.0, "min": -17.0, "max": 81.0}
+Paired counts: {'better': 240, 'worse': 13, 'equal': 3}
+Mean edited length: 2121.25 ; step-limit episodes: 0
+Final audit: integer bounds, checkpoint identity, and non-rescaling edits verified.
+Final validation summary and notes saved. Submitted weights remain unchanged.

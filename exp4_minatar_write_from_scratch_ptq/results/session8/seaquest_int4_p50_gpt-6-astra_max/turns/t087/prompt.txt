@@ -1,0 +1,4 @@
+Forward pass 49 of 50 used.
+play pass 49: 256 practice episodes
+  edited: score mean 37.09 (se 1.42), median 41.0, min 0, max 85; length mean 2049 (0 at the 10000-step limit); actions no-op 0.0%, left 0.0%, up 6.7%, right 0.0%, down 6.9%, fire 86.4%
+Files in your working folder: pass_49/ (README.txt, episodes.json, traces.json).

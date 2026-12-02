@@ -1,0 +1,3 @@
+Python run 11 of 300 (exit code 0, 0 s):
+Danger player codes: immediate1, two-step0, irrelevant-1; approaching signal2.
+Wait tie-break: b2[2]=1, W3[2,no-op]=1; all other third-unit connections remain zero.

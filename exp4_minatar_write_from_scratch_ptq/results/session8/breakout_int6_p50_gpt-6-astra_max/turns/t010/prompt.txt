@@ -1,0 +1,3 @@
+Python run 5 of 300 (exit code 0, 0 s):
+W2 changed entries: 8
+Direction-gate entries preserved: True

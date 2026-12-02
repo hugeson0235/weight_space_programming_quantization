@@ -1,0 +1,10 @@
+Python run 18 of 300 (exit code 0, 0 s):
+Checkpoints: ['best_1.npz', 'best_2.npz', 'best_3.npz', 'best_4.npz', 'best_5.npz', 'danger2_left1.npz', 'danger2_left_soft.npz', 'danger3_supported.npz', 'diver1.npz', 'diver_soft.npz', 'guard1.npz', 'guard1_surface1.npz', 'guard1_surface2.npz', 'guard2.npz', 'guard2_matched.npz', 'oxygen1.npz', 'soft_danger2.npz', 'soft_danger3.npz']
+W2 pending changes: [((0, 18), -5, -4), ((0, 19), -4, -3), ((0, 20), -3, -2), ((0, 21), -2, -1), ((0, 22), -1, 0), ((0, 23), 0, 1), ((24, 18), 0, -1), ((24, 19), 0, -1), ((24, 20), 0, -1), ((24, 21), 0, -1), ((24, 22), 0, -1), ((24, 23), 0, -1)]
+Original-to-best edit counts: {'W1': 168, 'b1': 22, 'W2': 107, 'b2': 2, 'W3': 4, 'b3': 0}
+pass_22/traces.json type dict keys ['network', 'episodes']
+  network str edited
+pass_21/read.json type dict keys ['inputs', 'original', 'edited']
+  inputs list length 10
+b2 units24:32 [0, -1, 1, 1, 0, 0, 0, 0]
+W3 units24:32 nonzero [(24, 2, -2), (25, 4, 1), (26, 2, 1), (26, 4, 2), (26, 5, 2), (27, 5, 2)]

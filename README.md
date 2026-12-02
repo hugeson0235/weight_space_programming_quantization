@@ -5,6 +5,7 @@ Tool-free weight-space quantization repair experiments using **`gpt-6.2-astra`**
 1. **[`exp1_smallcnn_ptq/`](exp1_smallcnn_ptq/)** — Complete P1–P4 int4 reproduction of Steffen Urban's *"Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?"* ([arXiv:2611.33031](https://arxiv.org/abs/2611.33031)) on CIFAR-10 `SmallCNN` via Letsur AI Gateway. See [`exp1_smallcnn_ptq/REPORT.md`](exp1_smallcnn_ptq/REPORT.md).
 2. **[`exp2_mnist_ddpm_ptq/`](exp2_mnist_ddpm_ptq/)** — Experiment variation combining Takehi et al.'s [`lm_understand-logs/exp2_diffusion`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (11 blind `12×12` MNIST x0-prediction DDPMs: `digit_0`–`digit_9` + unconditional `all_digits`) with tool-free `int4` and ternary `int2` (`{-1, 0, +1}`) weight-space quantization repair across 24 runs. See [`exp2_mnist_ddpm_ptq/REPORT.md`](exp2_mnist_ddpm_ptq/REPORT.md).
 3. **[`exp3_ppo_which_game_ptq/`](exp3_ppo_which_game_ptq/)** — Experiment variation combining Takehi et al.'s [`lm_understand-logs/exp1_which_game`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (4 blind `10×10` grid PPO policies: Breakout, Pong, Pac-Man, Freeway) with tool-free `int4` quantization repair (P1 Blind, P1 Game-Informed ablation, and 10-chunk P2 Blind). See [`exp3_ppo_which_game_ptq/REPORT.md`](exp3_ppo_which_game_ptq/REPORT.md).
+4. **[`exp4_minatar_write_from_scratch_ptq/`](exp4_minatar_write_from_scratch_ptq/)** — Repair of the three MinAtar policies from Takehi et al.'s [`lm_understand-logs/exp5_write_from_scratch`](https://github.com/RikiyaT/lm_understand-logs/tree/main/exp5_write_from_scratch) (Breakout, Seaquest, Asterix; `600→32→32→6` tanh) after `int8`/`int6`/`int4` PTQ by `gpt-6-astra`. Unlike Experiments 1–3, this one is **not tool-free**: it uses an Exp8-style session with a sandboxed Python kernel and up to 50 forward passes. See [`exp4_minatar_write_from_scratch_ptq/REPORT.md`](exp4_minatar_write_from_scratch_ptq/REPORT.md).
 
 ---
 
@@ -74,6 +75,18 @@ Four PPO actor networks (`500 → 32 → 32 → 5`, `tanh`, 17,253 weights) quan
 *\*On Pong's non-tie decision states (`margin > 0.5`), `P2 Blind` achieves **93.1%** agreement (vs. `88.3%` `P1 Blind`) and `W1` `z1` SNR **+29.76 dB**.*
 
 ![PPO 4-Game Overview](exp3_ppo_which_game_ptq/figures/fig1_overview_4games.png)
+
+---
+
+## Experiment 4: MinAtar Policy `int8`/`int6`/`int4` Repair, Exp8-style Session ([`exp4_minatar_write_from_scratch_ptq/`](exp4_minatar_write_from_scratch_ptq/))
+
+Recovery as a percentage of the fp32 network's score. Each network is scored over 1,000 episodes (seed 0), with sticky actions 0.1. The session stops once a separate validation set confirms at least 90%.
+
+| Game | Bits | Quantized | **Astra repaired** | Forward passes | Cost (USD) |
+|---|---|---:|---:|---:|---:|
+| Breakout | int8 / int6 / int4 | 0.1% / 0.1% / 0.1% | **101.8% / 101.2% / 97.6%** | 6 / 14 / 13 | 1.15 / 2.81 / 2.37 |
+| Seaquest | int8 / int6 / int4 | 87% / 63% / 4% | **102.9% / 99.4%** / 74.2% | 6 / 41 / 50 | 2.18 / 10.88 / 13.65 |
+| Asterix | int8 / int6 / int4 | 88% / 35% / 0.6% | **97.7% / 95.1% / 109.5%** | 5 / 7 / 20 | 1.19 / 1.35 / 4.36 |
 
 ---
 

@@ -1,0 +1,58 @@
+{
+ "game": "breakout",
+ "bits": 8,
+ "fp_final": {
+  "game": "breakout",
+  "episodes": 1000,
+  "mean": 500.602,
+  "se": 7.766602456010589,
+  "max": 834.0,
+  "mean_length": 7130.348,
+  "seconds": 28.410080194473267
+ },
+ "quant_final": {
+  "game": "breakout",
+  "episodes": 1000,
+  "mean": 0.501,
+  "se": 0.015819268290576817,
+  "max": 1.0,
+  "mean_length": 11.01,
+  "seconds": 0.19915103912353516
+ },
+ "fp_round_eval": {
+  "game": "breakout",
+  "episodes": 100,
+  "mean": 525.59,
+  "se": 23.15038274439801,
+  "max": 782.0,
+  "mean_length": 7532.52,
+  "seconds": 2.9271202087402344
+ },
+ "quant_round_eval": {
+  "game": "breakout",
+  "episodes": 100,
+  "mean": 0.51,
+  "se": 0.05024183937956913,
+  "max": 1.0,
+  "mean_length": 11.1,
+  "seconds": 0.12090706825256348
+ },
+ "round_spec": {
+  "game": "breakout",
+  "episodes": 100,
+  "seed": 12345,
+  "sticky_action_prob": 0.1,
+  "max_steps": 10000,
+  "workers": 6
+ },
+ "final_spec": {
+  "game": "breakout",
+  "episodes": 1000,
+  "seed": 0,
+  "sticky_action_prob": 0.1,
+  "max_steps": 10000,
+  "workers": 6
+ },
+ "target_final": 450.54179999999997,
+ "target_round": 473.03100000000006
+}

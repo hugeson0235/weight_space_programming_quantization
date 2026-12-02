@@ -1,0 +1,5 @@
+Python run 27 of 300 (exit code 0, 0 s):
+Diver input magnitudes q17; b1[9:16] unchanged at -21.
+Distance profile: [3, 2, 1, 0, 0, 0, 0, 0]
+Sum-compensation changes by fire target: [(0, 1, -1), (1, 2, 0), (2, 3, 1), (3, 4, 1), (4, 5, 1), (5, 6, 1), (6, 7, 1), (7, 8, 0)]
+Changes vs original: {'W1': 148, 'b1': 0, 'W2': 122, 'b2': 0, 'W3': 4, 'b3': 0}
