@@ -1,0 +1,365 @@
+{
+  "protocol": "p2_blind",
+  "bits": 2,
+  "ddpm_model": "digit_3",
+  "network_id": "35abaee6",
+  "llm_model": "gpt-6.2-astra",
+  "effort": "high",
+  "provider": "openai",
+  "base_url": "https://api.openai.com/v1",
+  "started_at": "2026-12-02T06:40:03.767185+00:00",
+  "previous_response_id": "resp_06a56ee3b90ecf08006b0fc84d763c87d1b38713dc271257e0",
+  "completed_keys": [
+    "task",
+    "chunk01",
+    "chunk02",
+    "chunk03",
+    "chunk04",
+    "chunk05",
+    "chunk06",
+    "chunk07",
+    "chunk08",
+    "chunk09",
+    "chunk10",
+    "summary"
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "key": "task",
+      "file": "turn_01_task.json",
+      "response_id": "resp_KlEYEYIt6pVR3uWQs-rVyT6A5rySRijZT_wsPYagLAsE_gdbJksFIS3p3BIOcJGo-jj0TcrwB5PvVJDU_E9H3_fzOEmswf-F6KBbo2yhPmwTQ8kKLvFbJiD4QUJ7AkSdacAWznQquM0KVbavqu3PbsKZZrGxhG_LnJiiIN9Bk1aqUI5pJj6XajjQMSNzMIjqLtaA7OJbcL4XbWHBGqGviUUqnYuAIjxhSZbs3l1Cia4mbvxrS2mAfmmwSHhoRyJmmnUldQFXXAhhMVxpgowjJVsM3iz71kPluDOvzKXgalAbeDrn0DiuJZmB0HSuxHR0xQ-8Q-tqLQbZB9BX24pYuUF5Lj2X0kEDw9l5Mq9J3529sHNfXleRqx24tdjgpREAYKCl7frRUQSECcAFVMfftFhvUYJB",
+      "status": "completed",
+      "elapsed_s": 3.86,
+      "usage": {
+        "input_tokens": 2131,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2128,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 2128,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2136,
+        "cost": 0.021504
+      },
+      "text_chars": 5,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 2,
+      "key": "chunk01",
+      "file": "turn_02_chunk01.json",
+      "response_id": "resp_17empgXjNosENHkVf3GJzRGpKe_PglGW6fGGvtFBYqFMlNRR1JpmhB6y_-PpovUL4ZzgANtfqA_1WrKFMBT4OE_N0vRaArEHWzgtTSkdB5qO9FULGevEjdHIcEOJI8EWV9oZjBvpJ6k3e0BUxHJehRLY1hp1nL-RXOhB2Jp9GPqFMJOEFyuCpd_sTSaFQHYgrn0TDwj7ghwJyz3u29wuzboRBoG9uXynkGLs4SjwKUkb60XgWyvuMcL-c9A4RPQZN-8fPrDBUbGI7qFmCSLEsVBx4WGpaQY7Arab1EJTpBUgSJSPRg_Y_5vdxz5b2wLKU78wLKbz9KewE7YbzQWdvd0ZuLMf5xh_Pr9qTd5iOp6Qnsh-7cyb-dF5sCsnbTwv5ROp77PcLFYIIVXd0wOQkwi5Gc7X",
+      "status": "completed",
+      "elapsed_s": 258.63,
+      "usage": {
+        "input_tokens": 19821,
+        "input_tokens_details": {
+          "cached_tokens": 2128,
+          "cache_write_tokens": 17690,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 17690,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 9072,
+        "output_tokens_details": {
+          "reasoning_tokens": 5657
+        },
+        "total_tokens": 28893,
+        "cost": 0.5406552
+      },
+      "text_chars": 4136,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 3,
+      "key": "chunk02",
+      "file": "turn_03_chunk02.json",
+      "response_id": "resp_bxzGHbpSV686HfIbegZC3X-csyvUNDo-D3p7dsSbaTHGmk_wEAuv-0iq3Xi1j7zvlxYzDLaTNUsVyZRYw3ltm9BiJ2fp6Kzau_gLmUby9cCc7hu1TV2kz7dph23akqkmgsY7Idv0_E_cVVk0j3CsUwi2vTRdIX1BHEmy2n0xVDp581Rdp_HYCajxFPmO7hRRy8ZPftrMDLyBoZP8GksvzDYrC6VereXzxEdrW26c2Jm7Bq_UrgIvI-aYSIJ2P8Kl5oYHIJcmY6_yIdTGrZ8QLNHMKydSOHchMfu9ns4Plw62fNpkU_BGaOgNuSvD_6UXBzANBddXEoGPW7Z7DFAEx_jD_bO3pHiFkznnoPk-VbVT7b1dGfAOVnJntpXFErB569kQ8Lj4LTP2vsrQYNJvCPzWgwas",
+      "status": "completed",
+      "elapsed_s": 306.04,
+      "usage": {
+        "input_tokens": 46578,
+        "input_tokens_details": {
+          "cached_tokens": 19818,
+          "cache_write_tokens": 26757,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 26757,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 10536,
+        "output_tokens_details": {
+          "reasoning_tokens": 7279
+        },
+        "total_tokens": 57114,
+        "cost": 0.6969612000000001
+      },
+      "text_chars": 4044,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 4,
+      "key": "chunk03",
+      "file": "turn_04_chunk03.json",
+      "response_id": "resp_nKN49YOJCCj8ViJNH0DbYgDHUjNJngF6OsEoekT51FhnijglRkqKVs9xdojn94WggS0VS1adYjBNKgTFt49P2fBTC4o1C07BXG88nFoIkDXNKP00hml1c0tcmSgGHJakuNaNvJAP7jkxCJ8Bn4-fPStVghOVdelKyRmhRY5jH2SBvnjAzDJMNN3fXrSOHPRa_6lbBcKp4LiytubE9eQt0YozCxnxr6X8X_WJoLWLRnzDLgpd7T-X-juPwdoKJDGNPfFbKhF01yUpNRD9FzBBOZ1EudjexkkAbwYp3HAKDKPXweFq9sWj11Ijc8IU4ggbiAc-JvYA4GfNkqLeQDJH4xu6slhDDx7kb1iU6RrAtrHbx2D7emTWABzkg5Cb4DUm020RJ8hQfdkGZ6krS334uZA-tx5o",
+      "status": "completed",
+      "elapsed_s": 221.85,
+      "usage": {
+        "input_tokens": 74799,
+        "input_tokens_details": {
+          "cached_tokens": 46575,
+          "cache_write_tokens": 28221,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 28221,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 9286,
+        "output_tokens_details": {
+          "reasoning_tokens": 6133
+        },
+        "total_tokens": 84085,
+        "cost": 0.672304
+      },
+      "text_chars": 3912,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 5,
+      "key": "chunk04",
+      "file": "turn_05_chunk04.json",
+      "response_id": "resp_GTYj2Ya9pSsxpLwdqZy7Vp9iHbM2gwBVJ_LqJX9FaMimJmBts0N2CM34GRceBHv3H-YsoWeihlPn-so0rbGWLfJEe5rpbHfeoj2BYroDsMHkl2qFqFIYqnALQuSASiwJ98bcAvhnOMQEZdpfBVpX5EY-acmO6mbodZCAWYvtPyZLPNPVmWt4xmG2Me7FhB0eAVUNWQMj-cXwsBednyGVtl7vyXCVeZ0Rp8YCDKMxjj4S1zhBBIYTGc8Yd-qXLLCeq7HFbw29RYIvXc9nEvsZHdwDWgr1czsMSC5HP8MNtx3lyscWkMB30SxLeTQAsocQhLeVuoXkl2IT-9pTht37exNliznEkwR4WOuJQeWQRFEFVdUc67ORtnrA7LrxK5w6N_ZE9EN6WJPMk1h36haWuAzlSY4Q",
+      "status": "completed",
+      "elapsed_s": 243.86,
+      "usage": {
+        "input_tokens": 101770,
+        "input_tokens_details": {
+          "cached_tokens": 74796,
+          "cache_write_tokens": 26971,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 26971,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 12030,
+        "output_tokens_details": {
+          "reasoning_tokens": 8505
+        },
+        "total_tokens": 113800,
+        "cost": 0.7808524
+      },
+      "text_chars": 4374,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 6,
+      "key": "chunk05",
+      "file": "turn_06_chunk05.json",
+      "response_id": "resp_FGgKwjYSGT8Z8f2f6NWd5L_9_BKShdoJRmREGCvWB36zX6xdIZTSxqmnUYzqgnd14E4UoPzyk2aTPVYeDpjbJdyHnMKQ6HYXFtlmBtLzJf4LgJbDKXxme87EA8T4J-TfezqFn6lIeEjVr_bZpWgU-FYpW-jQ-NAOiz8iKBzvg5-hcj0M1sycsnk6LbZKyzybNAws5fOVcUKivZD7wfG2m4RhVk7qj1NmwZJ3zOZCfnz0f_b4dE4oAP3amfOGSZL65OrUmfKgRC4JsMj6HSvRHxJUAHyN9IVYGOjTPcqZATGj_CB50ciM6jip4Ec_rhx0cX63rBFaAjAVNPVlCSYxXKDlO7MaH5sSJsl5KI4WtAZ4szfiXzw2w5hXN8ZAPN5kn7rZ7gw6RN6sfKbuq7zgu3m94ujt",
+      "status": "completed",
+      "elapsed_s": 174.16,
+      "usage": {
+        "input_tokens": 127821,
+        "input_tokens_details": {
+          "cached_tokens": 101767,
+          "cache_write_tokens": 26051,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 26051,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 9913,
+        "output_tokens_details": {
+          "reasoning_tokens": 5598
+        },
+        "total_tokens": 137734,
+        "cost": 0.6977608
+      },
+      "text_chars": 5155,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 7,
+      "key": "chunk06",
+      "file": "turn_07_chunk06.json",
+      "response_id": "resp_Xlchkzjz2hd0EtIQHb99l192tzWnmi8C7Maj43jTUfLn3LX9SM4nuUksLlcwKkU8B31X2ZMfjaZjXUYwccQ8Etvg0LcQptfvOHx6RqdSFUP1OpV7m3yUJVtVnyAnfreYuiWfEEuFjQYngI9KDmhGkMCF6dSTb7y5z0WScKlSAKxyPmx03a8eU5gcx74KV82jAMFVgZeeaYKJRZO6VthtiuHx6I5jWBtkfPA5DuMbHXazVHM5FYzvSVY0ejlOKP0e9JNgpDiZpmBkFwt4h2ndzv-y24AIYQA_v3FXOP2pNkYEUvSKsx6-TSKG7wGo94uTLyBUTVorMVkebOKV2QTxIiCGpL-b3N458Sn5M9Y7EVZiAgZKfiSPBoDlAuwAELxxoEPpgOVcK4WsLMWGVpXlvMOv7wW-",
+      "status": "completed",
+      "elapsed_s": 183.48,
+      "usage": {
+        "input_tokens": 151755,
+        "input_tokens_details": {
+          "cached_tokens": 127818,
+          "cache_write_tokens": 23934,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 23934,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 11377,
+        "output_tokens_details": {
+          "reasoning_tokens": 6698
+        },
+        "total_tokens": 163132,
+        "cost": 0.7455712000000001
+      },
+      "text_chars": 5847,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 8,
+      "key": "chunk07",
+      "file": "turn_08_chunk07.json",
+      "response_id": "resp_bYGjYt9fcJosMpQj9tZn_LBHbmDl2OvA3TU11bSNmQSA_M9JVITOMev9UFoAnvAQryg5sdXfUf1kKLatjiKh2WSWCuZJQ-sHV6OcbWi_n1Ag0l2pfswXbOtk4CW6sZFk5bRiHstm71tVMOYHixFs9K1k0OUyBs-M3G_0lFDUlBCLaGw1cvpGIb_PKL-JsqVSi1b0Hp5Hb0I3i30hzN3k48h7g9JAfkC-nWmIV1sqP0ZhkD-eElAWGabx1XOSRRxNm1OPOVbj283b2Wj30IhDAk_t2m9Y0PG5UXXk5LV7NDeHJGxGEbHVF3OPlauxoPO1qK8AP_hdb7DH8gGgPSVxuxYtolczBlhg6dDhPWa1YL5-z5NGfHw7FiNDJcQha79PYZbWepRjQkZ6zy0FkluhziezvPRu",
+      "status": "completed",
+      "elapsed_s": 273.3,
+      "usage": {
+        "input_tokens": 179117,
+        "input_tokens_details": {
+          "cached_tokens": 151752,
+          "cache_write_tokens": 27362,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 27362,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 11974,
+        "output_tokens_details": {
+          "reasoning_tokens": 8937
+        },
+        "total_tokens": 191091,
+        "cost": 0.8133048
+      },
+      "text_chars": 4172,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 9,
+      "key": "chunk08",
+      "file": "turn_09_chunk08.json",
+      "response_id": "resp_06a56ee3b90ecf08006b0fc6fc566087d19ba3e27676827765",
+      "status": "completed",
+      "elapsed_s": 132.26,
+      "usage": {
+        "input_tokens": 158255,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 158252,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 158252,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 7190,
+        "output_tokens_details": {
+          "reasoning_tokens": 2809
+        },
+        "total_tokens": 165445
+      },
+      "text_chars": 5070,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 10,
+      "key": "chunk09",
+      "file": "turn_10_chunk09.json",
+      "response_id": "resp_06a56ee3b90ecf08006b0fc7807fec87d181ba7324d5ed39f8",
+      "status": "completed",
+      "elapsed_s": 117.11,
+      "usage": {
+        "input_tokens": 181430,
+        "input_tokens_details": {
+          "cached_tokens": 158252,
+          "cache_write_tokens": 23175,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 23175,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 7019,
+        "output_tokens_details": {
+          "reasoning_tokens": 2439
+        },
+        "total_tokens": 188449
+      },
+      "text_chars": 5361,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 11,
+      "key": "chunk10",
+      "file": "turn_11_chunk10.json",
+      "response_id": "resp_06a56ee3b90ecf08006b0fc7f599b087d189bf51b0a097313b",
+      "status": "completed",
+      "elapsed_s": 87.83,
+      "usage": {
+        "input_tokens": 204434,
+        "input_tokens_details": {
+          "cached_tokens": 181427,
+          "cache_write_tokens": 23004,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 23004,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 5363,
+        "output_tokens_details": {
+          "reasoning_tokens": 2528
+        },
+        "total_tokens": 209797
+      },
+      "text_chars": 3557,
+      "tool_calls_count": 0
+    },
+    {
+      "turn": 12,
+      "key": "summary",
+      "file": "turn_12_summary.json",
+      "response_id": "resp_06a56ee3b90ecf08006b0fc84d763c87d1b38713dc271257e0",
+      "status": "completed",
+      "elapsed_s": 41.67,
+      "usage": {
+        "input_tokens": 209910,
+        "input_tokens_details": {
+          "cached_tokens": 204431,
+          "cache_write_tokens": 5476,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 5476,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 1370,
+        "output_tokens_details": {
+          "reasoning_tokens": 1140
+        },
+        "total_tokens": 211280
+      },
+      "text_chars": 1198,
+      "tool_calls_count": 0
+    }
+  ],
+  "re_emits": 0,
+  "finished": true,
+  "initial_base_url": "https://gw.letsur.ai/v1",
+  "finished_at": "2026-12-02T07:27:50.993477+00:00",
+  "audit": {
+    "tool_free": true,
+    "tool_calls_count": 0,
+    "total_turns": 12,
+    "re_emits": 0,
+    "total_elapsed_s": 2044.05,
+    "usage": {
+      "input_tokens": 1457821,
+      "cached_input_tokens": 1068764,
+      "output_tokens": 95135,
+      "reasoning_tokens": 57723
+    }
+  }
+}

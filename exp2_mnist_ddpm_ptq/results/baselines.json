@@ -1,0 +1,3906 @@
+{
+  "int4": {
+    "digit_0": {
+      "id": "d2eda5ae",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.120215,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.6397,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 10.285,
+            "inception_score": 1.014,
+            "class_entropy": 0.014,
+            "mean_max_conf_pct": 99.81,
+            "mean_pixel": -0.6397,
+            "std_pixel": 0.5872,
+            "class_hist": [
+              0.998,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.002,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.8,
+            "target_conf_pct": 99.74
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.007695,
+            "snr_vs_fp32_db": 19.49,
+            "mse_vs_true_x0": 0.127287,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 13.09,
+            "h1_snr_db": 11.96,
+            "h2_snr_db": 11.34,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.016231,
+                "snr_vs_fp32_db": 16.71
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.00554,
+                "snr_vs_fp32_db": 20.8
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001886,
+                "snr_vs_fp32_db": 25.24
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.15061,
+            "sample_psnr_vs_fp32_db": 14.24,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.6,
+            "dc_bias_shift": 0.0397
+          },
+          "generative_quality": {
+            "mini_fid": 38.441,
+            "inception_score": 1.011,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.73,
+            "mean_pixel": -0.6,
+            "std_pixel": 0.6351,
+            "class_hist": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.73
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.006824,
+            "snr_vs_fp32_db": 20.01,
+            "mse_vs_true_x0": 0.126544,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 13.11,
+            "h1_snr_db": 12.05,
+            "h2_snr_db": 11.57,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.014701,
+                "snr_vs_fp32_db": 17.14
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004896,
+                "snr_vs_fp32_db": 21.34
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.00138,
+                "snr_vs_fp32_db": 26.6
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.15174,
+            "sample_psnr_vs_fp32_db": 14.21,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.5741,
+            "dc_bias_shift": 0.0656
+          },
+          "generative_quality": {
+            "mini_fid": 48.514,
+            "inception_score": 1.001,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.98,
+            "mean_pixel": -0.5741,
+            "std_pixel": 0.6649,
+            "class_hist": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.98
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.005949,
+            "snr_vs_fp32_db": 20.61,
+            "mse_vs_true_x0": 0.125728,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 13.77,
+            "h1_snr_db": 12.95,
+            "h2_snr_db": 12.22,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.011946,
+                "snr_vs_fp32_db": 18.04
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004681,
+                "snr_vs_fp32_db": 21.53
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001538,
+                "snr_vs_fp32_db": 26.13
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.15738,
+            "sample_psnr_vs_fp32_db": 14.05,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.5839,
+            "dc_bias_shift": 0.0558
+          },
+          "generative_quality": {
+            "mini_fid": 45.534,
+            "inception_score": 1.043,
+            "class_entropy": 0.056,
+            "mean_max_conf_pct": 99.59,
+            "mean_pixel": -0.5839,
+            "std_pixel": 0.6414,
+            "class_hist": [
+              0.99,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.01,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.0,
+            "target_conf_pct": 99.1
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.001809,
+            "snr_vs_fp32_db": 25.78,
+            "mse_vs_true_x0": 0.121569,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 16.65,
+            "h1_snr_db": 16.43,
+            "h2_snr_db": 17.46,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.003215,
+                "snr_vs_fp32_db": 23.75
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.001902,
+                "snr_vs_fp32_db": 25.44
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000251,
+                "snr_vs_fp32_db": 33.99
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.03872,
+            "sample_psnr_vs_fp32_db": 20.14,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.6369,
+            "dc_bias_shift": 0.0028
+          },
+          "generative_quality": {
+            "mini_fid": 15.155,
+            "inception_score": 1.005,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.91,
+            "mean_pixel": -0.6369,
+            "std_pixel": 0.5916,
+            "class_hist": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.91
+          }
+        }
+      }
+    },
+    "digit_1": {
+      "id": "ecd2393e",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.052598,
+            "fp32_mse_vs_true_x0": 0.052598,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.8408,
+            "mean_pixel_q": -0.8408,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 2.579,
+            "inception_score": 1.002,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.93,
+            "mean_pixel": -0.8408,
+            "std_pixel": 0.4305,
+            "class_hist": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.93
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.003717,
+            "snr_vs_fp32_db": 23.62,
+            "mse_vs_true_x0": 0.056181,
+            "fp32_mse_vs_true_x0": 0.052598,
+            "z1_snr_db": 14.18,
+            "h1_snr_db": 12.65,
+            "h2_snr_db": 10.92,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.008087,
+                "snr_vs_fp32_db": 20.43
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.002646,
+                "snr_vs_fp32_db": 25.04
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000699,
+                "snr_vs_fp32_db": 30.74
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.08654,
+            "sample_psnr_vs_fp32_db": 16.65,
+            "mean_pixel_fp32": -0.8408,
+            "mean_pixel_q": -0.7656,
+            "dc_bias_shift": 0.0751
+          },
+          "generative_quality": {
+            "mini_fid": 23.348,
+            "inception_score": 1.001,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.96,
+            "mean_pixel": -0.7656,
+            "std_pixel": 0.5092,
+            "class_hist": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.96
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.002703,
+            "snr_vs_fp32_db": 25.0,
+            "mse_vs_true_x0": 0.055075,
+            "fp32_mse_vs_true_x0": 0.052598,
+            "z1_snr_db": 14.68,
+            "h1_snr_db": 13.22,
+            "h2_snr_db": 12.14,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.00576,
+                "snr_vs_fp32_db": 21.9
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.001907,
+                "snr_vs_fp32_db": 26.47
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000656,
+                "snr_vs_fp32_db": 31.01
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.05594,
+            "sample_psnr_vs_fp32_db": 18.54,
+            "mean_pixel_fp32": -0.8408,
+            "mean_pixel_q": -0.8139,
+            "dc_bias_shift": 0.0268
+          },
+          "generative_quality": {
+            "mini_fid": 11.996,
+            "inception_score": 1.001,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.93,
+            "mean_pixel": -0.8139,
+            "std_pixel": 0.47,
+            "class_hist": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.93
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.002304,
+            "snr_vs_fp32_db": 25.69,
+            "mse_vs_true_x0": 0.054723,
+            "fp32_mse_vs_true_x0": 0.052598,
+            "z1_snr_db": 17.0,
+            "h1_snr_db": 14.76,
+            "h2_snr_db": 13.06,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.004495,
+                "snr_vs_fp32_db": 22.98
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.001873,
+                "snr_vs_fp32_db": 26.55
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000649,
+                "snr_vs_fp32_db": 31.06
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.06235,
+            "sample_psnr_vs_fp32_db": 18.07,
+            "mean_pixel_fp32": -0.8408,
+            "mean_pixel_q": -0.8162,
+            "dc_bias_shift": 0.0246
+          },
+          "generative_quality": {
+            "mini_fid": 15.196,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.98,
+            "mean_pixel": -0.8162,
+            "std_pixel": 0.4771,
+            "class_hist": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.98
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.000444,
+            "snr_vs_fp32_db": 32.85,
+            "mse_vs_true_x0": 0.052938,
+            "fp32_mse_vs_true_x0": 0.052598,
+            "z1_snr_db": 19.7,
+            "h1_snr_db": 17.5,
+            "h2_snr_db": 19.11,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.000786,
+                "snr_vs_fp32_db": 30.56
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.000456,
+                "snr_vs_fp32_db": 32.69
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 8e-05,
+                "snr_vs_fp32_db": 40.17
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.01274,
+            "sample_psnr_vs_fp32_db": 24.97,
+            "mean_pixel_fp32": -0.8408,
+            "mean_pixel_q": -0.84,
+            "dc_bias_shift": 0.0008
+          },
+          "generative_quality": {
+            "mini_fid": 4.576,
+            "inception_score": 1.003,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.91,
+            "mean_pixel": -0.84,
+            "std_pixel": 0.4263,
+            "class_hist": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.91
+          }
+        }
+      }
+    },
+    "digit_2": {
+      "id": "1f5c704a",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.128596,
+            "fp32_mse_vs_true_x0": 0.128596,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.711,
+            "mean_pixel_q": -0.711,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 12.92,
+            "inception_score": 1.03,
+            "class_entropy": 0.014,
+            "mean_max_conf_pct": 99.49,
+            "mean_pixel": -0.711,
+            "std_pixel": 0.5044,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.998,
+              0.0,
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.8,
+            "target_conf_pct": 99.4
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.012239,
+            "snr_vs_fp32_db": 17.52,
+            "mse_vs_true_x0": 0.14065,
+            "fp32_mse_vs_true_x0": 0.128596,
+            "z1_snr_db": 12.32,
+            "h1_snr_db": 11.59,
+            "h2_snr_db": 10.24,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.02629,
+                "snr_vs_fp32_db": 14.66
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.009299,
+                "snr_vs_fp32_db": 18.59
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001862,
+                "snr_vs_fp32_db": 25.37
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.27369,
+            "sample_psnr_vs_fp32_db": 11.65,
+            "mean_pixel_fp32": -0.711,
+            "mean_pixel_q": -0.6944,
+            "dc_bias_shift": 0.0166
+          },
+          "generative_quality": {
+            "mini_fid": 352.628,
+            "inception_score": 2.858,
+            "class_entropy": 1.788,
+            "mean_max_conf_pct": 69.87,
+            "mean_pixel": -0.6944,
+            "std_pixel": 0.4808,
+            "class_hist": [
+              0.02,
+              0.062,
+              0.12,
+              0.278,
+              0.038,
+              0.06,
+              0.0,
+              0.0,
+              0.28,
+              0.142
+            ],
+            "target_acc_pct": 12.0,
+            "target_conf_pct": 13.56
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.009324,
+            "snr_vs_fp32_db": 18.7,
+            "mse_vs_true_x0": 0.137144,
+            "fp32_mse_vs_true_x0": 0.128596,
+            "z1_snr_db": 12.79,
+            "h1_snr_db": 11.86,
+            "h2_snr_db": 11.14,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.019818,
+                "snr_vs_fp32_db": 15.88
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.00718,
+                "snr_vs_fp32_db": 19.71
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001504,
+                "snr_vs_fp32_db": 26.3
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.14122,
+            "sample_psnr_vs_fp32_db": 14.52,
+            "mean_pixel_fp32": -0.711,
+            "mean_pixel_q": -0.727,
+            "dc_bias_shift": -0.016
+          },
+          "generative_quality": {
+            "mini_fid": 163.135,
+            "inception_score": 1.655,
+            "class_entropy": 0.756,
+            "mean_max_conf_pct": 85.07,
+            "mean_pixel": -0.727,
+            "std_pixel": 0.4447,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.71,
+              0.034,
+              0.0,
+              0.0,
+              0.0,
+              0.004,
+              0.246,
+              0.006
+            ],
+            "target_acc_pct": 71.0,
+            "target_conf_pct": 67.44
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.008154,
+            "snr_vs_fp32_db": 19.29,
+            "mse_vs_true_x0": 0.135904,
+            "fp32_mse_vs_true_x0": 0.128596,
+            "z1_snr_db": 13.71,
+            "h1_snr_db": 13.24,
+            "h2_snr_db": 11.67,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.016442,
+                "snr_vs_fp32_db": 16.69
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.006668,
+                "snr_vs_fp32_db": 20.03
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0017,
+                "snr_vs_fp32_db": 25.77
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.18423,
+            "sample_psnr_vs_fp32_db": 13.37,
+            "mean_pixel_fp32": -0.711,
+            "mean_pixel_q": -0.6297,
+            "dc_bias_shift": 0.0813
+          },
+          "generative_quality": {
+            "mini_fid": 114.168,
+            "inception_score": 1.009,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.64,
+            "mean_pixel": -0.6297,
+            "std_pixel": 0.5928,
+            "class_hist": [
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.64
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.002377,
+            "snr_vs_fp32_db": 24.64,
+            "mse_vs_true_x0": 0.130538,
+            "fp32_mse_vs_true_x0": 0.128596,
+            "z1_snr_db": 16.42,
+            "h1_snr_db": 16.48,
+            "h2_snr_db": 16.79,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.00428,
+                "snr_vs_fp32_db": 22.54
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.002513,
+                "snr_vs_fp32_db": 24.27
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000253,
+                "snr_vs_fp32_db": 34.04
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.04584,
+            "sample_psnr_vs_fp32_db": 19.41,
+            "mean_pixel_fp32": -0.711,
+            "mean_pixel_q": -0.7067,
+            "dc_bias_shift": 0.0043
+          },
+          "generative_quality": {
+            "mini_fid": 14.715,
+            "inception_score": 1.041,
+            "class_entropy": 0.043,
+            "mean_max_conf_pct": 99.53,
+            "mean_pixel": -0.7067,
+            "std_pixel": 0.5037,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.994,
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.002,
+              0.002,
+              0.0
+            ],
+            "target_acc_pct": 99.4,
+            "target_conf_pct": 99.22
+          }
+        }
+      }
+    },
+    "digit_3": {
+      "id": "35abaee6",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.111105,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.6876,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 6.596,
+            "inception_score": 1.058,
+            "class_entropy": 0.047,
+            "mean_max_conf_pct": 99.55,
+            "mean_pixel": -0.6876,
+            "std_pixel": 0.5429,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.008,
+              0.992,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.2,
+            "target_conf_pct": 98.86
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.00938,
+            "snr_vs_fp32_db": 18.8,
+            "mse_vs_true_x0": 0.119829,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 12.48,
+            "h1_snr_db": 11.59,
+            "h2_snr_db": 9.78,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.020418,
+                "snr_vs_fp32_db": 15.8
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.006926,
+                "snr_vs_fp32_db": 20.01
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001421,
+                "snr_vs_fp32_db": 26.72
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.21614,
+            "sample_psnr_vs_fp32_db": 12.67,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.5677,
+            "dc_bias_shift": 0.1199
+          },
+          "generative_quality": {
+            "mini_fid": 106.069,
+            "inception_score": 1.037,
+            "class_entropy": 0.037,
+            "mean_max_conf_pct": 99.51,
+            "mean_pixel": -0.5677,
+            "std_pixel": 0.654,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.006,
+              0.994,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.4,
+            "target_conf_pct": 99.15
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.008193,
+            "snr_vs_fp32_db": 19.38,
+            "mse_vs_true_x0": 0.118998,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 12.8,
+            "h1_snr_db": 11.71,
+            "h2_snr_db": 10.02,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.018028,
+                "snr_vs_fp32_db": 16.34
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.005722,
+                "snr_vs_fp32_db": 20.84
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001481,
+                "snr_vs_fp32_db": 26.54
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.14979,
+            "sample_psnr_vs_fp32_db": 14.27,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.6649,
+            "dc_bias_shift": 0.0227
+          },
+          "generative_quality": {
+            "mini_fid": 70.542,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 100.0,
+            "mean_pixel": -0.6649,
+            "std_pixel": 0.5436,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 100.0
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.006958,
+            "snr_vs_fp32_db": 20.09,
+            "mse_vs_true_x0": 0.117447,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 13.94,
+            "h1_snr_db": 13.11,
+            "h2_snr_db": 11.4,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.015113,
+                "snr_vs_fp32_db": 17.11
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.005013,
+                "snr_vs_fp32_db": 21.41
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001254,
+                "snr_vs_fp32_db": 27.26
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.13782,
+            "sample_psnr_vs_fp32_db": 14.63,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.6384,
+            "dc_bias_shift": 0.0492
+          },
+          "generative_quality": {
+            "mini_fid": 112.593,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 100.0,
+            "mean_pixel": -0.6384,
+            "std_pixel": 0.6062,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 100.0
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.001986,
+            "snr_vs_fp32_db": 25.54,
+            "mse_vs_true_x0": 0.112848,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 16.59,
+            "h1_snr_db": 16.42,
+            "h2_snr_db": 17.48,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.003718,
+                "snr_vs_fp32_db": 23.2
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.001974,
+                "snr_vs_fp32_db": 25.46
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000235,
+                "snr_vs_fp32_db": 34.53
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.03129,
+            "sample_psnr_vs_fp32_db": 21.07,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.676,
+            "dc_bias_shift": 0.0116
+          },
+          "generative_quality": {
+            "mini_fid": 10.535,
+            "inception_score": 1.041,
+            "class_entropy": 0.037,
+            "mean_max_conf_pct": 99.5,
+            "mean_pixel": -0.676,
+            "std_pixel": 0.5456,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.006,
+              0.994,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.4,
+            "target_conf_pct": 99.22
+          }
+        }
+      }
+    },
+    "digit_4": {
+      "id": "f7e7486a",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.099562,
+            "fp32_mse_vs_true_x0": 0.099562,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.757,
+            "mean_pixel_q": -0.757,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 7.572,
+            "inception_score": 1.028,
+            "class_entropy": 0.047,
+            "mean_max_conf_pct": 99.48,
+            "mean_pixel": -0.757,
+            "std_pixel": 0.4856,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.992,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.008
+            ],
+            "target_acc_pct": 99.2,
+            "target_conf_pct": 99.41
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.008626,
+            "snr_vs_fp32_db": 19.38,
+            "mse_vs_true_x0": 0.10777,
+            "fp32_mse_vs_true_x0": 0.099562,
+            "z1_snr_db": 12.75,
+            "h1_snr_db": 12.07,
+            "h2_snr_db": 10.86,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.018924,
+                "snr_vs_fp32_db": 16.31
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.00582,
+                "snr_vs_fp32_db": 20.98
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001894,
+                "snr_vs_fp32_db": 25.73
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.27943,
+            "sample_psnr_vs_fp32_db": 11.56,
+            "mean_pixel_fp32": -0.757,
+            "mean_pixel_q": -0.6153,
+            "dc_bias_shift": 0.1418
+          },
+          "generative_quality": {
+            "mini_fid": 146.472,
+            "inception_score": 1.181,
+            "class_entropy": 0.169,
+            "mean_max_conf_pct": 96.71,
+            "mean_pixel": -0.6153,
+            "std_pixel": 0.586,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.962,
+              0.036,
+              0.0,
+              0.002,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 96.2,
+            "target_conf_pct": 94.23
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.007523,
+            "snr_vs_fp32_db": 19.97,
+            "mse_vs_true_x0": 0.106657,
+            "fp32_mse_vs_true_x0": 0.099562,
+            "z1_snr_db": 13.24,
+            "h1_snr_db": 12.19,
+            "h2_snr_db": 10.71,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.017312,
+                "snr_vs_fp32_db": 16.69
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.00472,
+                "snr_vs_fp32_db": 21.89
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001307,
+                "snr_vs_fp32_db": 27.34
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.23219,
+            "sample_psnr_vs_fp32_db": 12.36,
+            "mean_pixel_fp32": -0.757,
+            "mean_pixel_q": -0.6187,
+            "dc_bias_shift": 0.1383
+          },
+          "generative_quality": {
+            "mini_fid": 124.275,
+            "inception_score": 1.012,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.6,
+            "mean_pixel": -0.6187,
+            "std_pixel": 0.5682,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.6
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.005693,
+            "snr_vs_fp32_db": 21.18,
+            "mse_vs_true_x0": 0.104716,
+            "fp32_mse_vs_true_x0": 0.099562,
+            "z1_snr_db": 15.05,
+            "h1_snr_db": 14.44,
+            "h2_snr_db": 12.64,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.011409,
+                "snr_vs_fp32_db": 18.51
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004537,
+                "snr_vs_fp32_db": 22.06
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001418,
+                "snr_vs_fp32_db": 26.98
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.13531,
+            "sample_psnr_vs_fp32_db": 14.71,
+            "mean_pixel_fp32": -0.757,
+            "mean_pixel_q": -0.7347,
+            "dc_bias_shift": 0.0223
+          },
+          "generative_quality": {
+            "mini_fid": 56.483,
+            "inception_score": 1.162,
+            "class_entropy": 0.149,
+            "mean_max_conf_pct": 98.1,
+            "mean_pixel": -0.7347,
+            "std_pixel": 0.4607,
+            "class_hist": [
+              0.014,
+              0.0,
+              0.0,
+              0.002,
+              0.974,
+              0.008,
+              0.0,
+              0.002,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 97.4,
+            "target_conf_pct": 96.59
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.001753,
+            "snr_vs_fp32_db": 26.3,
+            "mse_vs_true_x0": 0.101057,
+            "fp32_mse_vs_true_x0": 0.099562,
+            "z1_snr_db": 16.92,
+            "h1_snr_db": 16.84,
+            "h2_snr_db": 17.04,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.003328,
+                "snr_vs_fp32_db": 23.86
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.00172,
+                "snr_vs_fp32_db": 26.27
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000191,
+                "snr_vs_fp32_db": 35.7
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.03775,
+            "sample_psnr_vs_fp32_db": 20.25,
+            "mean_pixel_fp32": -0.757,
+            "mean_pixel_q": -0.7496,
+            "dc_bias_shift": 0.0074
+          },
+          "generative_quality": {
+            "mini_fid": 13.898,
+            "inception_score": 1.036,
+            "class_entropy": 0.037,
+            "mean_max_conf_pct": 99.44,
+            "mean_pixel": -0.7496,
+            "std_pixel": 0.4939,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.994,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.006
+            ],
+            "target_acc_pct": 99.4,
+            "target_conf_pct": 99.13
+          }
+        }
+      }
+    },
+    "digit_5": {
+      "id": "192192c3",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.119541,
+            "fp32_mse_vs_true_x0": 0.119541,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.7421,
+            "mean_pixel_q": -0.7421,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 15.79,
+            "inception_score": 1.047,
+            "class_entropy": 0.04,
+            "mean_max_conf_pct": 99.67,
+            "mean_pixel": -0.7421,
+            "std_pixel": 0.4713,
+            "class_hist": [
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.994,
+              0.004,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.4,
+            "target_conf_pct": 99.15
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.011523,
+            "snr_vs_fp32_db": 17.89,
+            "mse_vs_true_x0": 0.130547,
+            "fp32_mse_vs_true_x0": 0.119541,
+            "z1_snr_db": 12.01,
+            "h1_snr_db": 10.65,
+            "h2_snr_db": 10.46,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.026797,
+                "snr_vs_fp32_db": 14.64
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.007234,
+                "snr_vs_fp32_db": 19.79
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001707,
+                "snr_vs_fp32_db": 25.86
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.30549,
+            "sample_psnr_vs_fp32_db": 11.17,
+            "mean_pixel_fp32": -0.7421,
+            "mean_pixel_q": -0.596,
+            "dc_bias_shift": 0.1462
+          },
+          "generative_quality": {
+            "mini_fid": 77.113,
+            "inception_score": 1.004,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.89,
+            "mean_pixel": -0.596,
+            "std_pixel": 0.5992,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.89
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.009651,
+            "snr_vs_fp32_db": 18.66,
+            "mse_vs_true_x0": 0.128488,
+            "fp32_mse_vs_true_x0": 0.119541,
+            "z1_snr_db": 12.37,
+            "h1_snr_db": 10.94,
+            "h2_snr_db": 10.38,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.022104,
+                "snr_vs_fp32_db": 15.48
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.006387,
+                "snr_vs_fp32_db": 20.33
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001336,
+                "snr_vs_fp32_db": 26.93
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.20585,
+            "sample_psnr_vs_fp32_db": 12.89,
+            "mean_pixel_fp32": -0.7421,
+            "mean_pixel_q": -0.7156,
+            "dc_bias_shift": 0.0266
+          },
+          "generative_quality": {
+            "mini_fid": 124.179,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.99,
+            "mean_pixel": -0.7156,
+            "std_pixel": 0.4809,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.99
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.00833,
+            "snr_vs_fp32_db": 19.29,
+            "mse_vs_true_x0": 0.12727,
+            "fp32_mse_vs_true_x0": 0.119541,
+            "z1_snr_db": 13.86,
+            "h1_snr_db": 12.88,
+            "h2_snr_db": 11.4,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.018023,
+                "snr_vs_fp32_db": 16.37
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.006134,
+                "snr_vs_fp32_db": 20.51
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001397,
+                "snr_vs_fp32_db": 26.73
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.15509,
+            "sample_psnr_vs_fp32_db": 14.11,
+            "mean_pixel_fp32": -0.7421,
+            "mean_pixel_q": -0.8146,
+            "dc_bias_shift": -0.0725
+          },
+          "generative_quality": {
+            "mini_fid": 99.849,
+            "inception_score": 1.002,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.92,
+            "mean_pixel": -0.8146,
+            "std_pixel": 0.3473,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.92
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.002234,
+            "snr_vs_fp32_db": 25.01,
+            "mse_vs_true_x0": 0.121384,
+            "fp32_mse_vs_true_x0": 0.119541,
+            "z1_snr_db": 16.05,
+            "h1_snr_db": 16.1,
+            "h2_snr_db": 16.53,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.004155,
+                "snr_vs_fp32_db": 22.74
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.002253,
+                "snr_vs_fp32_db": 24.86
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000251,
+                "snr_vs_fp32_db": 34.19
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.03728,
+            "sample_psnr_vs_fp32_db": 20.31,
+            "mean_pixel_fp32": -0.7421,
+            "mean_pixel_q": -0.7362,
+            "dc_bias_shift": 0.0059
+          },
+          "generative_quality": {
+            "mini_fid": 19.127,
+            "inception_score": 1.018,
+            "class_entropy": 0.014,
+            "mean_max_conf_pct": 99.88,
+            "mean_pixel": -0.7362,
+            "std_pixel": 0.4732,
+            "class_hist": [
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.998,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.8,
+            "target_conf_pct": 99.69
+          }
+        }
+      }
+    },
+    "digit_6": {
+      "id": "9536f10d",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.107476,
+            "fp32_mse_vs_true_x0": 0.107476,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.7318,
+            "mean_pixel_q": -0.7318,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 9.586,
+            "inception_score": 1.048,
+            "class_entropy": 0.037,
+            "mean_max_conf_pct": 99.48,
+            "mean_pixel": -0.7318,
+            "std_pixel": 0.5091,
+            "class_hist": [
+              0.006,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.994,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.4,
+            "target_conf_pct": 99.03
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.007856,
+            "snr_vs_fp32_db": 19.69,
+            "mse_vs_true_x0": 0.114392,
+            "fp32_mse_vs_true_x0": 0.107476,
+            "z1_snr_db": 12.64,
+            "h1_snr_db": 11.49,
+            "h2_snr_db": 10.34,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.017996,
+                "snr_vs_fp32_db": 16.45
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.005064,
+                "snr_vs_fp32_db": 21.49
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001265,
+                "snr_vs_fp32_db": 27.36
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.16925,
+            "sample_psnr_vs_fp32_db": 13.74,
+            "mean_pixel_fp32": -0.7318,
+            "mean_pixel_q": -0.7731,
+            "dc_bias_shift": -0.0412
+          },
+          "generative_quality": {
+            "mini_fid": 77.648,
+            "inception_score": 1.046,
+            "class_entropy": 0.026,
+            "mean_max_conf_pct": 98.59,
+            "mean_pixel": -0.7731,
+            "std_pixel": 0.4678,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.004,
+              0.0,
+              0.0,
+              0.0,
+              0.996,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.6,
+            "target_conf_pct": 98.51
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.006729,
+            "snr_vs_fp32_db": 20.36,
+            "mse_vs_true_x0": 0.113125,
+            "fp32_mse_vs_true_x0": 0.107476,
+            "z1_snr_db": 13.02,
+            "h1_snr_db": 11.65,
+            "h2_snr_db": 10.41,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.015039,
+                "snr_vs_fp32_db": 17.23
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004445,
+                "snr_vs_fp32_db": 22.06
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001321,
+                "snr_vs_fp32_db": 27.17
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.11909,
+            "sample_psnr_vs_fp32_db": 15.26,
+            "mean_pixel_fp32": -0.7318,
+            "mean_pixel_q": -0.7101,
+            "dc_bias_shift": 0.0218
+          },
+          "generative_quality": {
+            "mini_fid": 38.318,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 100.0,
+            "mean_pixel": -0.7101,
+            "std_pixel": 0.5378,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 100.0
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.005927,
+            "snr_vs_fp32_db": 20.91,
+            "mse_vs_true_x0": 0.112496,
+            "fp32_mse_vs_true_x0": 0.107476,
+            "z1_snr_db": 14.2,
+            "h1_snr_db": 12.72,
+            "h2_snr_db": 11.08,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.012678,
+                "snr_vs_fp32_db": 17.97
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004287,
+                "snr_vs_fp32_db": 22.22
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001248,
+                "snr_vs_fp32_db": 27.42
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.12367,
+            "sample_psnr_vs_fp32_db": 15.1,
+            "mean_pixel_fp32": -0.7318,
+            "mean_pixel_q": -0.8026,
+            "dc_bias_shift": -0.0708
+          },
+          "generative_quality": {
+            "mini_fid": 63.027,
+            "inception_score": 1.008,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.72,
+            "mean_pixel": -0.8026,
+            "std_pixel": 0.3709,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.72
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.001754,
+            "snr_vs_fp32_db": 26.2,
+            "mse_vs_true_x0": 0.108894,
+            "fp32_mse_vs_true_x0": 0.107476,
+            "z1_snr_db": 16.98,
+            "h1_snr_db": 16.43,
+            "h2_snr_db": 16.92,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.003256,
+                "snr_vs_fp32_db": 23.88
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.001784,
+                "snr_vs_fp32_db": 26.02
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000182,
+                "snr_vs_fp32_db": 35.77
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.03485,
+            "sample_psnr_vs_fp32_db": 20.6,
+            "mean_pixel_fp32": -0.7318,
+            "mean_pixel_q": -0.7343,
+            "dc_bias_shift": -0.0025
+          },
+          "generative_quality": {
+            "mini_fid": 13.986,
+            "inception_score": 1.04,
+            "class_entropy": 0.029,
+            "mean_max_conf_pct": 99.55,
+            "mean_pixel": -0.7343,
+            "std_pixel": 0.5026,
+            "class_hist": [
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.996,
+              0.0,
+              0.002,
+              0.0
+            ],
+            "target_acc_pct": 99.6,
+            "target_conf_pct": 99.23
+          }
+        }
+      }
+    },
+    "digit_7": {
+      "id": "ae88a75f",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.089083,
+            "fp32_mse_vs_true_x0": 0.089083,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.7797,
+            "mean_pixel_q": -0.7797,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 6.874,
+            "inception_score": 1.047,
+            "class_entropy": 0.04,
+            "mean_max_conf_pct": 99.53,
+            "mean_pixel": -0.7797,
+            "std_pixel": 0.4677,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.002,
+              0.0,
+              0.0,
+              0.994,
+              0.0,
+              0.004
+            ],
+            "target_acc_pct": 99.4,
+            "target_conf_pct": 99.08
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.00772,
+            "snr_vs_fp32_db": 19.99,
+            "mse_vs_true_x0": 0.096165,
+            "fp32_mse_vs_true_x0": 0.089083,
+            "z1_snr_db": 13.04,
+            "h1_snr_db": 11.25,
+            "h2_snr_db": 10.37,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.017577,
+                "snr_vs_fp32_db": 16.72
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.005011,
+                "snr_vs_fp32_db": 21.78
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.00131,
+                "snr_vs_fp32_db": 27.48
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.13148,
+            "sample_psnr_vs_fp32_db": 14.83,
+            "mean_pixel_fp32": -0.7797,
+            "mean_pixel_q": -0.7653,
+            "dc_bias_shift": 0.0145
+          },
+          "generative_quality": {
+            "mini_fid": 53.049,
+            "inception_score": 1.016,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.52,
+            "mean_pixel": -0.7653,
+            "std_pixel": 0.4431,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.52
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.006671,
+            "snr_vs_fp32_db": 20.62,
+            "mse_vs_true_x0": 0.095517,
+            "fp32_mse_vs_true_x0": 0.089083,
+            "z1_snr_db": 13.24,
+            "h1_snr_db": 11.24,
+            "h2_snr_db": 10.53,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.015043,
+                "snr_vs_fp32_db": 17.4
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004384,
+                "snr_vs_fp32_db": 22.36
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001206,
+                "snr_vs_fp32_db": 27.84
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.10804,
+            "sample_psnr_vs_fp32_db": 15.68,
+            "mean_pixel_fp32": -0.7797,
+            "mean_pixel_q": -0.75,
+            "dc_bias_shift": 0.0297
+          },
+          "generative_quality": {
+            "mini_fid": 35.421,
+            "inception_score": 1.001,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.96,
+            "mean_pixel": -0.75,
+            "std_pixel": 0.4332,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.96
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.005362,
+            "snr_vs_fp32_db": 21.57,
+            "mse_vs_true_x0": 0.094089,
+            "fp32_mse_vs_true_x0": 0.089083,
+            "z1_snr_db": 14.71,
+            "h1_snr_db": 12.97,
+            "h2_snr_db": 11.78,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.011744,
+                "snr_vs_fp32_db": 18.47
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.003816,
+                "snr_vs_fp32_db": 22.96
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000932,
+                "snr_vs_fp32_db": 28.96
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.09676,
+            "sample_psnr_vs_fp32_db": 16.16,
+            "mean_pixel_fp32": -0.7797,
+            "mean_pixel_q": -0.7971,
+            "dc_bias_shift": -0.0173
+          },
+          "generative_quality": {
+            "mini_fid": 55.132,
+            "inception_score": 1.089,
+            "class_entropy": 0.093,
+            "mean_max_conf_pct": 99.58,
+            "mean_pixel": -0.7971,
+            "std_pixel": 0.4041,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.01,
+              0.0,
+              0.0,
+              0.984,
+              0.0,
+              0.006
+            ],
+            "target_acc_pct": 98.4,
+            "target_conf_pct": 98.28
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.001461,
+            "snr_vs_fp32_db": 27.22,
+            "mse_vs_true_x0": 0.090189,
+            "fp32_mse_vs_true_x0": 0.089083,
+            "z1_snr_db": 17.2,
+            "h1_snr_db": 16.47,
+            "h2_snr_db": 16.89,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.00292,
+                "snr_vs_fp32_db": 24.52
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.001344,
+                "snr_vs_fp32_db": 27.49
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.00013,
+                "snr_vs_fp32_db": 37.51
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.03009,
+            "sample_psnr_vs_fp32_db": 21.24,
+            "mean_pixel_fp32": -0.7797,
+            "mean_pixel_q": -0.7761,
+            "dc_bias_shift": 0.0037
+          },
+          "generative_quality": {
+            "mini_fid": 9.566,
+            "inception_score": 1.098,
+            "class_entropy": 0.098,
+            "mean_max_conf_pct": 99.29,
+            "mean_pixel": -0.7761,
+            "std_pixel": 0.4654,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.006,
+              0.0,
+              0.0,
+              0.984,
+              0.002,
+              0.008
+            ],
+            "target_acc_pct": 98.4,
+            "target_conf_pct": 98.07
+          }
+        }
+      }
+    },
+    "digit_8": {
+      "id": "66885e31",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.109352,
+            "fp32_mse_vs_true_x0": 0.109352,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.6971,
+            "mean_pixel_q": -0.6971,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 10.895,
+            "inception_score": 1.002,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.97,
+            "mean_pixel": -0.6971,
+            "std_pixel": 0.5195,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.97
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.009474,
+            "snr_vs_fp32_db": 18.71,
+            "mse_vs_true_x0": 0.118618,
+            "fp32_mse_vs_true_x0": 0.109352,
+            "z1_snr_db": 11.63,
+            "h1_snr_db": 10.84,
+            "h2_snr_db": 9.17,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.021955,
+                "snr_vs_fp32_db": 15.43
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.006351,
+                "snr_vs_fp32_db": 20.34
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000941,
+                "snr_vs_fp32_db": 28.5
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.16574,
+            "sample_psnr_vs_fp32_db": 13.83,
+            "mean_pixel_fp32": -0.6971,
+            "mean_pixel_q": -0.7276,
+            "dc_bias_shift": -0.0304
+          },
+          "generative_quality": {
+            "mini_fid": 64.872,
+            "inception_score": 1.069,
+            "class_entropy": 0.055,
+            "mean_max_conf_pct": 98.78,
+            "mean_pixel": -0.7276,
+            "std_pixel": 0.4806,
+            "class_hist": [
+              0.002,
+              0.0,
+              0.004,
+              0.0,
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.992,
+              0.0
+            ],
+            "target_acc_pct": 99.2,
+            "target_conf_pct": 98.35
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.008451,
+            "snr_vs_fp32_db": 19.21,
+            "mse_vs_true_x0": 0.117591,
+            "fp32_mse_vs_true_x0": 0.109352,
+            "z1_snr_db": 11.92,
+            "h1_snr_db": 11.2,
+            "h2_snr_db": 9.21,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.019333,
+                "snr_vs_fp32_db": 15.98
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.005786,
+                "snr_vs_fp32_db": 20.74
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000934,
+                "snr_vs_fp32_db": 28.54
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.12,
+            "sample_psnr_vs_fp32_db": 15.23,
+            "mean_pixel_fp32": -0.6971,
+            "mean_pixel_q": -0.7683,
+            "dc_bias_shift": -0.0712
+          },
+          "generative_quality": {
+            "mini_fid": 62.148,
+            "inception_score": 1.053,
+            "class_entropy": 0.051,
+            "mean_max_conf_pct": 99.37,
+            "mean_pixel": -0.7683,
+            "std_pixel": 0.4137,
+            "class_hist": [
+              0.006,
+              0.0,
+              0.0,
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.992,
+              0.0
+            ],
+            "target_acc_pct": 99.2,
+            "target_conf_pct": 99.01
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.007787,
+            "snr_vs_fp32_db": 19.57,
+            "mse_vs_true_x0": 0.116812,
+            "fp32_mse_vs_true_x0": 0.109352,
+            "z1_snr_db": 12.89,
+            "h1_snr_db": 12.32,
+            "h2_snr_db": 10.13,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.01792,
+                "snr_vs_fp32_db": 16.31
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004986,
+                "snr_vs_fp32_db": 21.39
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001218,
+                "snr_vs_fp32_db": 27.38
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.14729,
+            "sample_psnr_vs_fp32_db": 14.34,
+            "mean_pixel_fp32": -0.6971,
+            "mean_pixel_q": -0.7254,
+            "dc_bias_shift": -0.0283
+          },
+          "generative_quality": {
+            "mini_fid": 52.871,
+            "inception_score": 1.072,
+            "class_entropy": 0.063,
+            "mean_max_conf_pct": 98.73,
+            "mean_pixel": -0.7254,
+            "std_pixel": 0.4545,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.004,
+              0.0,
+              0.0,
+              0.006,
+              0.0,
+              0.0,
+              0.99,
+              0.0
+            ],
+            "target_acc_pct": 99.0,
+            "target_conf_pct": 98.28
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.002137,
+            "snr_vs_fp32_db": 25.18,
+            "mse_vs_true_x0": 0.111111,
+            "fp32_mse_vs_true_x0": 0.109352,
+            "z1_snr_db": 16.0,
+            "h1_snr_db": 16.16,
+            "h2_snr_db": 16.87,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.004058,
+                "snr_vs_fp32_db": 22.76
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.002127,
+                "snr_vs_fp32_db": 25.09
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000191,
+                "snr_vs_fp32_db": 35.43
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.03456,
+            "sample_psnr_vs_fp32_db": 20.64,
+            "mean_pixel_fp32": -0.6971,
+            "mean_pixel_q": -0.6843,
+            "dc_bias_shift": 0.0128
+          },
+          "generative_quality": {
+            "mini_fid": 15.428,
+            "inception_score": 1.01,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.78,
+            "mean_pixel": -0.6843,
+            "std_pixel": 0.5235,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.78
+          }
+        }
+      }
+    },
+    "digit_9": {
+      "id": "dd08c9e0",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.086748,
+            "fp32_mse_vs_true_x0": 0.086748,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.7604,
+            "mean_pixel_q": -0.7604,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 9.603,
+            "inception_score": 1.085,
+            "class_entropy": 0.089,
+            "mean_max_conf_pct": 99.52,
+            "mean_pixel": -0.7604,
+            "std_pixel": 0.4852,
+            "class_hist": [
+              0.006,
+              0.0,
+              0.004,
+              0.004,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.986
+            ],
+            "target_acc_pct": 98.6,
+            "target_conf_pct": 98.58
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.006595,
+            "snr_vs_fp32_db": 20.59,
+            "mse_vs_true_x0": 0.093042,
+            "fp32_mse_vs_true_x0": 0.086748,
+            "z1_snr_db": 12.76,
+            "h1_snr_db": 10.71,
+            "h2_snr_db": 11.39,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.014664,
+                "snr_vs_fp32_db": 17.42
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0044,
+                "snr_vs_fp32_db": 22.26
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001315,
+                "snr_vs_fp32_db": 27.39
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.12502,
+            "sample_psnr_vs_fp32_db": 15.05,
+            "mean_pixel_fp32": -0.7604,
+            "mean_pixel_q": -0.7554,
+            "dc_bias_shift": 0.005
+          },
+          "generative_quality": {
+            "mini_fid": 55.882,
+            "inception_score": 1.144,
+            "class_entropy": 0.164,
+            "mean_max_conf_pct": 97.87,
+            "mean_pixel": -0.7554,
+            "std_pixel": 0.433,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.028,
+              0.0,
+              0.0,
+              0.0,
+              0.006,
+              0.966
+            ],
+            "target_acc_pct": 96.6,
+            "target_conf_pct": 95.68
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.007006,
+            "snr_vs_fp32_db": 20.33,
+            "mse_vs_true_x0": 0.093238,
+            "fp32_mse_vs_true_x0": 0.086748,
+            "z1_snr_db": 13.02,
+            "h1_snr_db": 10.54,
+            "h2_snr_db": 11.21,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.015606,
+                "snr_vs_fp32_db": 17.15
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004955,
+                "snr_vs_fp32_db": 21.74
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000991,
+                "snr_vs_fp32_db": 28.62
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.17333,
+            "sample_psnr_vs_fp32_db": 13.63,
+            "mean_pixel_fp32": -0.7604,
+            "mean_pixel_q": -0.6852,
+            "dc_bias_shift": 0.0752
+          },
+          "generative_quality": {
+            "mini_fid": 48.642,
+            "inception_score": 1.001,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.96,
+            "mean_pixel": -0.6852,
+            "std_pixel": 0.5478,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.96
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.00545,
+            "snr_vs_fp32_db": 21.42,
+            "mse_vs_true_x0": 0.091577,
+            "fp32_mse_vs_true_x0": 0.086748,
+            "z1_snr_db": 14.68,
+            "h1_snr_db": 12.42,
+            "h2_snr_db": 12.49,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.011522,
+                "snr_vs_fp32_db": 18.47
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.004206,
+                "snr_vs_fp32_db": 22.45
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000929,
+                "snr_vs_fp32_db": 28.9
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.16262,
+            "sample_psnr_vs_fp32_db": 13.91,
+            "mean_pixel_fp32": -0.7604,
+            "mean_pixel_q": -0.6981,
+            "dc_bias_shift": 0.0623
+          },
+          "generative_quality": {
+            "mini_fid": 40.473,
+            "inception_score": 1.009,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.77,
+            "mean_pixel": -0.6981,
+            "std_pixel": 0.5251,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.77
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.001403,
+            "snr_vs_fp32_db": 27.31,
+            "mse_vs_true_x0": 0.087867,
+            "fp32_mse_vs_true_x0": 0.086748,
+            "z1_snr_db": 17.15,
+            "h1_snr_db": 15.88,
+            "h2_snr_db": 17.07,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.00268,
+                "snr_vs_fp32_db": 24.81
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.001354,
+                "snr_vs_fp32_db": 27.38
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000168,
+                "snr_vs_fp32_db": 36.33
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.03016,
+            "sample_psnr_vs_fp32_db": 21.23,
+            "mean_pixel_fp32": -0.7604,
+            "mean_pixel_q": -0.764,
+            "dc_bias_shift": -0.0036
+          },
+          "generative_quality": {
+            "mini_fid": 14.722,
+            "inception_score": 1.022,
+            "class_entropy": 0.014,
+            "mean_max_conf_pct": 99.73,
+            "mean_pixel": -0.764,
+            "std_pixel": 0.4749,
+            "class_hist": [
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.998
+            ],
+            "target_acc_pct": 99.8,
+            "target_conf_pct": 99.59
+          }
+        }
+      }
+    },
+    "all_digits": {
+      "id": "e98b1aca",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.137981,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.6997,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 30.009,
+            "inception_score": 6.783,
+            "class_entropy": 2.223,
+            "mean_max_conf_pct": 88.09,
+            "mean_pixel": -0.6997,
+            "std_pixel": 0.5054,
+            "class_hist": [
+              0.098,
+              0.067,
+              0.096,
+              0.096,
+              0.09,
+              0.069,
+              0.048,
+              0.082,
+              0.188,
+              0.166
+            ]
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.018107,
+            "snr_vs_fp32_db": 15.88,
+            "mse_vs_true_x0": 0.155257,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 12.77,
+            "h1_snr_db": 10.03,
+            "h2_snr_db": 9.61,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.045295,
+                "snr_vs_fp32_db": 12.38
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.010128,
+                "snr_vs_fp32_db": 18.26
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001101,
+                "snr_vs_fp32_db": 27.69
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.44797,
+            "sample_psnr_vs_fp32_db": 9.51,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.486,
+            "dc_bias_shift": 0.2137
+          },
+          "generative_quality": {
+            "mini_fid": 208.752,
+            "inception_score": 1.998,
+            "class_entropy": 0.784,
+            "mean_max_conf_pct": 95.32,
+            "mean_pixel": -0.486,
+            "std_pixel": 0.6511,
+            "class_hist": [
+              0.222,
+              0.0,
+              0.001,
+              0.015,
+              0.037,
+              0.0,
+              0.0,
+              0.004,
+              0.721,
+              0.0
+            ]
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.01274,
+            "snr_vs_fp32_db": 17.41,
+            "mse_vs_true_x0": 0.149806,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 12.97,
+            "h1_snr_db": 10.19,
+            "h2_snr_db": 10.18,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.031786,
+                "snr_vs_fp32_db": 13.92
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.007031,
+                "snr_vs_fp32_db": 19.85
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000985,
+                "snr_vs_fp32_db": 28.18
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.32006,
+            "sample_psnr_vs_fp32_db": 10.97,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.6321,
+            "dc_bias_shift": 0.0676
+          },
+          "generative_quality": {
+            "mini_fid": 223.628,
+            "inception_score": 2.927,
+            "class_entropy": 1.412,
+            "mean_max_conf_pct": 83.61,
+            "mean_pixel": -0.6321,
+            "std_pixel": 0.5339,
+            "class_hist": [
+              0.072,
+              0.0,
+              0.0,
+              0.063,
+              0.323,
+              0.414,
+              0.0,
+              0.108,
+              0.02,
+              0.0
+            ]
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.00901,
+            "snr_vs_fp32_db": 18.91,
+            "mse_vs_true_x0": 0.14586,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 14.1,
+            "h1_snr_db": 11.99,
+            "h2_snr_db": 11.66,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.019701,
+                "snr_vs_fp32_db": 16.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.006736,
+                "snr_vs_fp32_db": 20.03
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001161,
+                "snr_vs_fp32_db": 27.46
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.22896,
+            "sample_psnr_vs_fp32_db": 12.42,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.6333,
+            "dc_bias_shift": 0.0664
+          },
+          "generative_quality": {
+            "mini_fid": 132.886,
+            "inception_score": 3.942,
+            "class_entropy": 1.671,
+            "mean_max_conf_pct": 88.3,
+            "mean_pixel": -0.6333,
+            "std_pixel": 0.5582,
+            "class_hist": [
+              0.058,
+              0.021,
+              0.435,
+              0.079,
+              0.007,
+              0.075,
+              0.146,
+              0.012,
+              0.167,
+              0.0
+            ]
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.003098,
+            "snr_vs_fp32_db": 23.55,
+            "mse_vs_true_x0": 0.140467,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 15.92,
+            "h1_snr_db": 14.71,
+            "h2_snr_db": 15.64,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.005979,
+                "snr_vs_fp32_db": 21.18
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.003052,
+                "snr_vs_fp32_db": 23.47
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.000221,
+                "snr_vs_fp32_db": 34.67
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.04949,
+            "sample_psnr_vs_fp32_db": 19.08,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.6891,
+            "dc_bias_shift": 0.0107
+          },
+          "generative_quality": {
+            "mini_fid": 40.808,
+            "inception_score": 6.4,
+            "class_entropy": 2.136,
+            "mean_max_conf_pct": 88.94,
+            "mean_pixel": -0.6891,
+            "std_pixel": 0.5105,
+            "class_hist": [
+              0.1,
+              0.051,
+              0.093,
+              0.099,
+              0.095,
+              0.053,
+              0.024,
+              0.083,
+              0.257,
+              0.145
+            ]
+          }
+        }
+      }
+    }
+  },
+  "int2": {
+    "all_digits": {
+      "id": "e98b1aca",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.137981,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.6997,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 30.009,
+            "inception_score": 6.783,
+            "class_entropy": 2.223,
+            "mean_max_conf_pct": 88.09,
+            "mean_pixel": -0.6997,
+            "std_pixel": 0.5054,
+            "class_hist": [
+              0.098,
+              0.067,
+              0.096,
+              0.096,
+              0.09,
+              0.069,
+              0.048,
+              0.082,
+              0.188,
+              0.166
+            ]
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.181037,
+            "snr_vs_fp32_db": 5.88,
+            "mse_vs_true_x0": 0.31885,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 4.6,
+            "h1_snr_db": 2.73,
+            "h2_snr_db": 1.07,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.454233,
+                "snr_vs_fp32_db": 2.37
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.079365,
+                "snr_vs_fp32_db": 9.32
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.039021,
+                "snr_vs_fp32_db": 12.2
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.44961,
+            "sample_psnr_vs_fp32_db": 9.49,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.5512,
+            "dc_bias_shift": 0.1486
+          },
+          "generative_quality": {
+            "mini_fid": 350.231,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 82.12,
+            "mean_pixel": -0.5512,
+            "std_pixel": 0.659,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.081916,
+            "snr_vs_fp32_db": 9.33,
+            "mse_vs_true_x0": 0.219446,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 6.28,
+            "h1_snr_db": 4.17,
+            "h2_snr_db": 4.01,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.197567,
+                "snr_vs_fp32_db": 5.99
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.042483,
+                "snr_vs_fp32_db": 12.03
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.016951,
+                "snr_vs_fp32_db": 15.82
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.28229,
+            "sample_psnr_vs_fp32_db": 11.51,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.5807,
+            "dc_bias_shift": 0.119
+          },
+          "generative_quality": {
+            "mini_fid": 328.773,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 77.03,
+            "mean_pixel": -0.5807,
+            "std_pixel": 0.4612,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.066191,
+            "snr_vs_fp32_db": 10.25,
+            "mse_vs_true_x0": 0.203294,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 5.66,
+            "h1_snr_db": 3.93,
+            "h2_snr_db": 3.78,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.133326,
+                "snr_vs_fp32_db": 7.7
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.05056,
+                "snr_vs_fp32_db": 11.28
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.01873,
+                "snr_vs_fp32_db": 15.39
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.20826,
+            "sample_psnr_vs_fp32_db": 12.83,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.6589,
+            "dc_bias_shift": 0.0408
+          },
+          "generative_quality": {
+            "mini_fid": 314.394,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.96,
+            "mean_pixel": -0.6589,
+            "std_pixel": 0.4325,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.022457,
+            "snr_vs_fp32_db": 14.95,
+            "mse_vs_true_x0": 0.159863,
+            "fp32_mse_vs_true_x0": 0.137981,
+            "z1_snr_db": 8.81,
+            "h1_snr_db": 6.62,
+            "h2_snr_db": 7.04,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.050099,
+                "snr_vs_fp32_db": 11.95
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.016949,
+                "snr_vs_fp32_db": 16.02
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001668,
+                "snr_vs_fp32_db": 25.89
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 1000,
+            "sample_mse_vs_fp32": 0.12606,
+            "sample_psnr_vs_fp32_db": 15.01,
+            "mean_pixel_fp32": -0.6997,
+            "mean_pixel_q": -0.7107,
+            "dc_bias_shift": -0.0109
+          },
+          "generative_quality": {
+            "mini_fid": 250.205,
+            "inception_score": 1.176,
+            "class_entropy": 0.182,
+            "mean_max_conf_pct": 98.91,
+            "mean_pixel": -0.7107,
+            "std_pixel": 0.4195,
+            "class_hist": [
+              0.005,
+              0.01,
+              0.001,
+              0.011,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.969,
+              0.004
+            ]
+          }
+        }
+      }
+    },
+    "digit_0": {
+      "id": "d2eda5ae",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.120215,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.6397,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 10.285,
+            "inception_score": 1.014,
+            "class_entropy": 0.014,
+            "mean_max_conf_pct": 99.81,
+            "mean_pixel": -0.6397,
+            "std_pixel": 0.5872,
+            "class_hist": [
+              0.998,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.002,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.8,
+            "target_conf_pct": 99.74
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.131294,
+            "snr_vs_fp32_db": 7.17,
+            "mse_vs_true_x0": 0.250853,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 4.36,
+            "h1_snr_db": 3.84,
+            "h2_snr_db": 1.97,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.275703,
+                "snr_vs_fp32_db": 4.41
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.091557,
+                "snr_vs_fp32_db": 8.62
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.037413,
+                "snr_vs_fp32_db": 12.27
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.36164,
+            "sample_psnr_vs_fp32_db": 10.44,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.5644,
+            "dc_bias_shift": 0.0753
+          },
+          "generative_quality": {
+            "mini_fid": 413.099,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.79,
+            "mean_pixel": -0.5644,
+            "std_pixel": 0.5701,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "target_acc_pct": 0.0,
+            "target_conf_pct": 0.09
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.064962,
+            "snr_vs_fp32_db": 10.23,
+            "mse_vs_true_x0": 0.184855,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 6.4,
+            "h1_snr_db": 5.48,
+            "h2_snr_db": 4.79,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.140785,
+                "snr_vs_fp32_db": 7.33
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.04303,
+                "snr_vs_fp32_db": 11.9
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.017105,
+                "snr_vs_fp32_db": 15.67
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.23705,
+            "sample_psnr_vs_fp32_db": 12.27,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.4638,
+            "dc_bias_shift": 0.1759
+          },
+          "generative_quality": {
+            "mini_fid": 305.918,
+            "inception_score": 1.001,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 83.93,
+            "mean_pixel": -0.4638,
+            "std_pixel": 0.4432,
+            "class_hist": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 83.93
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.048358,
+            "snr_vs_fp32_db": 11.51,
+            "mse_vs_true_x0": 0.16902,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 5.87,
+            "h1_snr_db": 5.28,
+            "h2_snr_db": 4.36,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.09248,
+                "snr_vs_fp32_db": 9.16
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.039089,
+                "snr_vs_fp32_db": 12.31
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.015815,
+                "snr_vs_fp32_db": 16.01
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.18774,
+            "sample_psnr_vs_fp32_db": 13.28,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.6001,
+            "dc_bias_shift": 0.0396
+          },
+          "generative_quality": {
+            "mini_fid": 234.518,
+            "inception_score": 1.001,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.51,
+            "mean_pixel": -0.6001,
+            "std_pixel": 0.4731,
+            "class_hist": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.51
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.014372,
+            "snr_vs_fp32_db": 16.78,
+            "mse_vs_true_x0": 0.134437,
+            "fp32_mse_vs_true_x0": 0.120215,
+            "z1_snr_db": 8.98,
+            "h1_snr_db": 8.13,
+            "h2_snr_db": 8.31,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.029663,
+                "snr_vs_fp32_db": 14.09
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.011537,
+                "snr_vs_fp32_db": 17.61
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.002585,
+                "snr_vs_fp32_db": 23.87
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.12062,
+            "sample_psnr_vs_fp32_db": 15.21,
+            "mean_pixel_fp32": -0.6397,
+            "mean_pixel_q": -0.6536,
+            "dc_bias_shift": -0.0139
+          },
+          "generative_quality": {
+            "mini_fid": 46.868,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 100.0,
+            "mean_pixel": -0.6536,
+            "std_pixel": 0.532,
+            "class_hist": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 100.0
+          }
+        }
+      }
+    },
+    "digit_3": {
+      "id": "35abaee6",
+      "methods": {
+        "fp32": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.0,
+            "snr_vs_fp32_db": 99.0,
+            "mse_vs_true_x0": 0.111105,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 99.0,
+            "h1_snr_db": 99.0,
+            "h2_snr_db": 99.0,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.0,
+                "snr_vs_fp32_db": 99.0
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.0,
+            "sample_psnr_vs_fp32_db": 99.0,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.6876,
+            "dc_bias_shift": 0.0
+          },
+          "generative_quality": {
+            "mini_fid": 6.596,
+            "inception_score": 1.058,
+            "class_entropy": 0.047,
+            "mean_max_conf_pct": 99.55,
+            "mean_pixel": -0.6876,
+            "std_pixel": 0.5429,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.008,
+              0.992,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 99.2,
+            "target_conf_pct": 98.86
+          }
+        },
+        "rtn": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.162397,
+            "snr_vs_fp32_db": 6.41,
+            "mse_vs_true_x0": 0.275579,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 5.13,
+            "h1_snr_db": 3.88,
+            "h2_snr_db": 2.23,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.396166,
+                "snr_vs_fp32_db": 2.92
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.080574,
+                "snr_vs_fp32_db": 9.35
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.033925,
+                "snr_vs_fp32_db": 12.94
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.54634,
+            "sample_psnr_vs_fp32_db": 8.65,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.4831,
+            "dc_bias_shift": 0.2044
+          },
+          "generative_quality": {
+            "mini_fid": 490.09,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 97.84,
+            "mean_pixel": -0.4831,
+            "std_pixel": 0.6995,
+            "class_hist": [
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 0.0,
+            "target_conf_pct": 0.0
+          }
+        },
+        "mse_clipped": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.083349,
+            "snr_vs_fp32_db": 9.31,
+            "mse_vs_true_x0": 0.193804,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 6.18,
+            "h1_snr_db": 5.51,
+            "h2_snr_db": 5.06,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.159474,
+                "snr_vs_fp32_db": 6.88
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.05963,
+                "snr_vs_fp32_db": 10.66
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.037583,
+                "snr_vs_fp32_db": 12.49
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.27617,
+            "sample_psnr_vs_fp32_db": 11.61,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.4953,
+            "dc_bias_shift": 0.1923
+          },
+          "generative_quality": {
+            "mini_fid": 257.922,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 99.91,
+            "mean_pixel": -0.4953,
+            "std_pixel": 0.3831,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 99.91
+          }
+        },
+        "squant_balanced": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.062735,
+            "snr_vs_fp32_db": 10.54,
+            "mse_vs_true_x0": 0.173428,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 5.93,
+            "h1_snr_db": 5.47,
+            "h2_snr_db": 4.25,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.100705,
+                "snr_vs_fp32_db": 8.87
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.054687,
+                "snr_vs_fp32_db": 11.03
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.034827,
+                "snr_vs_fp32_db": 12.82
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.20902,
+            "sample_psnr_vs_fp32_db": 12.82,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.5246,
+            "dc_bias_shift": 0.163
+          },
+          "generative_quality": {
+            "mini_fid": 134.743,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 100.0,
+            "mean_pixel": -0.5246,
+            "std_pixel": 0.4972,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 100.0
+          }
+        },
+        "calibrated_oracle": {
+          "step1_denoising": {
+            "mse_vs_fp32": 0.017139,
+            "snr_vs_fp32_db": 16.18,
+            "mse_vs_true_x0": 0.127618,
+            "fp32_mse_vs_true_x0": 0.111105,
+            "z1_snr_db": 8.85,
+            "h1_snr_db": 8.27,
+            "h2_snr_db": 8.15,
+            "by_timestep": {
+              "low_t_0_299": {
+                "mse_vs_fp32": 0.039515,
+                "snr_vs_fp32_db": 12.94
+              },
+              "mid_t_300_699": {
+                "mse_vs_fp32": 0.011689,
+                "snr_vs_fp32_db": 17.73
+              },
+              "high_t_700_999": {
+                "mse_vs_fp32": 0.001643,
+                "snr_vs_fp32_db": 26.09
+              }
+            }
+          },
+          "coupled_1000step": {
+            "n_samples": 500,
+            "sample_mse_vs_fp32": 0.12922,
+            "sample_psnr_vs_fp32_db": 14.91,
+            "mean_pixel_fp32": -0.6876,
+            "mean_pixel_q": -0.787,
+            "dc_bias_shift": -0.0994
+          },
+          "generative_quality": {
+            "mini_fid": 80.736,
+            "inception_score": 1.0,
+            "class_entropy": -0.0,
+            "mean_max_conf_pct": 100.0,
+            "mean_pixel": -0.787,
+            "std_pixel": 0.3456,
+            "class_hist": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_acc_pct": 100.0,
+            "target_conf_pct": 100.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,13 +1,14 @@
 # Weight-Space Programming for Post-Training Quantization (`gpt-6.2-astra`)
 
-Tool-free weight-space quantization repair experiments using **`gpt-6.2-astra`** (`reasoning.effort="high"`, strictly `tools: []`) across two distinct domains:
+Tool-free weight-space quantization repair experiments using **`gpt-6.2-astra`** (`reasoning.effort="high"`, strictly `tools: []`) across three distinct domains:
 
 1. **[`exp1_smallcnn_ptq/`](exp1_smallcnn_ptq/)** — Complete P1–P4 int4 reproduction of Steffen Urban's *"Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?"* ([arXiv:2611.33031](https://arxiv.org/abs/2611.33031)) on CIFAR-10 `SmallCNN` via Letsur AI Gateway. See [`exp1_smallcnn_ptq/REPORT.md`](exp1_smallcnn_ptq/REPORT.md).
-2. **[`exp3_ppo_which_game_ptq/`](exp3_ppo_which_game_ptq/)** — Experiment variation combining Takehi et al.'s [`lm_understand-logs/exp1_which_game`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (4 blind 10×10 grid PPO policies: Breakout, Pong, Pac-Man, Freeway) with tool-free int4 quantization repair (P1 Blind, P1 Game-Informed ablation, and 10-chunk P2 Blind) via OpenAI `/v1/responses`. See [`exp3_ppo_which_game_ptq/REPORT.md`](exp3_ppo_which_game_ptq/REPORT.md).
+2. **[`exp2_mnist_ddpm_ptq/`](exp2_mnist_ddpm_ptq/)** — Experiment variation combining Takehi et al.'s [`lm_understand-logs/exp2_diffusion`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (11 blind `12×12` MNIST x0-prediction DDPMs: `digit_0`–`digit_9` + unconditional `all_digits`) with tool-free `int4` and ternary `int2` (`{-1, 0, +1}`) weight-space quantization repair across 24 runs. See [`exp2_mnist_ddpm_ptq/REPORT.md`](exp2_mnist_ddpm_ptq/REPORT.md).
+3. **[`exp3_ppo_which_game_ptq/`](exp3_ppo_which_game_ptq/)** — Experiment variation combining Takehi et al.'s [`lm_understand-logs/exp1_which_game`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (4 blind `10×10` grid PPO policies: Breakout, Pong, Pac-Man, Freeway) with tool-free `int4` quantization repair (P1 Blind, P1 Game-Informed ablation, and 10-chunk P2 Blind). See [`exp3_ppo_which_game_ptq/REPORT.md`](exp3_ppo_which_game_ptq/REPORT.md).
 
 ---
 
-## Experiment 1: CIFAR-10 `SmallCNN` int4 Reproduction ([`exp1_smallcnn_ptq/`](exp1_smallcnn_ptq/))
+## Experiment 1: CIFAR-10 `SmallCNN` `int4` Reproduction ([`exp1_smallcnn_ptq/`](exp1_smallcnn_ptq/))
 
 | Protocol | Paper Best Claude (`arXiv:2611.33031`) | **GPT-6.2 Astra (`high`)** | Δ vs. RTN (`60.39%`) | Valid / Invalid | Cost (USD) |
 |---|---:|---:|---:|---:|---:|
@@ -22,9 +23,38 @@ Tool-free weight-space quantization repair experiments using **`gpt-6.2-astra`**
 
 ---
 
-## Experiment 3: Blind PPO Policy int4 Repair ([`exp3_ppo_which_game_ptq/`](exp3_ppo_which_game_ptq/))
+## Experiment 2: Blind MNIST DDPM `int4` & Ternary `int2` Repair ([`exp2_mnist_ddpm_ptq/`](exp2_mnist_ddpm_ptq/))
 
-Four PPO actor networks (`500 → 32 → 32 → 5`, `tanh`, 17,253 weights) quantized with raw unfolded per-unit symmetric int4 RTN and repaired strictly tool-free (`12/12` runs `tool_free=True`, `8/8` blind game identification, `6,133 / 6,134` valid edits):
+Eleven `12×12` x0-prediction DDPMs (`160 → 64 → 64 → 144`, ReLU, `23,824` params, `T=1000` steps: 10 single-digit models `digit_0`–`digit_9` + unconditional `all_digits`) repaired strictly tool-free across **24 runs** (`24/24` `tool_free=True`, `19/19` = `100%` blind digit/distribution ID across all 11 models, `24,815 / 24,820` = `99.98%` valid edits):
+
+### Core 4-Model `int4` Scaling & Ternary `int2` (`{-1, 0, +1}`) Highlights
+
+| Bitwidth & Model | Method | 1-Step SNR ↑ | Hidden `z1` SNR | 1,000-Step MSE ↓ | Acc% or Ent / IS | `mini-FID` ↓ |
+|---|---|---:|---:|---:|---:|---:|
+| **`int4` `all_digits`** | `rtn` → `squant_balanced` | 15.88 → 18.91 dB | +12.8 → +14.1 dB | 0.448 → 0.229 | E 0.78 → 1.67 | 208.8 → 132.9 |
+| | **Astra `P1 Blind` → `P2 Blind`** | 17.32 → **19.80 dB** | +11.2 → +12.1 dB | 0.481 → **0.223** | E 1.05 → 1.46 | 204.1 → 158.0 |
+| **`int4` `digit_0`** | `rtn` → `squant_balanced` | 19.49 → 20.61 dB | +13.1 → +13.8 dB | 0.151 → 0.157 | 100% → 99.0% | 38.4 → 45.5 |
+| | **Astra `P1 Blind` → `P2 Blind`** | 19.60 → **20.74 dB** | +14.3 → **+15.0 dB** | 0.234 → **0.155** | 40.0% → **100.0%** | 243.9 → **42.8** |
+| **`int4` `digit_2`** | `rtn` → `squant_balanced` | 17.52 → 19.29 dB | +12.3 → +13.7 dB | 0.274 → 0.184 | **12.0%** → 100% | 352.6 → 114.2 |
+| | **Astra `P1 Blind` / `P2 Blind`** | 18.54 / **20.27 dB** | +12.2 / +11.2 dB | 0.225 / 0.228 | **84.0%** / 67.0% | **108.0** / 236.6 |
+| **`int4` `digit_3`** | `rtn` → `squant_balanced` | 18.80 → 20.09 dB | +12.5 → +13.9 dB | 0.216 → 0.138 | 99.4% → 100% | 106.1 → 112.6 |
+| | **Astra `P1 Blind` / `P2 Blind`** | 18.84 / **20.31 dB** | +11.9 / **+16.1 dB** | 0.237 / 0.200 | 83.2% / 94.0% | **84.1** / 100.2 |
+| **`int2` `all_digits`** | `rtn` → `squant` → `4k Oracle` | 5.88 → 10.25 → 14.95 | +4.6 → +5.7 → +8.8 | 0.450 → 0.208 → 0.126 | E 0.00 / 0.00 / 0.18 | 350.2 / 314.4 / 250.2 |
+| | **Astra `P1 Blind`** *(new circuit!)* | **12.29 dB** | **−1.70 dB** | 0.305 | **E 2.07 / IS 5.23** | **88.9** *(2.8× < Oracle!)* |
+| **`int2` `digit_0`** | `rtn` → `squant` → `4k Oracle` | 7.17 → 11.51 → 16.78 | +4.4 → +5.9 → +9.0 | 0.362 → 0.188 → 0.121 | 0% → 100% → 100% | 413.1 / 234.5 / 46.9 |
+| | **Astra `P1 Blind`** *(new circuit!)* | **12.37 dB** | **−0.81 dB** | 0.249 | **85.6%** | **56.0** |
+
+**Key Mechanistic Discoveries:**
+- **`W3` Border-Pattern Nullspace Projection (`int4` `P2 Blind`):** From raw `W3` rows alone, Astra inferred that the 44 black border pixels define a manifold-constant vector `v_bg` (`v_bg · h2 ≈ const`), projected interior rows along `v_bg` (`69%–88%` of interior `ΔW3`), and shifted `b3` with `r(α, Δb) = +0.998–0.999` — lowering functional `W3` RMSE `18%–34%` even as raw weight RMSE climbed `2.3×–3.5×`.
+- **Whole-Network Circuit Recompilation at Ternary `int2` (`P1 Blind`):** Seeing `(W1, W2, W3)` simultaneously, Astra discarded the entangled FP32 hidden basis (`z1 = −0.54 to −1.70 dB`), extracted the high-noise mean image from `W2/W3`, and hand-compiled a modular multi-scale timestep-gated ternary denoiser — achieving **`2.81×` lower `mini-FID`** than a 4,096-image calibrated Hessian/coordinate-descent oracle on `all_digits` (`88.9` vs. `250.2`), while revealing a clean **protocol–bitwidth crossover** (10-chunk `P2` dominates basis-preserving `int4`, whereas whole-network `P1` unlocks cross-layer circuit recompilation at `int2`).
+
+![Exp 2 Visual Coupled-Noise Samples (int4 & int2)](exp2_mnist_ddpm_ptq/figures/fig4_visual_samples_int4_and_int2.png)
+
+---
+
+## Experiment 3: Blind PPO Policy `int4` Repair ([`exp3_ppo_which_game_ptq/`](exp3_ppo_which_game_ptq/))
+
+Four PPO actor networks (`500 → 32 → 32 → 5`, `tanh`, 17,253 weights) quantized with raw unfolded per-unit symmetric `int4` RTN and repaired strictly tool-free (`12/12` runs `tool_free=True`, `8/8` blind game identification, `6,133 / 6,134` valid edits):
 
 | Game | Method | Rollout Agree | Rollout KL ↓ | Centered SNR ↑ | Greedy Return (200 eps) | Sampled Return (200 eps) |
 |---|---|---:|---:|---:|---:|---:|
@@ -43,8 +73,6 @@ Four PPO actor networks (`500 → 32 → 32 → 5`, `tanh`, 17,253 weights) quan
 
 *\*On Pong's non-tie decision states (`margin > 0.5`), `P2 Blind` achieves **93.1%** agreement (vs. `88.3%` `P1 Blind`) and `W1` `z1` SNR **+29.76 dB**.*
 
-Without data or tools, `gpt-6.2-astra` inferred game-specific conservation laws directly from the weights—folding always-on border/goal/maze cells (`12×–93×` bias RMSE collapse), recentering 1-ball and 1-agent channels (`∑ x_ch = 1`) to cut `W1` scales up to `2.4×`, anti-correlated period-4 car-pair co-rounding in Freeway (`r: +0.48 → −0.49`), spatiotemporal `ch1/ch4` co-rounding, and unified-scale `W3` logit-difference rounding—matching or beating a 4,096-state calibrated PTQ oracle on Breakout and Freeway.
-
 ![PPO 4-Game Overview](exp3_ppo_which_game_ptq/figures/fig1_overview_4games.png)
 
 ---
@@ -60,14 +88,20 @@ mkdir -p exp1_smallcnn_ptq/data
 curl -fsSL https://data.brainchip.com/dataset-mirror/cifar10/cifar-10-python.tar.gz | tar xz -C exp1_smallcnn_ptq/data
 python exp1_smallcnn_ptq/llm/score.py p2 exp1_smallcnn_ptq/runs/p2_gpt-6.2-astra_high/reply.txt
 
+# --- Experiment 2 (11 Blind MNIST DDPMs, int4 & ternary int2) ---
+python exp2_mnist_ddpm_ptq/data.py             # download MNIST & build 12x12 cache
+python exp2_mnist_ddpm_ptq/quant.py            # baselines + 4k-image oracle (int4 & int2)
+python exp2_mnist_ddpm_ptq/analyze_and_plot.py # score all 24 runs + regenerate figures
+
 # --- Experiment 3 (4 Blind PPO Policies) ---
 python exp3_ppo_which_game_ptq/quant.py            # baselines + 4k-state oracle
 python exp3_ppo_which_game_ptq/analyze_and_plot.py # score all 12 runs + figures
 ```
 
-To run new LLM inference, create a gitignored `.env` at the repository root containing `LETSUR_API_KEY` (for `exp1_smallcnn_ptq/runner/run_letsur.py`) and/or `OPENAI_API_KEY` (for `exp3_ppo_which_game_ptq/run_openai.py`).
+To run new LLM inference, create a gitignored `.env` at the repository root containing `LETSUR_API_KEY` and/or `OPENAI_API_KEY`.
 
 ## Attribution & License
 
 - `exp1_smallcnn_ptq/` vendors checkpoints, exports, prompts, reference implementations, and saved Claude baseline replies from [`urbste/weight-space-programming-ptq`](https://github.com/urbste/weight-space-programming-ptq) under the MIT License ([`LICENSE-upstream-MIT`](LICENSE-upstream-MIT)).
+- `exp2_mnist_ddpm_ptq/` adapts the exact `12×12` x0-prediction DDPM architecture and blind weight-inspection framing from [`RikiyaT/lm_understand-logs`](https://github.com/RikiyaT/lm_understand-logs) (`exp2_diffusion`) to official MNIST digits.
 - `exp3_ppo_which_game_ptq/networks/` uses the 4 trained PPO policy checkpoints and `description.txt` released in [`RikiyaT/lm_understand-logs`](https://github.com/RikiyaT/lm_understand-logs) (`exp1_which_game`).

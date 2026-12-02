@@ -1,0 +1,84 @@
+You are given the complete trained float32 weights of a denoising diffusion model (DDPM, model ID: 35abaee6),
+together with its standard 4-bit post-training-quantized (RTN) version.
+Your task: edit the 4-bit network so that its clean-image predictions x0_hat(x_t, t) across all timesteps
+t in 0..999—and the resulting 1,000-step generated 12 x 12 images—match the float32 DDPM as closely as possible.
+
+RULES
+- No tools: no code execution, no calculator, no files, no internet. Do every computation in your own
+  reasoning and write the numbers directly.
+- You cannot run the network or sample images. There is no calibration data: the description and weights
+  below are all you get.
+- You may only change the quantized network's parameters: integer codes, per-unit scales, and per-unit biases.
+  The result must remain a valid 4-bit network: integer codes in [-7, 7], one positive float
+  scale per output unit, one float bias per output unit. The architecture stays fixed.
+
+THE MODEL
+A denoising diffusion model (DDPM) for 12 x 12 grayscale images. Pixel values lie in [-1, 1]: -1 is black, +1 is white. Pixel number i = row * 12 + column (row 0 is the top row, column 0 the left column).
+Training: every training image x_0 comes from one fixed collection of images. For a random step t (0..999) and Gaussian noise eps (one standard normal number per pixel), the noisy image is x_t = sqrt(abar_t) * x_0 + sqrt(1 - abar_t) * eps, where beta_t rises linearly from 0.0001 (t = 0) to 0.02 (t = 999) and abar_t = (1 - beta_0)(1 - beta_1)...(1 - beta_t). The network learned to predict the clean image x_0 from x_t and t (loss: the average of (prediction - x_0)^2 over pixels).
+Generation: start from pure Gaussian noise (t = 999); at every step the network's prediction of x_0 (clipped to [-1, 1]) is used to take one standard DDPM step to t - 1, down to t = 0. The result is a new image of the kind the model was trained on.
+
+THE NETWORK
+Input: 160 numbers: inputs 0..143 are the pixels of x_t (input i = pixel i); inputs 144..159 encode the step t: input 144 + k = sin(t * f_k) and input 152 + k = cos(t * f_k), with f_k = 1 / 10000^(k / 8), k = 0..7.
+  h1 = relu(x @ W1 + b1)         W1: 160 x H, b1: H
+  h2 = relu(h1 @ W2 + b2)        W2: H x H,   b2: H
+  x0_hat = h2 @ W3 + b3          W3: H x 144, b3: 144   (output j = the predicted clean value of pixel j)
+Row i of a weight matrix belongs to input i (or unit i of the previous layer); column j to unit j of the next layer (for W3: pixel j).
+
+4-BIT FORMAT AND STARTING POINT
+Weights are indexed by output unit (transposed to output-unit-major layout: W1 is 64 x 160, W2 is 64 x 64,
+W3 is 144 x 64). Every output unit u of each layer is stored as integer codes q in [-7, 7], one
+positive float scale[u], and one float bias[u]. The effective weight is w_eff = q * scale[u], so:
+  h1 = relu(x @ W1_eff.T + b1),  h2 = relu(h1 @ W2_eff.T + b2),  x0_hat = h2 @ W3_eff.T + b3.
+The starting 4-bit network is standard per-output-unit symmetric round-to-nearest (RTN) PTQ:
+  scale[u] = max|w_float[u]| / 7,  q = round(w_float[u] / scale[u]),  biases copied unchanged.
+Because DDPM sampling iterates 1,000 autoregressive steps, RTN quantization errors accumulate substantially.
+
+DUMP FORMAT (delivered in chunks)
+For every layer (W1, W2, W3) and output unit u:
+  header line      RTN scale and float32 bias for that output unit
+  u values         FLOAT32 weights in units of the RTN step: w_float = u * scale
+  q values         RTN INTEGER codes (q = round(u))
+For W1 (64 output units, 160 inputs = 144 pixels + 16 timestep features), inputs 0..143 are shown as a
+12 x 12 spatial grid (rows r0..r11, cols 0..11), followed by the 16 timestep weights t0..t15 (inputs 144..159:
+t0..t7 = sin(t * f_0..7), t8..t15 = cos(t * f_0..7)).
+For W2 (64 units, 64 inputs) and W3 (144 output pixels p0..p143 labeled with (r,c), 64 inputs),
+inputs 0..63 are shown in two lines of 32 (i0: and i32:).
+
+EDIT LANGUAGE (your answer)
+  Q W1 <unit> <row> <col> <code>    set one W1 pixel code (unit 0..63, row 0..11, col 0..11, code -7..7)
+  ROW W1 <unit> <row> <12 codes>    replace all 12 pixel codes (cols 0..11) on row <row> of W1 unit <unit>
+  COL W1 <unit> <col> <12 codes>    replace all 12 pixel codes (rows 0..11) on col <col> of W1 unit <unit>
+  QT W1 <unit> <t_idx> <code>       set one W1 timestep code (t_idx 0..15, input 144+t_idx, code -7..7)
+  RT W1 <unit> <16 codes>           replace all 16 timestep codes (t0..t15) of W1 unit <unit>
+  ZERO W1 <unit>                    set all 144 pixel codes of W1 unit <unit> to 0 (leaves t0..t15 unchanged)
+  Q W2 <unit> <in> <code>           set one W2 code (unit 0..63, in 0..63, code -7..7)
+  R W2 <unit> <64 codes>            replace all 64 codes (in 0..63) of W2 unit <unit>
+  Q W3 <pixel> <in> <code>          set one W3 code (pixel 0..143, in 0..63, code -7..7)
+  R W3 <pixel> <64 codes>           replace all 64 codes (in 0..63) of W3 pixel <pixel>
+  ZERO W3 <pixel>                   set all 64 codes of W3 pixel <pixel> to 0
+  S <layer> <unit> <scale>          set unit's positive float scale (W1: 0..63, W2: 0..63, W3: 0..143)
+  B <layer> <unit> <bias>           set unit's float bias (W1: 0..63, W2: 0..63, W3: 0..143)
+All indices are 0-based. Anything you do not edit stays at its RTN value. Note: changing S updates
+scale[unit] directly without auto-recomputing unedited q codes, so if you change S, also emit updated q
+codes for any non-zero entries you want adjusted. If a parameter is edited twice, the later line wins.
+Because every chunk gets its own response, you have the budget to treat EVERY unit of every layer;
+you do not need to restrict yourself to a few units or layers.
+
+DELIVERY IN CHUNKS
+The weight dump is delivered in 10 messages, one chunk per message, after this one:
+  chunk 01/10: W1 units 0-15
+  chunk 02/10: W1 units 16-31
+  chunk 03/10: W1 units 32-47
+  chunk 04/10: W1 units 48-63
+  chunk 05/10: W2 units 0-31
+  chunk 06/10: W2 units 32-63
+  chunk 07/10: W3 pixels 0-35
+  chunk 08/10: W3 pixels 36-71
+  chunk 09/10: W3 pixels 72-107
+  chunk 10/10: W3 pixels 108-143
+For EACH chunk message, write ONLY the edit lines for the units/pixels of that chunk as plain text between
+a line "BEGIN CHUNK <k>" and a line "END CHUNK <k>" (write nothing between the two lines if you
+make no edits for that chunk). You may use everything you have seen so far across prior chunks.
+After the last chunk I will ask for a short final summary including your inference of what images the
+model generates ("INFERRED IMAGES: ...").
+Now reply only with the word READY.

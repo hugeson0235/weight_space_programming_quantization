@@ -1,0 +1,403 @@
+INFERRED IMAGES: My best guess is white handwritten **1s** on black, with variation in slant and occasional wider tips or feet. The spatial filters repeatedly distinguish an upper-right stroke from a lower-left stroke, while much of the border has nearly identical float readouts.
+
+I targeted the first-layer preactivations: rounding a hundred small, mostly negative background weights to zero can remove a large positive signal at low noise. I used timestep codes and biases to approximate that missing signal as it fades with \(\sqrt{\bar\alpha_t}\), with some spatial re-rounding where the time codes have little headroom. I also used finer scales for selected stroke filters, balanced a few second-layer rounding errors on the high-noise time features, and made the clearest black-border outputs constant. These are weight-based estimates, not measured improvements.
+
+BEGIN
+QT W1 1 13 -6
+B W1 1 -0.253
+Q W1 2 5 5 1
+Q W1 2 5 7 1
+Q W1 2 7 6 1
+RT W1 2 0 0 0 0 3 0 7 5 0 0 0 0 2 -7 -3 0
+B W1 2 -0.960
+QT W1 3 5 -5
+QT W1 3 6 -7
+QT W1 3 14 5
+B W1 3 -0.12
+QT W1 6 13 7
+QT W1 6 5 -5
+QT W1 6 6 -7
+QT W1 6 14 3
+B W1 6 -0.34
+Q W1 8 1 6 1
+Q W1 8 6 5 1
+Q W1 8 10 6 2
+QT W1 8 13 -2
+B W1 8 -0.225
+Q W1 9 2 6 -1
+Q W1 9 6 7 -1
+Q W1 9 8 3 -1
+QT W1 9 5 -3
+QT W1 9 13 7
+QT W1 9 14 3
+B W1 9 -0.144
+QT W1 11 5 -5
+QT W1 11 13 7
+QT W1 11 15 4
+B W1 11 0.174
+Q W1 12 0 0 -1
+Q W1 12 1 9 -1
+Q W1 12 4 2 -1
+Q W1 12 6 10 -1
+Q W1 12 10 2 -1
+Q W1 12 11 6 -1
+RT W1 12 0 0 0 0 4 -7 -7 -7 0 0 0 0 -1 3 -3 -2
+B W1 12 -0.433
+S W1 13 0.26073
+Q W1 13 2 7 1
+Q W1 13 7 5 1
+Q W1 13 8 6 -1
+Q W1 13 9 5 1
+RT W1 13 0 0 0 0 0 1 4 6 0 0 0 0 1 -7 0 1
+B W1 13 0.805
+QT W1 14 13 -1
+QT W1 14 5 6
+B W1 14 0.134
+Q W1 15 2 6 -2
+Q W1 15 3 5 -2
+Q W1 15 6 6 1
+Q W1 15 8 5 2
+Q W1 16 1 7 1
+Q W1 16 2 7 1
+Q W1 16 3 5 1
+Q W1 16 6 7 1
+QT W1 16 5 3
+Q W1 17 0 3 -1
+Q W1 17 1 11 -1
+Q W1 17 4 9 -1
+Q W1 17 5 0 -1
+Q W1 17 5 3 -1
+Q W1 17 5 11 -1
+Q W1 17 7 3 -1
+Q W1 17 10 2 -1
+Q W1 17 10 5 -1
+Q W1 17 11 9 -1
+Q W1 17 11 10 -1
+RT W1 17 0 0 0 -1 2 -2 -7 -7 0 0 0 0 -1 7 3 -3
+B W1 17 -0.32
+S W1 19 0.18275
+Q W1 19 2 7 -1
+Q W1 19 2 8 -1
+Q W1 19 3 7 -1
+Q W1 19 4 6 -2
+Q W1 19 7 4 1
+Q W1 19 8 5 -3
+Q W1 19 9 5 -2
+RT W1 19 0 0 0 0 0 -2 -7 -7 0 0 0 0 1 7 7 -1
+B W1 19 -0.367
+QT W1 20 14 3
+B W1 20 0.099
+Q W1 21 9 2 1
+Q W1 21 6 4 1
+QT W1 21 13 7
+QT W1 21 5 -6
+QT W1 21 14 4
+B W1 21 -0.445
+S W1 23 0.17576
+Q W1 23 3 8 1
+Q W1 23 4 8 1
+Q W1 23 5 5 2
+Q W1 23 5 7 1
+Q W1 23 6 5 2
+Q W1 23 7 6 2
+Q W1 23 8 5 2
+RT W1 23 0 0 0 0 -1 -3 -7 -7 0 0 0 0 0 7 7 1
+B W1 23 0.221
+QT W1 24 5 -4
+QT W1 24 13 3
+QT W1 24 14 -3
+QT W1 24 15 -3
+B W1 24 -0.325
+S W1 25 0.12490
+Q W1 25 2 5 2
+Q W1 25 2 7 -1
+Q W1 25 3 7 1
+Q W1 25 5 5 -1
+Q W1 25 5 7 2
+Q W1 25 6 6 -1
+Q W1 25 6 7 2
+Q W1 25 7 7 1
+Q W1 25 9 6 1
+RT W1 25 0 0 0 0 -1 1 -7 -7 0 0 0 0 -3 7 6 2
+B W1 25 0.305
+Q W1 26 6 7 -1
+Q W1 26 8 5 -1
+QT W1 26 5 1
+QT W1 26 6 -6
+QT W1 26 14 3
+B W1 26 0.697
+Q W1 27 2 7 1
+QT W1 27 5 -5
+QT W1 27 13 7
+QT W1 27 14 3
+B W1 27 -0.318
+QT W1 28 13 -1
+QT W1 28 5 0
+B W1 28 -0.677
+QT W1 30 13 7
+QT W1 30 5 -3
+QT W1 30 14 0
+B W1 30 -0.585
+Q W1 31 2 8 -1
+Q W1 31 3 9 -1
+Q W1 31 4 4 -1
+Q W1 31 5 4 -1
+Q W1 31 6 6 -1
+Q W1 31 7 5 -1
+Q W1 31 8 3 -1
+Q W1 31 8 5 -1
+Q W1 31 9 3 -1
+Q W1 31 10 3 -1
+Q W1 31 1 7 -1
+Q W1 31 9 2 -1
+RT W1 31 0 0 0 0 2 -7 -7 -7 0 0 0 0 1 7 4 -3
+B W1 31 -0.59
+QT W1 32 13 5
+QT W1 32 14 1
+QT W1 32 5 -5
+B W1 32 -0.27
+QT W1 34 14 4
+QT W1 34 5 -4
+QT W1 34 6 -7
+B W1 34 -0.224
+Q W1 36 8 8 -1
+Q W1 36 9 8 -1
+Q W1 36 10 4 -1
+Q W1 36 1 7 -1
+QT W1 36 13 6
+QT W1 36 5 -1
+QT W1 36 14 2
+QT W1 36 15 1
+B W1 36 0.086
+QT W1 37 6 -6
+B W1 37 0.141
+QT W1 38 13 -6
+B W1 38 0.504
+QT W1 39 6 -5
+QT W1 39 5 0
+B W1 39 0.369
+S W1 40 0.14768
+Q W1 40 2 5 5
+Q W1 40 2 7 -3
+Q W1 40 3 5 5
+Q W1 40 4 5 4
+Q W1 40 4 7 -3
+Q W1 40 5 5 2
+Q W1 40 5 6 -1
+Q W1 40 8 6 4
+Q W1 40 9 5 -2
+Q W1 40 9 6 4
+Q W1 40 9 7 2
+Q W1 40 10 4 -1
+Q W1 40 10 7 1
+RT W1 40 0 0 0 0 -3 7 -3 -4 0 0 0 0 1 7 2 0
+B W1 40 -0.355
+QT W1 41 6 -3
+QT W1 41 5 3
+B W1 41 0.521
+QT W1 42 5 -5
+QT W1 42 13 7
+QT W1 42 14 2
+B W1 42 -0.411
+QT W1 44 13 7
+QT W1 44 5 -2
+QT W1 44 14 3
+B W1 44 -0.058
+QT W1 45 5 -3
+QT W1 45 6 -7
+QT W1 45 14 3
+B W1 45 -0.129
+QT W1 47 6 -7
+QT W1 47 5 4
+QT W1 47 14 2
+B W1 47 -0.036
+S W1 48 0.28404
+Q W1 48 4 3 1
+Q W1 48 6 6 -1
+Q W1 48 7 8 1
+Q W1 48 8 3 1
+Q W1 48 8 5 1
+Q W1 48 8 7 2
+Q W1 48 8 8 2
+Q W1 48 9 4 1
+RT W1 48 0 0 0 0 1 -4 -7 -7 0 0 0 0 -1 7 6 -1
+B W1 48 -0.241
+QT W1 51 5 -5
+QT W1 51 13 6
+QT W1 51 14 2
+B W1 51 -0.187
+Q W1 53 0 6 -1
+Q W1 53 0 9 -1
+Q W1 53 1 3 -1
+Q W1 53 2 1 -1
+Q W1 53 2 9 -1
+Q W1 53 2 10 -1
+Q W1 53 3 0 -1
+Q W1 53 3 9 -1
+Q W1 53 3 10 -1
+Q W1 53 4 1 -1
+Q W1 53 4 10 -1
+Q W1 53 6 0 -1
+Q W1 53 6 1 -1
+Q W1 53 6 10 -1
+Q W1 53 7 0 -1
+Q W1 53 7 3 -1
+Q W1 53 7 8 -1
+Q W1 53 9 2 -1
+Q W1 53 9 11 -1
+Q W1 53 10 1 -1
+Q W1 53 11 1 -1
+Q W1 53 11 10 -1
+RT W1 53 0 0 0 0 0 -2 -7 -7 0 0 0 0 3 7 4 -3
+B W1 53 -0.141
+Q W1 54 2 6 -2
+Q W1 54 2 7 -2
+QT W1 54 13 7
+QT W1 54 5 -6
+QT W1 54 6 -7
+QT W1 54 14 4
+B W1 54 -0.477
+QT W1 56 13 6
+B W1 56 0.018
+QT W1 58 13 0
+B W1 58 -0.346
+QT W1 60 13 1
+QT W1 60 14 -1
+B W1 60 -0.473
+QT W1 61 5 -2
+QT W1 61 6 -7
+QT W1 61 14 2
+B W1 61 -0.253
+Q W1 63 5 6 -1
+Q W1 63 7 3 -1
+QT W1 63 13 7
+QT W1 63 14 2
+QT W1 63 5 -4
+QT W1 63 6 -7
+B W1 63 -0.594
+Q W2 5 2 -1
+Q W2 12 2 -1
+Q W2 15 2 1
+Q W2 42 2 -1
+Q W2 45 2 -1
+Q W2 47 2 1
+Q W2 49 2 -1
+Q W2 52 13 -1
+Q W2 52 2 1
+Q W2 56 2 1
+Q W2 61 2 1
+ZERO W3 0
+B W3 0 -1
+ZERO W3 1
+B W3 1 -1
+ZERO W3 2
+B W3 2 -1
+ZERO W3 3
+B W3 3 -1
+ZERO W3 4
+B W3 4 -1
+ZERO W3 5
+B W3 5 -1
+ZERO W3 6
+B W3 6 -0.999
+ZERO W3 7
+B W3 7 -1
+ZERO W3 8
+B W3 8 -1
+ZERO W3 9
+B W3 9 -1
+ZERO W3 10
+B W3 10 -1
+ZERO W3 11
+B W3 11 -1
+ZERO W3 12
+B W3 12 -1
+ZERO W3 13
+B W3 13 -1
+ZERO W3 14
+B W3 14 -0.999
+ZERO W3 23
+B W3 23 -1
+ZERO W3 24
+B W3 24 -1
+ZERO W3 25
+B W3 25 -0.999
+ZERO W3 35
+B W3 35 -1
+ZERO W3 36
+B W3 36 -1
+ZERO W3 37
+B W3 37 -0.999
+ZERO W3 47
+B W3 47 -1
+ZERO W3 48
+B W3 48 -1
+ZERO W3 49
+B W3 49 -0.999
+ZERO W3 59
+B W3 59 -1
+ZERO W3 60
+B W3 60 -1
+ZERO W3 61
+B W3 61 -0.999
+ZERO W3 70
+B W3 70 -0.999
+ZERO W3 71
+B W3 71 -1
+ZERO W3 72
+B W3 72 -1
+ZERO W3 73
+B W3 73 -0.999
+ZERO W3 74
+B W3 74 -0.999
+ZERO W3 82
+B W3 82 -0.998
+ZERO W3 83
+B W3 83 -1
+ZERO W3 84
+B W3 84 -1
+ZERO W3 85
+B W3 85 -0.999
+ZERO W3 95
+B W3 95 -0.998
+ZERO W3 96
+B W3 96 -1
+ZERO W3 97
+B W3 97 -0.998
+ZERO W3 107
+B W3 107 -0.998
+ZERO W3 108
+B W3 108 -1
+ZERO W3 119
+B W3 119 -0.999
+ZERO W3 120
+B W3 120 -1
+ZERO W3 130
+B W3 130 -0.999
+ZERO W3 131
+B W3 131 -1
+ZERO W3 132
+B W3 132 -1
+ZERO W3 133
+B W3 133 -1
+ZERO W3 134
+B W3 134 -1
+ZERO W3 135
+B W3 135 -1
+ZERO W3 136
+B W3 136 -1
+ZERO W3 137
+B W3 137 -1
+ZERO W3 138
+B W3 138 -0.999
+ZERO W3 139
+B W3 139 -1
+ZERO W3 140
+B W3 140 -1
+ZERO W3 141
+B W3 141 -1
+ZERO W3 142
+B W3 142 -1
+ZERO W3 143
+B W3 143 -1
+END
