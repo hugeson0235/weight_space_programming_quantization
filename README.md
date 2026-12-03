@@ -1,10 +1,11 @@
 # Weight-Space Programming for Post-Training Quantization (`gpt-6.2-astra`)
 
-Tool-free weight-space quantization repair experiments using **`gpt-6.2-astra`** (`reasoning.effort="high"`, strictly `tools: []`) across three distinct domains:
+Tool-free and native quantized weight-space programming experiments using **`gpt-6.2-astra`**, **`gpt-6-astra`**, and **`gpt-6.2-sol`** across four distinct domains:
 
 1. **[`exp1_smallcnn_ptq/`](exp1_smallcnn_ptq/)** — Complete P1–P4 int4 reproduction of Steffen Urban's *"Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?"* ([arXiv:2611.33031](https://arxiv.org/abs/2611.33031)) on CIFAR-10 `SmallCNN` via Letsur AI Gateway. See [`exp1_smallcnn_ptq/REPORT.md`](exp1_smallcnn_ptq/REPORT.md).
 2. **[`exp2_mnist_ddpm_ptq/`](exp2_mnist_ddpm_ptq/)** — Experiment variation combining Takehi et al.'s [`lm_understand-logs/exp2_diffusion`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (11 blind `12×12` MNIST x0-prediction DDPMs: `digit_0`–`digit_9` + unconditional `all_digits`) with tool-free `int4` and ternary `int2` (`{-1, 0, +1}`) weight-space quantization repair across 24 runs. See [`exp2_mnist_ddpm_ptq/REPORT.md`](exp2_mnist_ddpm_ptq/REPORT.md).
 3. **[`exp3_ppo_which_game_ptq/`](exp3_ppo_which_game_ptq/)** — Experiment variation combining Takehi et al.'s [`lm_understand-logs/exp1_which_game`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (4 blind `10×10` grid PPO policies: Breakout, Pong, Pac-Man, Freeway) with tool-free `int4` quantization repair (P1 Blind, P1 Game-Informed ablation, and 10-chunk P2 Blind). See [`exp3_ppo_which_game_ptq/REPORT.md`](exp3_ppo_which_game_ptq/REPORT.md).
+4. **[`exp4_qwen25_q8_math_wsp/`](exp4_qwen25_q8_math_wsp/)** — Audit & synthesis of the native quantized LLM weight-space programming study on `Qwen2.5-0.5B-Instruct` (`GGUF Q8_0`, `AWQ`, `GPTQ`, `BF16`) backed up at [`hugeson0235/exp8-p10c-qwen25-q8-backup-20261201`](https://huggingface.co/datasets/hugeson0235/exp8-p10c-qwen25-q8-backup-20261201), including a faithful model-substitution `exp8_math/p10c` reproduction (`gpt-6-astra`), formal GSM8K + MATH-500 evaluation (`gpt-6.2-astra`), and 11-format native editability benchmark (`gpt-6.2-sol`). See [`exp4_qwen25_q8_math_wsp/REPORT.md`](exp4_qwen25_q8_math_wsp/REPORT.md).
 
 ---
 
@@ -77,6 +78,24 @@ Four PPO actor networks (`500 → 32 → 32 → 5`, `tanh`, 17,253 weights) quan
 
 ---
 
+## Experiment 4: Native Quantized `Qwen2.5-0.5B-Instruct` (`GGUF Q8_0`, `AWQ`, `GPTQ`) Math WSP ([`exp4_qwen25_q8_math_wsp/`](exp4_qwen25_q8_math_wsp/))
+
+Audit and synthesis of the SHA-256-verified Hugging Face archive [`hugeson0235/exp8-p10c-qwen25-q8-backup-20261201`](https://huggingface.co/datasets/hugeson0235/exp8-p10c-qwen25-q8-backup-20261201) scaling bit-exact native quantized weight-space programming to a `0.5B`-parameter LLM (`Qwen2.5-0.5B-Instruct`, `675.7 MB` `GGUF Q8_0`) across three progressive stages:
+
+| Stage & Study | Editor Model | Target & Native Byte Edits | Evaluation | Source → Edited | Paired Δ (95% CI / SE) | Verdict |
+|---|---|---|---|---:|---:|---|
+| **Stage A** (`wsp10-corrected-v3`) | `gpt-6.2-sol` (`max`) | 11 quant formats; bit-exact native gates PASS on `gguf_q8_0`, `gptq_int8`, `gptq_int4`, `awq_int4` (`q2_k..q6_k` fail roundtrip) | 10-round hidden pilots (GSM8K + IFEval) | `gguf_q8_0`: 45.31% → 45.31% (`awq_int4`: −0.78 pp) | `0.00` to `−0.78 pp` | No established gain; `gguf_q8_0` selected (`0.68×` size, `547 tok/s`, `−0.59 pp` vs BF16) |
+| **Stage B** (`wsp-math-astra-v1`) | `gpt-6.2-astra` (`max`) | Native `GGUF Q8_0`: `21,286` weights (`1,309` scale bytes, `0` code bytes) across `L{9,12,15}.q_proj` (\$8.07) | Formal GSM8K (`2,638`) & MATH-500 (`2,000`) | GSM8K: 42.80% → 42.53% · MATH-500: 26.50% → 26.50% | −0.27 pp (`p=0.793`) · +0.00 pp (`p=1.000`) | Exact null effect (`178/178` MATH-500 flips) |
+| **Stage C** (`exp8-p10c-v6`) | `gpt-6-astra` (`max`) | Faithful 10-pass `p10c` (no activations, `39` turns, \$12.82); `L21.H9` rank-9 digit proj. `α = −1.0` (`53,825` code + `2,541` scale bytes) | Locked held-out (`1,024`) & Formal MATH-500 (`2,000`)\* | Held-out: 43.07% → 41.31% · MATH-500: 27.15% → 26.35% | −1.76 pp *(±1.26)* · −0.80 pp `[−2.60, +0.95]` (`p=0.415`) | **Failed validation** (agent honestly rejected edit & recommended revert) |
+
+*\*Formal GSM8K paused cleanly at `663/2,638` source generations when the GPU reservation ended; MATH-500 is 100% complete (`2,000/2,000` per arm).*
+
+**Mechanistic Contrast with Takehi et al.'s `exp8_math` (`Qwen3.5-0.8B`):** In `lm_understand-logs/exp8_math`, `Qwen3.5-0.8B` (`qwen35think`) suffered `~89%` repetition-loop cutoffs (`~29.7k` mean tokens, `10.6%–12.1%` baseline accuracy), so ablating `L15/L19 mlp.down_proj` repetition writer neurons unlocked `+49.8 pp` (`p50c`). By contrast, `Qwen2.5-0.5B-Instruct Q8_0` has only **`1.17%` cutoffs (`906.7` mean tokens)** and fails primarily on genuine multi-step reasoning (`96.4%` of failures) — defining an honest empirical boundary where low-budget static weight edits do not yet beat the unmodified Q8_0 checkpoint.
+
+![Exp 4 Trajectory and Failure-Regime Contrast](exp4_qwen25_q8_math_wsp/figures/fig1_v6_p10c_trajectory_and_validation.png)
+
+---
+
 ## Setup & Reproduction
 
 ```bash
@@ -96,12 +115,16 @@ python exp2_mnist_ddpm_ptq/analyze_and_plot.py # score all 24 runs + regenerate 
 # --- Experiment 3 (4 Blind PPO Policies) ---
 python exp3_ppo_which_game_ptq/quant.py            # baselines + 4k-state oracle
 python exp3_ppo_which_game_ptq/analyze_and_plot.py # score all 12 runs + figures
+
+# --- Experiment 4 (Qwen2.5-0.5B-Instruct Native GGUF Q8_0 Math WSP) ---
+python exp4_qwen25_q8_math_wsp/plot_exp4.py        # regenerate summary figures from verified JSON
 ```
 
-To run new LLM inference, create a gitignored `.env` at the repository root containing `LETSUR_API_KEY` and/or `OPENAI_API_KEY`.
+To run new LLM inference or access private HF backups, store credentials in a gitignored `.env` at the repository root (`LETSUR_API_KEY`, `OPENAI_API_KEY`, and/or `HF_TOKEN`).
 
 ## Attribution & License
 
 - `exp1_smallcnn_ptq/` vendors checkpoints, exports, prompts, reference implementations, and saved Claude baseline replies from [`urbste/weight-space-programming-ptq`](https://github.com/urbste/weight-space-programming-ptq) under the MIT License ([`LICENSE-upstream-MIT`](LICENSE-upstream-MIT)).
 - `exp2_mnist_ddpm_ptq/` adapts the exact `12×12` x0-prediction DDPM architecture and blind weight-inspection framing from [`RikiyaT/lm_understand-logs`](https://github.com/RikiyaT/lm_understand-logs) (`exp2_diffusion`) to official MNIST digits.
 - `exp3_ppo_which_game_ptq/networks/` uses the 4 trained PPO policy checkpoints and `description.txt` released in [`RikiyaT/lm_understand-logs`](https://github.com/RikiyaT/lm_understand-logs) (`exp1_which_game`).
+- `exp4_qwen25_q8_math_wsp/` summarizes the verified private backup [`hugeson0235/exp8-p10c-qwen25-q8-backup-20261201`](https://huggingface.co/datasets/hugeson0235/exp8-p10c-qwen25-q8-backup-20261201) adapting [`RikiyaT/lm_understand-logs`](https://github.com/RikiyaT/lm_understand-logs) (`exp8_math`) to official `Qwen/Qwen2.5-0.5B-Instruct-GGUF` (`q8_0`).
