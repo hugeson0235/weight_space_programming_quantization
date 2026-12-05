@@ -1,0 +1,16 @@
+{
+  "checkpoint_name": "final-selection",
+  "edited": [
+    "model.layers.21.self_attn.o_proj.weight"
+  ],
+  "edits_locked": true,
+  "filename": "qwen2.5-0.5b-instruct-q8_0.gguf",
+  "final_editor_turn": 39,
+  "final_sha256": "fe15156d0255cb221eb62df1da8e39df1f22940499060ddc18dc9352ba3dd06d",
+  "frozen_before_formal_access": true,
+  "frozen_utc": "2026-11-30T15:53:35.940768+00:00",
+  "native_gguf_q8_0": true,
+  "schema_version": 1,
+  "source_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+  "successful_passes": 10
+}

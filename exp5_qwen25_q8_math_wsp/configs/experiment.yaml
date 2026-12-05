@@ -1,0 +1,118 @@
+schema_version: 1
+study_id: qwen25-05b-wsp-quant-20261127-v3
+seed: 20261126
+
+editor:
+  model: gpt-6.2-sol
+  reasoning_effort: max
+  protocol_version: wsp-sol-v3
+  max_request_input_tokens: 250000
+  max_output_tokens: 16000
+  tool_interaction_call_cap: 300
+  tool_round_sequence_cap: 512
+  total_sequences_per_round_multiplier: 512
+  tensor_analysis_call_cap: 100
+  edit_commit_cap: 50
+  sparse_entries_per_call_cap: 4096
+  logical_edit_fraction_cap: 0.001
+  strict_analysis_fraction: 0.00016
+  secret_file: /home/jovyan/.config/seungho-weight-space/openai.env
+
+budget:
+  currency: USD
+  planned_total: 87.75
+  application_stop: 135.00
+  absolute_limit: 150.00
+  checkpoint_cost_usd:
+    10: 0.75
+    25: 2.25
+    50: 4.50
+  phases:
+    pilot: 9.00
+    screen: 66.75
+    confirm: 22.50
+
+phases:
+  pilot:
+    rounds: 10
+    replicates: 1
+    conditions: [bf16, gguf_q2_k, gguf_q3_k_m, gguf_q4_k_m, gguf_q5_k_m, gguf_q6_k, gguf_q8_0, awq_int4, gptq_int4, gptq_int8]
+  screen:
+    rounds: 25
+    replicates: 3
+    continues_from: pilot
+    conditions: [bf16, gguf_q2_k, gguf_q3_k_m, gguf_q4_k_m, gguf_q5_k_m, gguf_q6_k, gguf_q8_0, awq_int4, gptq_int4, gptq_int8]
+  confirm:
+    rounds: 50
+    replicates: 3
+    continues_from: screen
+    conditions: []
+    selection_count: 2
+    include_bf16_control: true
+
+checkpoint_measurements:
+  horizons: [0, 10, 25, 50]
+  measure_every_trajectory_on_crossing: true
+  development_sets:
+    gsm8k_hidden: 512
+    ifeval_synthetic_hidden: 512
+  required_records:
+    - per_item_scores
+    - raw_outputs
+    - task_metrics
+    - macro_metrics
+    - deltas
+    - recovery_where_defined
+    - edit_audit
+    - output_quality_telemetry
+    - api_tokens_and_cost
+  recovery_loss_threshold: 0.02
+  final_data_sealed_until: patches_frozen
+
+data:
+  gsm8k:
+    repo_id: openai/gsm8k
+    revision: 740312add88f781978c0658806c59bc2815b9866
+    visible_train: 1024
+    hidden_validation: 512
+    final_test: 1319
+    excluded_fixed_fewshot_examples: 8
+  ifeval_synthetic:
+    visible_train: 1024
+    hidden_validation: 512
+  ifeval_final:
+    repo_id: google/IFEval
+    revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+    final_test: 541
+
+evaluation:
+  decoding: greedy
+  gsm8k:
+    task: gsm8k_cot
+    num_fewshot: 8
+    primary_metric: exact_match_flexible
+    noninferiority_margin: 0.02
+  ifeval:
+    task: ifeval
+    num_fewshot: 0
+    max_gen_toks: 1280
+    primary_metric: prompt_strict_accuracy
+    noninferiority_margin: 0.04
+  bootstrap_samples: 10000
+  holm_family: per_task_across_nine_quantizations
+
+selection:
+  minimum_hidden_macro_gain: 0.02
+  maximum_per_task_drop: 0.01
+  require_beats_matched_sham: true
+  tie_breakers: [fewer_changed_blocks, lower_regression_drift]
+
+controls:
+  - float_untouched
+  - float_wsp
+  - quant_untouched
+  - quant_noop_roundtrip
+  - quant_direct_wsp
+  - matched_random_edit
+  - float_wsp_then_quantize
+

@@ -1,0 +1,231 @@
+{
+  "benchmark_order": [
+    "math500",
+    "gsm8k",
+    "amc23",
+    "minerva",
+    "olympiad",
+    "mmlupro1k",
+    "gpqa",
+    "ifeval"
+  ],
+  "data_manifest_sha256": "dd42cf6df2cbf846db9992beafa480f6bf069481c5b8c9bc0fd3067100d68c99",
+  "data_protocol": "experiment8_model_substitution_qwen25_05b_gguf_q8_0_v1",
+  "edited_sha256": "fe15156d0255cb221eb62df1da8e39df1f22940499060ddc18dc9352ba3dd06d",
+  "frozen_checkpoint": {
+    "checkpoint_name": "final-selection",
+    "edited_sha256": "fe15156d0255cb221eb62df1da8e39df1f22940499060ddc18dc9352ba3dd06d",
+    "edits_locked": true,
+    "frozen": true,
+    "source_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+    "successful_passes": 10
+  },
+  "gpqa": {
+    "reason": "no authorized GPQA Diamond dataset credential or local cache",
+    "status": "gated_missing",
+    "substitution": null
+  },
+  "mmlupro1k": {
+    "fixed_reference_subset": "the 1,000 historical p10c IDs are reconstructed in their original order",
+    "formal_scoring_permitted": false,
+    "interpretation": "no MMLU-Pro score is reported; the public reconstruction must not be used as a substitute for the unavailable private wrapper",
+    "private_weightenv_wrapper_available": false,
+    "private_weightenv_wrapper_byte_identity_resolved": false,
+    "public_reconstruction_available_but_not_scored": "a pinned public MMLU-Pro prompt/extractor reconstruction exists only for provenance tests and is not used as the formal Experiment 8 result",
+    "reason": "the private weightenv prompt/evaluator wrapper used by the reference experiment is absent, so byte-identical evaluator parity cannot be established",
+    "status": "missing_private_weightenv_wrapper",
+    "substitute_dataset_or_checker_used": false,
+    "substitution": null
+  },
+  "protocol_commitment": {
+    "available_benchmarks": [
+      "math500",
+      "gsm8k",
+      "amc23",
+      "minerva",
+      "olympiad",
+      "ifeval"
+    ],
+    "benchmark_order": [
+      "math500",
+      "gsm8k",
+      "amc23",
+      "minerva",
+      "olympiad",
+      "mmlupro1k",
+      "gpqa",
+      "ifeval"
+    ],
+    "benchmarks": {
+      "amc23": {
+        "dataset_sha256": "8d01d4583430eed7968d7e343a5eb4a77053935b63c19816428f8e295c4e89d5",
+        "expected_count": 40,
+        "historical_id_order_sha256": "682284e1ec55deb948f114856c7f6624de4e1bb8c08ebdef2b3026bf2a26f512",
+        "samples_per_problem": 16,
+        "status": "available"
+      },
+      "gpqa": {
+        "reason": "no authorized GPQA Diamond dataset credential or local cache",
+        "status": "gated_missing",
+        "substitution": null
+      },
+      "gsm8k": {
+        "dataset_sha256": "cc1da85477f6ba75314872a293e74f272051caae0c564f9fed8ebe267aa3edf2",
+        "expected_count": 1319,
+        "historical_id_order_sha256": "de416b41049f61d1ae3e2b291be6d06e59128db8798fdfcddca8d522704cc9a2",
+        "samples_per_problem": 2,
+        "status": "available"
+      },
+      "ifeval": {
+        "dataset_sha256": "2c1ce8c1215b3c4b95bd2232f0651f4dcd8bd4d5162ee8336e5c0c6abfb777d7",
+        "expected_count": 541,
+        "historical_id_order_sha256": "b1584bac2edd73df086cd5a6ed4ad54eaf565f8cbc556058818dcfaf186a3351",
+        "samples_per_problem": 2,
+        "status": "available"
+      },
+      "math500": {
+        "dataset_sha256": "0157c59d3adae68f33de76be2f023e0bcca15ef43ae000b97c63b9860ed9c776",
+        "expected_count": 500,
+        "historical_id_order_sha256": "a6e6d41a968b7a3ff9b3c87f3165fd46c8e3493347a1bb1d7fb97ccc6d155565",
+        "samples_per_problem": 4,
+        "status": "available"
+      },
+      "minerva": {
+        "dataset_sha256": "48a7349c493fcd15503b8547322e5110dcd3c580bd3468ee1b4732bbcad71ad2",
+        "expected_count": 272,
+        "historical_id_order_sha256": "2096c706a4dd3c7f5f8692095722e331b53545efcd0bb545b6174ef9f77cbb1f",
+        "samples_per_problem": 4,
+        "status": "available"
+      },
+      "mmlupro1k": {
+        "fixed_reference_subset": "the 1,000 historical p10c IDs are reconstructed in their original order",
+        "formal_scoring_permitted": false,
+        "interpretation": "no MMLU-Pro score is reported; the public reconstruction must not be used as a substitute for the unavailable private wrapper",
+        "private_weightenv_wrapper_available": false,
+        "private_weightenv_wrapper_byte_identity_resolved": false,
+        "public_reconstruction_available_but_not_scored": "a pinned public MMLU-Pro prompt/extractor reconstruction exists only for provenance tests and is not used as the formal Experiment 8 result",
+        "reason": "the private weightenv prompt/evaluator wrapper used by the reference experiment is absent, so byte-identical evaluator parity cannot be established",
+        "status": "missing_private_weightenv_wrapper",
+        "substitute_dataset_or_checker_used": false,
+        "substitution": null
+      },
+      "olympiad": {
+        "dataset_sha256": "2c9a75f7f8939b922fba967d16e5726b1bd8b18a2ae4883824985a1407ee0c68",
+        "expected_count": 674,
+        "historical_id_order_sha256": "5cea84e322c324f7401c9f63440944cb43a23bcb4dbdc78b98e75e95d26e4a02",
+        "samples_per_problem": 4,
+        "status": "available"
+      }
+    },
+    "commitment_sha256": "e9500199ea639db2db5952b2b49551750eaa8b4d0e9c12a4ace62ffbf60445c7",
+    "context_policy": {
+      "effective_max_new_tokens": "min(requested_max_new_tokens, model_context_tokens - rendered_prompt_tokens)",
+      "model_context_tokens": 32768,
+      "rope_scaling_or_context_extension": false
+    },
+    "data_manifest_sha256": "dd42cf6df2cbf846db9992beafa480f6bf069481c5b8c9bc0fd3067100d68c99",
+    "data_protocol": "experiment8_model_substitution_qwen25_05b_gguf_q8_0_v1",
+    "formal_outputs_observed_when_built": false,
+    "prompt_identities": {
+      "ifeval": {
+        "composition": "verbatim official per-item prompt",
+        "per_item_prompts_bound_by_dataset_sha256": "2c1ce8c1215b3c4b95bd2232f0651f4dcd8bd4d5162ee8336e5c0c6abfb777d7"
+      },
+      "math": {
+        "composition": "problem + '\\n' + instruction",
+        "instruction": "Please reason step by step, and put your final answer within \\boxed{}.",
+        "instruction_utf8_sha256": "1ac42a4db949361d680bccf674bfe78603b409d1c10f77fce293f14b9e14cc1e"
+      },
+      "mmlupro1k": {
+        "reason": "the private weightenv prompt/evaluator wrapper used by the reference experiment is absent, so byte-identical evaluator parity cannot be established",
+        "status": "not_rendered_or_scored"
+      },
+      "official_chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+    },
+    "protocol_id": "exp8_qwen25_q8_formal_commitment_v1",
+    "run_seed": 20261130,
+    "sampling": {
+      "presence_penalty": 1.5,
+      "requested_max_new_tokens": 32768,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "schema_version": 1,
+    "scorers": {
+      "gpqa": null,
+      "ifeval": "official strict and loose prompt/instruction checkers",
+      "math": {
+        "extraction": "last boxed/fbox answer after optional final </think>",
+        "math_verify_required": "0.9.0"
+      },
+      "mmlupro1k": null,
+      "runtime_distribution_versions": {
+        "antlr4-python3-runtime": "4.13.2",
+        "latex2sympy2-extended": "1.11.0",
+        "lm-eval": "0.4.9",
+        "math-verify": "0.9.0"
+      },
+      "source_code_sha256": {
+        "formal_data_prompt_and_scorers": "2e3539aeeb28a5430c03cc9d572bc33ea2c9e1474a916ecd59974c609fe125d4",
+        "formal_runner_and_statistics": "bfdac4e544b182edc9f11a0993850270b68c38ec15b775df83b0bd464d03b10e",
+        "native_generation_adapter": "359411d81839f92e1d2a187b4fffd51c080d949b6693a244f3b5ab8fe1316184",
+        "official_ifeval_wrapper": "696f9bbd1068717cc60c4dae526bf6f14a1a6c907dea958c33a8aa5c15365b18"
+      }
+    },
+    "seed_protocol": {
+      "exact_random_stream_reproduction": false,
+      "implementation": "one llama.cpp generation per coordinate, seeded by the low 31 bits of SHA-256('exp8-repro-v1\\0' + run_seed + benchmark + item_id + sample_index)",
+      "pairing": "the source and edited arm use the identical coordinate seed",
+      "protocol_id": "sha256_coordinate_seed_v1",
+      "reason": "the pinned llama.cpp API does not reproduce vLLM's batched n-sample seed scheduling",
+      "reference": "vLLM SamplingParams(seed=0, n=samples_per_problem) over each evaluation batch or shard; the reference does not record per-output seeds"
+    },
+    "statistics": {
+      "base_seed": 20261129,
+      "benchmark_seed_derivation": "base_seed + int.from_bytes(SHA256(benchmark UTF-8)[:4], 'big')",
+      "bootstrap_resamples": 10000,
+      "confidence": 0.95,
+      "paired_tests": [
+        "item-cluster bootstrap confidence interval",
+        "Monte Carlo item sign-flip test",
+        "exact sample-level McNemar test (descriptive)"
+      ]
+    }
+  },
+  "protocol_commitment_sha256": "e9500199ea639db2db5952b2b49551750eaa8b4d0e9c12a4ace62ffbf60445c7",
+  "run_seed": 20261130,
+  "runtime": {
+    "implementation_sha256": "bfdac4e544b182edc9f11a0993850270b68c38ec15b775df83b0bd464d03b10e",
+    "llama_cpp_python": "0.3.38",
+    "math_verify": "0.9.0",
+    "native_batch_threads": 16,
+    "native_decode_threads": 8,
+    "numpy": "2.5.2",
+    "python": "3.13.15"
+  },
+  "sampling": {
+    "presence_penalty": 1.5,
+    "requested_max_new_tokens": 32768,
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "schema_version": 1,
+  "seed_protocol": {
+    "exact_random_stream_reproduction": false,
+    "implementation": "one llama.cpp generation per coordinate, seeded by the low 31 bits of SHA-256('exp8-repro-v1\\0' + run_seed + benchmark + item_id + sample_index)",
+    "pairing": "the source and edited arm use the identical coordinate seed",
+    "preregistered_before_first_formal_generation": true,
+    "protocol_id": "sha256_coordinate_seed_v1",
+    "reason": "the pinned llama.cpp API does not reproduce vLLM's batched n-sample seed scheduling",
+    "reference": "vLLM SamplingParams(seed=0, n=samples_per_problem) over each evaluation batch or shard; the reference does not record per-output seeds"
+  },
+  "session_implementation": "wsp_quant.exp8_repro.forward.LlamaCppQ8GenerationSession",
+  "source_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+  "title": "A model-substitution reproduction of Experiment 8 using Qwen2.5-0.5B-Instruct-GGUF Q8_0.",
+  "unavoidable_formal_deviations": [
+    "Formal sampling uses explicit per-coordinate paired llama.cpp seeds; the original used vLLM SamplingParams(seed=0, n=...) and did not publish its per-output random-stream scheduling.",
+    "MMLU-Pro is an explicit missing result with no substitute because byte identity with the unavailable private weightenv wrapper cannot be established."
+  ]
+}

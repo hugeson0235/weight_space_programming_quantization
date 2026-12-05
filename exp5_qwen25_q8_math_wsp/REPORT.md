@@ -147,26 +147,71 @@ Putting Experiment 5 alongside Experiments 1–4 reveals a coherent boundary of 
 
 ---
 
-## 6. Reproducibility & Resuming Formal Evaluation
+## 6. Reproducibility: Bundled Code, Model Download/Reconstruction, & Individual Generations
 
-To regenerate the summary figures in this directory:
+All weight-editing code, benchmark evaluation code, sealed bit-exact native overlay, unit tests, and **43,153 individual per-question generation records** are bundled directly in `exp5_qwen25_q8_math_wsp/`:
+
+- **Weight-editing & benchmark evaluation codebase:** `src/wsp_quant/` (`formats/{gguf,ggml_native,awq_native,gptq_native,safetensors_native_store}.py`, `structured_edits.py`, `math_v2_*.py`, `exp8_repro/`, `ifeval_official.py`, `inference.py`, `stats.py`), `native/ggml_wsp_bridge.cpp`, `configs/`, `scripts/`, `pyproject.toml`, and `tests/`.
+- **Bit-exact model acquisition & reconstruction:** `scripts/download_and_reconstruct_gguf.py` + `recovery/reconstruct_edited_gguf.py` + `recovery/native-6bd5f2e3950fe4b9d556b8b6cad063987b4ffefb8d74806eb012124a26785f95.bin` (833 KB).
+- **Individual per-question generation logs (`results/generations/`):**
+  - `stage_a_v3/baselines/*.json`: 11 quantization formats × 2,048 items = **22,528** individual GSM8K/IFEval generations + `checkpoint-report.json`.
+  - `stage_b_astra_math_v1/*.jsonl`: `bf16 r0`, `gguf_q8_0 r0`, `gguf_q8_0 r10` × GSM8K (2,638) & MATH-500 (2,000) = **13,914** individual generations + `wsp-math-q8-final.json`.
+  - `stage_c_exp8_p10c_v6/`: `formal_math500_source.jsonl` (2,000), `formal_math500_edited.jsonl` (2,000), `formal_gsm8k_source_partial.jsonl` (663), `session_work/gen_{1,4..12}_*.jsonl` (including all 1,024 locked held-out paired generations), `session_forward_results/fwd_{4..12}.json`, `formal_math500_summary.json`, `suite_manifest.json`, and `frozen_manifest.json`.
+
+### 6.1 Offline Verification & Figure Regeneration (CPU Only — No GPU / Token Needed)
 
 ```bash
-source .venv/bin/activate
+# 1. Run 69 pure-CPU native weight-editing & statistical evaluation unit tests
+(cd exp5_qwen25_q8_math_wsp && PYTHONPATH=src pytest -q \
+  tests/test_formats.py tests/test_ggml_native.py tests/test_awq_native.py \
+  tests/test_gptq_native.py tests/test_stats.py tests/test_math_v2_stats.py \
+  tests/test_exp8_gguf_logical.py)
+
+# 2. Independently recompute & verify all 43,153 individual generation records
+python exp5_qwen25_q8_math_wsp/scripts/verify_individual_generations.py
+
+# 3. Regenerate all 3 publication figures
 python exp5_qwen25_q8_math_wsp/plot_exp5.py
 ```
 
-To restore and resume the interrupted formal evaluation (`GSM8K` record `664/2,638` onward) from the private Hugging Face dataset `hugeson0235/exp8-p10c-qwen25-q8-backup-20261201` on a CUDA GPU host (authenticate via `HF_TOKEN` in your local environment; never commit credentials):
+### 6.2 Downloading Original GGUF & Reconstructing Bit-Exact Modified GGUF (Public, No HF Token)
 
 ```bash
-# 1. Verify & reconstruct main portable archive (expected SHA-256: 7773b8c6...ca65822c)
-sha256sum -c SHA256SUMS.b64
-for part in backup.part-*.b64; do base64 --decode "$part"; done \
+# One-command download + SHA-256 verification + bit-exact native Q8_0 reconstruction + byte-diff audit:
+python exp5_qwen25_q8_math_wsp/scripts/download_and_reconstruct_gguf.py \
+  --out-dir exp5_qwen25_q8_math_wsp/models --verify-diff
+
+# Equivalent manual commands:
+mkdir -p exp5_qwen25_q8_math_wsp/models
+curl -fL "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q8_0.gguf" \
+  -o exp5_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.gguf
+python exp5_qwen25_q8_math_wsp/recovery/reconstruct_edited_gguf.py \
+  --source exp5_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.gguf \
+  --output exp5_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.edited.gguf
+```
+
+- Verified original GGUF SHA-256: `ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e` (`675,710,816` bytes)
+- Verified modified GGUF SHA-256: `fe15156d0255cb221eb62df1da8e39df1f22940499060ddc18dc9352ba3dd06d` (`675,710,816` bytes; exact `56,366` native bytes changed in `blk.21.attn_output.weight`)
+
+### 6.3 Live GPU Benchmark Re-Evaluation & Resuming Private Backup (Requires CUDA GPU)
+
+```bash
+# Install optional GPU inference & math-grading dependencies:
+pip install -e "exp5_qwen25_q8_math_wsp[models]" llama-cpp-python
+
+# Run native editability gates, Stage B formal runner, or Stage C exp8_math/p10c formal runner:
+python exp5_qwen25_q8_math_wsp/scripts/run_wsp_math_native_gate.py
+python exp5_qwen25_q8_math_wsp/scripts/run_wsp_math_astra_v1.py --help
+python exp5_qwen25_q8_math_wsp/scripts/run_exp8_p10c_qwen25_q8.py --help
+```
+
+To restore the full raw backup archive from the private Hugging Face dataset `hugeson0235/exp8-p10c-qwen25-q8-backup-20261201` (authenticate via `HF_TOKEN` in your local environment; never commit credentials):
+
+```bash
+huggingface-cli download --repo-type dataset hugeson0235/exp8-p10c-qwen25-q8-backup-20261201 --local-dir ./hf_backup
+sha256sum -c hf_backup/SHA256SUMS.b64
+for part in hf_backup/backup.part-*.b64; do base64 --decode "$part"; done \
   > exp8-p10c-qwen25-q8-v6-portable-20261201T1715KST.tar.zst
 tar --use-compress-program=unzstd -xf exp8-p10c-qwen25-q8-v6-portable-20261201T1715KST.tar.zst
-
-# 2. Restore official source GGUF (ca59ca7f...) and frozen edited GGUF (fe15156d...)
-#    (either from models/ or via exp8-qwen25-q8-recovery/reconstruct_edited_gguf.py)
-# 3. Resume atomic per-item formal evaluation
 python scripts/run_exp8_p10c_qwen25_q8.py formal
 ```

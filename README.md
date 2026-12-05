@@ -120,9 +120,9 @@ All 6 notebooks run end-to-end on **Google Colab Free Tier (CPU only — no GPU 
 | [`notebooks/exp2_mnist_ddpm_ptq_colab.ipynb`](notebooks/exp2_mnist_ddpm_ptq_colab.ipynb) | Exp 2: 11 Blind MNIST DDPMs (`int4` & ternary `int2`) | ~2.3 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp2_mnist_ddpm_ptq_colab.ipynb) |
 | [`notebooks/exp3_ppo_which_game_ptq_colab.ipynb`](notebooks/exp3_ppo_which_game_ptq_colab.ipynb) | Exp 3: 4 Blind PPO Policies (`int4`, 200 eps) | ~1.4 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp3_ppo_which_game_ptq_colab.ipynb) |
 | [`notebooks/exp4_minatar_ptq_colab.ipynb`](notebooks/exp4_minatar_ptq_colab.ipynb) | Exp 4: 3 MinAtar Policies (`pytest` + live `MinAtar 1.0.15`) | ~1.1 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp4_minatar_ptq_colab.ipynb) |
-| [`notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb`](notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb) | Exp 5: `Qwen2.5-0.5B Q8_0` 3-Stage Audit & Figures | ~6 s | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb) |
+| [`notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb`](notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb) | Exp 5: `Qwen2.5-0.5B Q8_0` 69 Unit Tests, 43,153 Gens, GGUF Reconstruct & Figures | ~30 s | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb) |
 
-- **KAIST AIC.30300 Course Project Submission Zip (21 MB):** [`20210557_SeunghoJang_project.zip`](20210557_SeunghoJang_project.zip)
+- **KAIST AIC.30300 Course Project Submission Zip (~38 MB):** [`20210557_SeunghoJang_project.zip`](20210557_SeunghoJang_project.zip)
 
 ---
 
@@ -150,8 +150,18 @@ python exp3_ppo_which_game_ptq/analyze_and_plot.py # score all 12 runs + figures
 # --- Experiment 4 (MinAtar Policies, int8/int6/int4 Exp8-style session) ---
 (cd exp4_minatar_write_from_scratch_ptq && pytest) # run unit tests (see exp4 REPORT.md)
 
-# --- Experiment 5 (Qwen2.5-0.5B-Instruct Native GGUF Q8_0 Math WSP) ---
-python exp5_qwen25_q8_math_wsp/plot_exp5.py        # regenerate summary figures from verified JSON
+# --- Experiment 5 (Qwen2.5-0.5B-Instruct Native GGUF Q8_0, AWQ, GPTQ) ---
+# Run 69 pure-CPU native weight-editing & statistical evaluation unit tests:
+(cd exp5_qwen25_q8_math_wsp && PYTHONPATH=src pytest -q \
+  tests/test_formats.py tests/test_ggml_native.py tests/test_awq_native.py \
+  tests/test_gptq_native.py tests/test_stats.py tests/test_math_v2_stats.py \
+  tests/test_exp8_gguf_logical.py)
+# Verify all 43,153 bundled individual per-question generations & regenerate figures:
+python exp5_qwen25_q8_math_wsp/scripts/verify_individual_generations.py
+python exp5_qwen25_q8_math_wsp/plot_exp5.py
+# Download official original GGUF (ca59ca7f...) & bit-exact reconstruct modified GGUF (fe15156d...):
+python exp5_qwen25_q8_math_wsp/scripts/download_and_reconstruct_gguf.py \
+  --out-dir exp5_qwen25_q8_math_wsp/models --verify-diff
 ```
 
 To run new LLM inference or access private HF backups, store credentials in a gitignored `.env` at the repository root (`LETSUR_API_KEY`, `OPENAI_API_KEY`, and/or `HF_TOKEN`).

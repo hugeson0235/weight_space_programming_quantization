@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "title": "Frozen native-Q8_0 artifact reconstruction manifest",
+  "method": "Copy the exact source GGUF and replace one sealed native tensor byte region; no decoding, dequantization, or requantization",
+  "source": {
+    "repository": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "filename": "qwen2.5-0.5b-instruct-q8_0.gguf",
+    "bytes": 675710816,
+    "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e"
+  },
+  "overlay": {
+    "filename": "native-6bd5f2e3950fe4b9d556b8b6cad063987b4ffefb8d74806eb012124a26785f95.bin",
+    "byte_offset": 531197792,
+    "bytes": 852992,
+    "sha256": "6bd5f2e3950fe4b9d556b8b6cad063987b4ffefb8d74806eb012124a26785f95",
+    "logical_tensor": "model.layers.21.self_attn.o_proj.weight",
+    "gguf_tensor": "blk.21.attn_output.weight",
+    "logical_shape": [896, 896],
+    "storage_type": "Q8_0"
+  },
+  "output": {
+    "filename": "qwen2.5-0.5b-instruct-q8_0.edited.gguf",
+    "bytes": 675710816,
+    "sha256": "fe15156d0255cb221eb62df1da8e39df1f22940499060ddc18dc9352ba3dd06d"
+  },
+  "verification": {
+    "overlay_equals_frozen_region": true,
+    "source_and_frozen_equal_outside_overlay": true,
+    "streaming_source_plus_overlay_hash_equals_output_sha256": true,
+    "changed_native_bytes_inside_overlay": 56366,
+    "verification_context": "Verified directly against the live immutable source and frozen edited artifact before this supplement was packaged"
+  }
+}

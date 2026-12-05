@@ -1,0 +1,69 @@
+schema_version: 1
+models:
+  bf16:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct
+    revision: 7ae557604adf67be50417f59c2c2f167def9a775
+    backend: transformers
+    expected_primary_bytes: 988097824
+  gguf_q2_k:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+    revision: 9217f5db79a29953eb74d5343926648285ec7e67
+    filename: qwen2.5-0.5b-instruct-q2_k.gguf
+    backend: llama_cpp
+    expected_primary_bytes: 415182688
+  gguf_q3_k_m:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+    revision: 9217f5db79a29953eb74d5343926648285ec7e67
+    filename: qwen2.5-0.5b-instruct-q3_k_m.gguf
+    backend: llama_cpp
+    expected_primary_bytes: 432041824
+  gguf_q4_k_m:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+    revision: 9217f5db79a29953eb74d5343926648285ec7e67
+    filename: qwen2.5-0.5b-instruct-q4_k_m.gguf
+    backend: llama_cpp
+    expected_primary_bytes: 491400032
+  gguf_q5_k_m:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+    revision: 9217f5db79a29953eb74d5343926648285ec7e67
+    filename: qwen2.5-0.5b-instruct-q5_k_m.gguf
+    backend: llama_cpp
+    expected_primary_bytes: 522186592
+  gguf_q6_k:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+    revision: 9217f5db79a29953eb74d5343926648285ec7e67
+    filename: qwen2.5-0.5b-instruct-q6_k.gguf
+    backend: llama_cpp
+    expected_primary_bytes: 650379104
+  gguf_q8_0:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+    revision: 9217f5db79a29953eb74d5343926648285ec7e67
+    filename: qwen2.5-0.5b-instruct-q8_0.gguf
+    backend: llama_cpp
+    expected_primary_bytes: 675710816
+  gguf_fp16:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+    revision: 9217f5db79a29953eb74d5343926648285ec7e67
+    filename: qwen2.5-0.5b-instruct-fp16.gguf
+    backend: llama_cpp
+    expected_primary_bytes: 1266425696
+    control_only: true
+  awq_int4:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-AWQ
+    revision: db09cd27ead7fee40cdee309693cf83601b9c899
+    backend: transformers_awq
+    expected_primary_bytes: 730652248
+    quantization: {bits: 4, group_size: 128, zero_point: true, version: GEMM}
+  gptq_int4:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int4
+    revision: c34a4a91629f09f73a285f32dbd26106b033c654
+    backend: transformers_gptq
+    expected_primary_bytes: 459383592
+    quantization: {bits: 4, group_size: 128, sym: true, desc_act: false}
+  gptq_int8:
+    repo_id: Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int8
+    revision: c68601e5424e69cdaa6e073673e3c94db27b4397
+    backend: transformers_gptq
+    expected_primary_bytes: 639695016
+    quantization: {bits: 8, group_size: 128, sym: true, desc_act: false}
+

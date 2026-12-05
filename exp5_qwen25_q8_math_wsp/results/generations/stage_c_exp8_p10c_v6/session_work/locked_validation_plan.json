@@ -1,0 +1,15 @@
+{
+  "candidate": "layer21_head9_digit_component_x2",
+  "alpha": -1.0,
+  "validation_splits": [
+    "validation_a",
+    "validation_b",
+    "validation_c",
+    "validation_d"
+  ],
+  "total_unique_problem_pairs": 1024,
+  "criterion": "Pooled paired accuracy gain > 2 standard errors; no statistically clear source-specific harm. Otherwise revert.",
+  "hashes": {
+    "model.layers.21.self_attn.o_proj.weight.npy": "b924b6d9f7fa3c0b0f731d9535339608abf39e077942421b38f87bc6a8666501"
+  }
+}

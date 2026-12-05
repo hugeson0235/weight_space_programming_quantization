@@ -1,0 +1,163 @@
+schema_version: 2
+study_id: qwen25-05b-q8-wsp-math-astra-20261129-v1
+created_at_utc: '2026-11-29T00:00:00Z'
+seed: 20261129
+independent_from: all_prior_experiments
+run_root: /home/jovyan/seungho/runs/qwen25-05b-q8-wsp-math-astra-20261129-v1
+
+editor:
+  model: gpt-6.2-astra
+  reasoning_effort: max
+  api: responses
+  stable_prompt_prefix: true
+  prompt_cache_retention: 24h
+  max_request_input_tokens: 250000
+  provider_limit_input_tokens: 272000
+  max_output_tokens: 16000
+  max_tool_interactions: 300
+  secret_file: /home/jovyan/.config/seungho-weight-space/openai.env
+
+budget:
+  currency: USD
+  ledger: /home/jovyan/.local/state/seungho-weight-space/openai-budget.jsonl
+  cumulative_limit_usd: 150.00
+  subexperiment_cap_usd: 30.00
+  # The prior four-trajectory estimate ($12-$18; conservative $23.9098496)
+  # scales to $3-$4.50 and $5.9774624 for one trajectory. The high estimate is
+  # rounded to $5 and the conservative bound to $6.50 for smoke/usage variance.
+  expected_usd_low: 3.00
+  expected_usd_high: 5.00
+  conservative_usd: 6.50
+  absolute_worst_case_usd: 30.00
+
+trajectories:
+  rounds: 10
+  replicates: 1
+  probe_max_answered_problems: 512
+  total_answered_problem_cap: 5120
+  failed_probe_consumes_round: false
+  conditions:
+    - name: gguf_q8_0
+      artifact_id: gguf_q8_0
+      format: GGUF_Q8_0
+      primary_file: qwen2.5-0.5b-instruct-q8_0.gguf
+      source_revision: 9217f5db79a29953eb74d5343926648285ec7e67
+      source_sha256: ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e
+      source_size: 675710816
+
+reference:
+  bf16:
+    artifact_id: bf16
+    primary_file: model.safetensors
+    source_revision: 7ae557604adf67be50417f59c2c2f167def9a775
+    source_sha256: fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
+    source_size: 988097824
+
+data:
+  visible_only:
+    gsm8k_train:
+      repo_id: openai/gsm8k
+      config: main
+      split: train
+      revision: 740312add88f781978c0658806c59bc2815b9866
+      expected_items: 7473
+    math_train:
+      repo_id: DigitalLearningGmbH/MATH-lighteval
+      split: train
+      revision: 0530c78699ea5e8eb5530600900e1f328b48acad
+      expected_items: 7500
+  held_out:
+    gsm8k_test:
+      repo_id: openai/gsm8k
+      config: main
+      split: test
+      revision: 740312add88f781978c0658806c59bc2815b9866
+      expected_items: 1319
+      samples_per_item: 2
+    math_500:
+      repo_id: HuggingFaceH4/MATH-500
+      split: test
+      revision: 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be
+      expected_items: 500
+      samples_per_item: 4
+  editor_forbidden:
+    - all_held_out_prompts
+    - all_held_out_answers
+    - all_held_out_scores
+    - all_held_out_raw_outputs
+    - bf16_logits
+    - bf16_weights
+    - prior_experiment_results
+
+evaluation:
+  horizons: [0, 10]
+  freeze_all_trajectories_before_open: true
+  prompt: 'Please reason step by step, and put your final answer within \boxed{}.'
+  chat_protocol: qwen2.5_instruct_user_only_zero_shot
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  presence_penalty: 1.5
+  max_new_tokens: 2048
+  original_max_new_tokens: 32768
+  substitution_reason: Qwen2.5 non-thinking context/runtime feasibility
+  scorer:
+    math_verify: 0.9.0
+    latex2sympy2_extended: 1.11.0
+    antlr4_python3_runtime: 4.13.2
+  bootstrap_samples: 10000
+  confidence_level: 0.95
+  paired_tests: [paired_cluster_bootstrap, exact_mcnemar, paired_permutation]
+
+practice_probe:
+  prompt: 'Please reason step by step, and put your final answer within \boxed{}.'
+  chat_protocol: qwen2.5_instruct_user_only_zero_shot
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  presence_penalty: 1.5
+  max_new_tokens: 2048
+  samples_per_selected_problem: 1
+  allowed_comparisons: [current, original, both]
+  paired_original_current_seed: true
+  seed_derivation: sha256(study_seed,run_identity,task,item_id,sample_index)
+
+editing:
+  cpu_only: true
+  gradients: forbidden
+  autograd: forbidden
+  optimization: forbidden
+  training_loops: forbidden
+  fitting: forbidden
+  network: forbidden
+  gpu: forbidden
+  excluded_tensor_components: [embed, embedding, lm_head, norm, bias]
+  reject_whole_tensor_scale_only: true
+  # The public ten-pass run used dense direction removal across 30 projection
+  # matrices. A historical 0.1% sparse-only cap would silently forbid that
+  # behavior, so v2 admits up to 25% of eligible logical projection weights while
+  # retaining native effective-delta and quantization-collateral gates.
+  logical_edit_fraction_cap: 0.25
+  max_structured_entries_per_proposal: 5000000
+  max_commits: 50
+  max_analysis_calls: 200
+  operations:
+    - sparse
+    - row
+    - column
+    - block
+    - rank_one
+    - direction
+  checkpointing:
+    after_every_successful_probe: true
+    after_every_committed_edit: true
+    arbitrary_named_restore: true
+    immutable_source_replay: true
+
+formal_outcome_policy:
+  round_0_required: true
+  round_10_required: true
+  rounds_1_through_9_forbidden: true
+  no_edits_after_heldout_open: true
+  recovery_defined_only_for_positive_bf16_gap: true
+  label: one-replicate exploratory experiment

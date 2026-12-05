@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wsp-quant"
+version = "0.1.0"
+description = "Budgeted, leakage-resistant weight-space programming experiments on quantized Qwen2.5"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Seungho Jang"}]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "PyYAML>=6.0",
+  "openai>=2.8",
+]
+
+[project.optional-dependencies]
+models = [
+  "torch>=2.5",
+  "transformers>=4.48,<5",
+  "datasets>=3.2",
+  "huggingface-hub>=0.27",
+  "safetensors>=0.5",
+  "gguf>=0.17",
+  "accelerate>=1.2",
+  "lm-eval[ifeval]==0.4.9",
+  "math-verify==0.9.0",
+  "latex2sympy2_extended==1.11.0",
+  "antlr4-python3-runtime==4.13.2",
+]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6",
+  "ruff>=0.9",
+]
+
+[project.scripts]
+wspq = "wsp_quant.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

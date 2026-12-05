@@ -1,0 +1,257 @@
+{
+  "benchmark_order": [
+    "math500",
+    "gsm8k",
+    "amc23",
+    "minerva",
+    "olympiad",
+    "mmlupro1k",
+    "gpqa",
+    "ifeval"
+  ],
+  "benchmarks": {
+    "amc23": {
+      "expected_count": 40,
+      "historical_id_order_sha256": "682284e1ec55deb948f114856c7f6624de4e1bb8c08ebdef2b3026bf2a26f512",
+      "kind": "math",
+      "path": "formal_locked/amc23.jsonl",
+      "raw_output_policy": "private_pending_license",
+      "samples_per_problem": 16,
+      "sha256": "8d01d4583430eed7968d7e343a5eb4a77053935b63c19816428f8e295c4e89d5",
+      "source": {
+        "declared_license": null,
+        "files": [
+          {
+            "filename": "test-00000-of-00001.parquet",
+            "sha256": "b696e87ba47be4e879a60fd4ef1d4aa522ba78c5ae013c6aff5cc9788a397c5e"
+          }
+        ],
+        "repo_id": "math-ai/amc23",
+        "repo_type": "dataset",
+        "revision": "80815d37005feb82cd7f8fbc6901d5d3eff43057"
+      },
+      "status": "ready"
+    },
+    "gpqa": {
+      "expected_count": 198,
+      "historical_id_order_sha256": "f3f1232cef686ccf703be3bfedeebd94ac3ec867bda2b39c2af8609011b82f1e",
+      "raw_output_policy": "private_only",
+      "samples_per_problem": 4,
+      "source": {
+        "access": "gated; no authorized local credential or cache",
+        "configuration": "gpqa_diamond",
+        "repo_id": "Idavidrein/gpqa",
+        "revision": null
+      },
+      "status": "gated_missing",
+      "substitution": null
+    },
+    "gsm8k": {
+      "expected_count": 1319,
+      "historical_id_order_sha256": "de416b41049f61d1ae3e2b291be6d06e59128db8798fdfcddca8d522704cc9a2",
+      "kind": "math",
+      "path": "formal_locked/gsm8k.jsonl",
+      "raw_output_policy": "public_permitted",
+      "samples_per_problem": 2,
+      "sha256": "cc1da85477f6ba75314872a293e74f272051caae0c564f9fed8ebe267aa3edf2",
+      "source": {
+        "declared_license": "MIT",
+        "files": [
+          {
+            "filename": "main/test-00000-of-00001.parquet",
+            "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+          }
+        ],
+        "repo_id": "openai/gsm8k",
+        "repo_type": "dataset",
+        "revision": "740312add88f781978c0658806c59bc2815b9866"
+      },
+      "status": "ready"
+    },
+    "ifeval": {
+      "expected_count": 541,
+      "historical_id_order_sha256": "b1584bac2edd73df086cd5a6ed4ad54eaf565f8cbc556058818dcfaf186a3351",
+      "kind": "ifeval",
+      "path": "formal_locked/ifeval.jsonl",
+      "raw_output_policy": "public_permitted",
+      "samples_per_problem": 2,
+      "sha256": "2c1ce8c1215b3c4b95bd2232f0651f4dcd8bd4d5162ee8336e5c0c6abfb777d7",
+      "source": {
+        "declared_license": "Apache-2.0",
+        "files": [
+          {
+            "filename": "ifeval_input_data.jsonl",
+            "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+          }
+        ],
+        "repo_id": "google/IFEval",
+        "repo_type": "dataset",
+        "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84"
+      },
+      "status": "ready"
+    },
+    "math500": {
+      "expected_count": 500,
+      "historical_id_order_sha256": "a6e6d41a968b7a3ff9b3c87f3165fd46c8e3493347a1bb1d7fb97ccc6d155565",
+      "kind": "math",
+      "path": "formal_locked/math500.jsonl",
+      "raw_output_policy": "private_pending_license",
+      "samples_per_problem": 4,
+      "sha256": "0157c59d3adae68f33de76be2f023e0bcca15ef43ae000b97c63b9860ed9c776",
+      "source": {
+        "declared_license": null,
+        "files": [
+          {
+            "filename": "test.jsonl",
+            "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+          }
+        ],
+        "repo_id": "HuggingFaceH4/MATH-500",
+        "repo_type": "dataset",
+        "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+      },
+      "status": "ready"
+    },
+    "minerva": {
+      "expected_count": 272,
+      "historical_id_order_sha256": "2096c706a4dd3c7f5f8692095722e331b53545efcd0bb545b6174ef9f77cbb1f",
+      "kind": "math",
+      "path": "formal_locked/minerva.jsonl",
+      "raw_output_policy": "private_pending_license",
+      "samples_per_problem": 4,
+      "sha256": "48a7349c493fcd15503b8547322e5110dcd3c580bd3468ee1b4732bbcad71ad2",
+      "source": {
+        "declared_license": null,
+        "files": [
+          {
+            "filename": "test.jsonl",
+            "sha256": "e04ec2bc1d8f80a0091b4b1989f1ffb366f3583f5bae381546a066d4ccc26e3d"
+          }
+        ],
+        "repo_id": "math-ai/minervamath",
+        "repo_type": "dataset",
+        "revision": "ee46ddc498933b1977577953250ca5c66be64f96"
+      },
+      "status": "ready"
+    },
+    "mmlupro1k": {
+      "expected_count": 1000,
+      "historical_id_order_sha256": "c686297a2847fce316f44b0b43af5e819285bfdaf33e2700bc1442635ea5e07b",
+      "kind": "mc",
+      "path": "formal_locked/mmlupro1k.jsonl",
+      "raw_output_policy": "public_permitted",
+      "samples_per_problem": 1,
+      "sha256": "d852b6020c33868cc9fad12d75bfa488b9e8a53d5e2d111353cecacbf94d4d51",
+      "source": {
+        "declared_license": "MIT",
+        "files": [
+          {
+            "filename": "data/test-00000-of-00001.parquet",
+            "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+          },
+          {
+            "filename": "data/validation-00000-of-00001.parquet",
+            "sha256": "139423c23722e480c807ac4a191409a710cfce4eba744c1d641cf88e730e2078"
+          }
+        ],
+        "repo_id": "TIGER-Lab/MMLU-Pro",
+        "repo_type": "dataset",
+        "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be"
+      },
+      "status": "ready"
+    },
+    "olympiad": {
+      "expected_count": 674,
+      "historical_id_order_sha256": "5cea84e322c324f7401c9f63440944cb43a23bcb4dbdc78b98e75e95d26e4a02",
+      "kind": "math",
+      "path": "formal_locked/olympiad.jsonl",
+      "raw_output_policy": "private_pending_license",
+      "samples_per_problem": 4,
+      "sha256": "2c9a75f7f8939b922fba967d16e5726b1bd8b18a2ae4883824985a1407ee0c68",
+      "source": {
+        "declared_license": null,
+        "files": [
+          {
+            "filename": "test.parquet",
+            "sha256": "0d6dd8ef573dab3510ada86d2e050e7efe30768b27f3b92609753947462a85b6"
+          }
+        ],
+        "repo_id": "math-ai/olympiadbench",
+        "repo_type": "dataset",
+        "revision": "4faaf1e6ec17d11a4218a9bf4c049ecaf954dd84"
+      },
+      "status": "ready"
+    }
+  },
+  "deviations": [
+    "The private weightenv MMLU-Pro wrapper is unavailable; the public official MMLU-Pro prompt and extractor are pinned, but byte identity with that omitted wrapper is unresolved.",
+    "GPQA is gated and remains a missing result; no substitute is used.",
+    "Original dataset revisions were not recorded; immutable revisions above were pinned before the new trajectory and validated against all historical IDs."
+  ],
+  "math_prompt_instruction": "Please reason step by step, and put your final answer within \\boxed{}.",
+  "model_context_tokens": 32768,
+  "protocol": "experiment8_model_substitution_qwen25_05b_gguf_q8_0_v1",
+  "raw_output_privacy": {
+    "private_reasons": {
+      "amc23": "source card has no machine-readable license",
+      "gpqa": "GPQA requests that question text not be published",
+      "math500": "source card has no machine-readable license",
+      "minerva": "source card has no machine-readable license",
+      "olympiad": "source card has no machine-readable license"
+    },
+    "public_benchmarks": [
+      "gsm8k",
+      "ifeval",
+      "mmlupro1k"
+    ]
+  },
+  "reference_id_source": {
+    "experiment": "exp8_math/runs/p10c",
+    "historical_scores_or_generations_copied": false,
+    "method": "interleave per_problem IDs from historical rows[i::k] shards"
+  },
+  "resources": {
+    "nltk_punkt_tab": {
+      "declared_license": null,
+      "files": [
+        {
+          "filename": "english/abbrev_types.txt",
+          "sha256": "92a3e070f43d9b4c5534758ca40ad7343b04e7e29bfe0c2eb658a39445a4f779"
+        },
+        {
+          "filename": "english/collocations.tab",
+          "sha256": "8e2da1225e4dd2cc9dba261ee231ccb134859e21b46006e7f472c5ee269af0cf"
+        },
+        {
+          "filename": "english/ortho_context.tab",
+          "sha256": "4bbcca25ed3d3f06c02402abf8419b9f033b8adc06e7b482eca4e45f81a5dc4c"
+        },
+        {
+          "filename": "english/sent_starters.txt",
+          "sha256": "f3f8535483e1dba487241b764945168123bca3209a9645e59acd1225dc76edac"
+        }
+      ],
+      "path": "resources/nltk/tokenizers/punkt_tab",
+      "provenance_note": "content-addressed Hugging Face mirror used because the execution environment blocks the canonical nltk_data GitHub endpoint",
+      "repo_id": "RedHatAI/nltk-punkt-tab",
+      "repo_type": "model",
+      "revision": "c677a47506d03f8873bd35d77333dd18915beb7f",
+      "scope": "English model files required by the official IFEval checker"
+    }
+  },
+  "sampling": {
+    "presence_penalty": 1.5,
+    "requested_max_new_tokens": 32768,
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "schema_version": 1,
+  "scorers": {
+    "antlr4_python3_runtime": "4.13.2",
+    "latex2sympy2_extended": "1.11.0",
+    "lm_eval_official_ifeval": "0.4.9",
+    "math_verify": "0.9.0",
+    "multiple_choice": "public official MMLU-Pro five-shot CoT prompt and three-stage answer extractor; omitted private weightenv wrapper byte identity unresolved"
+  }
+}
