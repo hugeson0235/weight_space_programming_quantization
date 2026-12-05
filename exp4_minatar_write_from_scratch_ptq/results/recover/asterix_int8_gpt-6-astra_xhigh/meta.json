@@ -1,0 +1,58 @@
+{
+ "game": "asterix",
+ "bits": 8,
+ "fp_final": {
+  "game": "asterix",
+  "episodes": 1000,
+  "mean": 54.82,
+  "se": 1.0784751776043382,
+  "max": 210.0,
+  "mean_length": 868.134,
+  "seconds": 4.675010919570923
+ },
+ "quant_final": {
+  "game": "asterix",
+  "episodes": 1000,
+  "mean": 48.151,
+  "se": 1.028595259179823,
+  "max": 214.0,
+  "mean_length": 801.742,
+  "seconds": 4.389639854431152
+ },
+ "fp_round_eval": {
+  "game": "asterix",
+  "episodes": 100,
+  "mean": 56.32,
+  "se": 3.4809693297625417,
+  "max": 174.0,
+  "mean_length": 880.25,
+  "seconds": 0.5648508071899414
+ },
+ "quant_round_eval": {
+  "game": "asterix",
+  "episodes": 100,
+  "mean": 48.1,
+  "se": 3.7233497463081995,
+  "max": 175.0,
+  "mean_length": 785.55,
+  "seconds": 0.5510122776031494
+ },
+ "round_spec": {
+  "game": "asterix",
+  "episodes": 100,
+  "seed": 12345,
+  "sticky_action_prob": 0.1,
+  "max_steps": 10000,
+  "workers": 6
+ },
+ "final_spec": {
+  "game": "asterix",
+  "episodes": 1000,
+  "seed": 0,
+  "sticky_action_prob": 0.1,
+  "max_steps": 10000,
+  "workers": 6
+ },
+ "target_final": 49.338,
+ "target_round": 50.688
+}

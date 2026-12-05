@@ -1,0 +1,123 @@
+{
+ "game": "asterix",
+ "grid": {
+  "bits": 4,
+  "qmax": 7,
+  "scale": {
+   "W1": 3.4285714285714284,
+   "b1": 1.1428571428571428,
+   "W2": 3.4285714285714284,
+   "b2": 3.085714340209961,
+   "W3": 11.428571428571429,
+   "b3": 142.85714285714286
+  }
+ },
+ "fp_final": {
+  "game": "asterix",
+  "episodes": 1000,
+  "mean": 54.82,
+  "se": 1.0784751776043382,
+  "max": 210.0,
+  "mean_length": 868.134,
+  "seconds": 1.7566020488739014,
+  "action_freq": [
+   0.6890618268608303,
+   0.0,
+   0.15607037623224065,
+   0.0,
+   0.15486779690692912,
+   0.0
+  ]
+ },
+ "quant_final": {
+  "game": "asterix",
+  "episodes": 1000,
+  "mean": 0.336,
+  "se": 0.02153061930292688,
+  "max": 5.0,
+  "mean_length": 69.244,
+  "seconds": 0.29949116706848145,
+  "action_freq": [
+   0.03801051354630004,
+   0.0,
+   0.18173415747212754,
+   0.0,
+   0.7802553289815725,
+   0.0
+  ]
+ },
+ "target": 49.338,
+ "fp_stop": {
+  "game": "asterix",
+  "episodes": 3000,
+  "mean": 53.702666666666666,
+  "se": 0.6130220375522346,
+  "max": 254.0,
+  "mean_length": 861.4643333333333,
+  "seconds": 4.554425239562988,
+  "action_freq": [
+   0.6904967626827654,
+   0.0,
+   0.1554728711925779,
+   0.0,
+   0.15403036612465673,
+   0.0
+  ]
+ },
+ "quant_stop": {
+  "game": "asterix",
+  "episodes": 3000,
+  "mean": 0.32266666666666666,
+  "se": 0.01176659123996076,
+  "max": 5.0,
+  "mean_length": 69.423,
+  "seconds": 0.5569798946380615,
+  "action_freq": [
+   0.0364624596075268,
+   0.0,
+   0.18304692489040617,
+   0.0,
+   0.780490615502067,
+   0.0
+  ]
+ },
+ "target_stop": 48.3324,
+ "config": {
+  "game": "asterix",
+  "run_name": "asterix_int4_p50_gpt-6-astra_max",
+  "passes": 50,
+  "python_runs": 300,
+  "run_timeout_s": 900,
+  "max_turns": 400,
+  "handoff_every_turns": 40,
+  "checkpoint_every": 5,
+  "target_fraction": 0.9,
+  "final_spec": {
+   "game": "asterix",
+   "episodes": 1000,
+   "seed": 0,
+   "sticky_action_prob": 0.1,
+   "max_steps": 10000,
+   "workers": 17
+  },
+  "stop_spec": {
+   "game": "asterix",
+   "episodes": 3000,
+   "seed": 101,
+   "sticky_action_prob": 0.1,
+   "max_steps": 10000,
+   "workers": 17
+  },
+  "sticky": 0.1,
+  "max_steps": 10000,
+  "workers": 17,
+  "ledger": "runs/exp5/spend.jsonl",
+  "budget_usd": 40.0,
+  "price_per_m": {
+   "input": 10.0,
+   "cached_input": 1.0,
+   "output": 50.0
+  },
+  "stop_z": 1.96
+ }
+}

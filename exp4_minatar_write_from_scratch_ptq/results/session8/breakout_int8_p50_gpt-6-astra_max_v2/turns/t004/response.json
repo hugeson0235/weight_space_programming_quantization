@@ -1,0 +1,125 @@
+{
+ "id": "resp_01bd0e2bd16894bb006b0e8c2b1fa087d088bd20b1b7749794",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796115499.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_01bd0e2bd16894bb006b0e8c2d04c487d08e5e03116e14e6db",
+   "summary": [
+    {
+     "text": "**Planning a play edit**\n\nI need to run the original play, possibly with some edits. First, I must diagnose the baseline play, then pair that with my analysis. I can do this by including traces for the original script and can inspect different sections before creating any edits in Python. The user suggests diagnosing the play\u2019s flow first, as it\u2019s necessary to gather numeric traces to understand its impact better. I\u2019ll proceed with the original version for that analysis.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDowx5Fg-1bd3MvVYu0RrVtVjuYVDknaS4isr_lMMzJh0aS7aoZPD0mb-UyTzFdhdrJTj3aFIIlFK25Yll6uRgzWgXdzfGuVaRcYvGB8B5kHZI53a4MoGi1SfHEqf6o_dU0HBKibXrWXnUbFHmpeSCRZZfveK1JfH_CI0Eq-8s561lnfi9_ADMZLim2GL-BdFJPBTfQCyBe-bY3xdEBYKBoFoh_8Pb1jnVcD78Odff4I4iEr7Qi67Bp2tJZm4lKM4p8ky5KS56gog5yVGmLb0i8c3RDP7dry5GoE3bW3Bh_mYbVxHpHfJYWqJY133cnPvy1scefTemaSpiLV1ltxAKcZKbP1OYWyYDDUGPIjqGfS2QKKG9SfcMpKVuWplGSJ-WFAKEmMSaKXlwW1jgP7_bcQk6ExHZR2hER_OEN0gYuvtPCDxw_4c5Pi6jpoGU7TG5p-OlqogaI39iCC36Oh3vR9DmdOPVpGZmRVRyYxW6V4IQIwZDHI2YU4cRNt5-05wJj85IUVkfnmLdR66XnXp4q41y9d_kUrEKJogEeKfSKPi8Jk1aMYdiUbs5LN0I6cB_nMPUqCg-poJS5wiZxa6wtlauNeeYvVSAEr2ngFYX6Wz6h5pyciPyTv68lVzkyYtdfV2wXWdq39RG2w3HPUIyRvCKuUjUmMpTfW_vqElpsQEa6OGfj3PtHY0CR3WBbi9IXKsgEjzef43Tbu1it8qDWQmynCnhPsr5fSs-4DM0sNdo6TMjsvjAJiRIbrOFdLdpeWYKWcUvzCT98-6rK8HCsQYsuPeclRfyG-TMR3EGyuTOF_NuCEr1UmLF4GVVWzo6_lA1idB1A1NMMHgP_x2c_gvkpRws0VovYt9EseI3n_Z8-i9NH0F5iRAn1pJ-pOlrBKNeZ0laKSe5fYcjZCW4jNlRbB0RYk7vezuIPcbNiK8BUrABx1S9xjNxdp_E2SzvN6TgG9FVkK7gI07o6Ojz0Kl_mKmXvdW7zONnbh9uPdtfncNrBl4oQUC_-JFTgB9qJnXg9HcKGtJCRkJfc-6n3qQeDA-f6kRD3DwVR3_FFXAUlnQOrI4PuYA0RZZ9JAnBcLqawn6MnPNNLRDrSa0ieXbo-DqQFyUQXYSc74N3cYluoadFhrLTloV08JBQOMxbXJy49nY6nukXc5Rn9eBtNSHQNfRPEMY5xozCoZtl6hgAwztpLNNtI_McW---kJJgertfrx3N3VvV-bba55v1xgSr4MJmKQzYuwZi4ATrnKmUUTg3-oyd49G8PLHPnznZyPNRQk3raPm6vOFdFua3cIEAuoayT-1hFRG1NhIxkVeKNpguspTlpDjmK_Zmkd-BkQEoFZDiDfJUgzR1HBe1qOjfTWwMZxCiyAwDbTFkVawC4TEWbbpYCo-fhPTZBW5yyITStRtb-fnFTJLExtKuD7eIdDEqXe_9Z2VbK_Wlk5SvjoKH4fUFRW8QCpr7eJeeemdU0fQxiOsyjcz4O6AMLUqUznXagwnImbdf2ckbTOw8TIEWJpQcc7pJTJ_OXFx_8Tc7mMl1LwXik6yNHNYNu2N89WTHdHK_KWmKPtZdBk_CN-3tXKshHBQzfaJZ8zIbd3IlnYrPHVrDfMZKuHweIfqiv25VtHTfNfV3CRlrOiALokS8UnEklmX6LYs-97PXl4efKq0ysOlRQt-yRNbuLExuE_4LmstyVjyNv188nLCYSFavu82SoJxPZtRvgRHf9Fdvx8NnX8zXya2mZ10NFZd1OQNVo6dxdezdXcTNzO-4ubMvXhc1cwkRNMAFq9rUWxgOwfi6L-LHh34elupR3K9nAK5ah6zG3MHXu1efrTjhaDHr_yExTbWGdKIqWbAO05OSwfbRsmEFvTqtigK1jIdvyNZ44FxDT4YHuDhrhl8M528r9Hx2Tj2knNEs_cbQ8yer5ZF9oo_YRc37WXIMfp6FBwaYFMqwR4A1I9RsmxYhXZbmT9G7C44Bg5XecSrLnu4g4ccbU_bRu9YbQn4N0cKJ2p8dggmZPfeUGnqjT6Ox3FOcwosQp5UBSX0Xaqj7h3sYjET30xSp2iKAsbaEOpEm8A_AzwEyrcmcrgKEK3-plwOtlPbhwdXa27o6HAiuuJMs8xirNv7Ux0QCgPXH2sjv2ZNw2v3iGz293IvKq0UZ97aJRLyYZTTVH4J3ZjfpxtAhIrSWsPxQJafFBB66IGWGS_LUsUZjjHFKb8n6lcjeRXYP3rD_StV9Se4fm2ZWIzXHdfBL1gCMYCqafHUurl7iV5UDhNSXMzKAlkrWu7OeIXHj8IsBiW6AVhprRDyoxdGB7VrVtru3TzBp3pLDI9uJWDpLNb4u6-POD2Dzu8C6LHONchablcVo3xbrm2lyhQz5SchwBeybVm7BFgIVfXpTjY6CFwAymqbfuq8zMyjqC1LoBcJ4Sdw3TqHGWlwPxYAxpsp0edN3GymRer6Dkz8mH4yAKvq12ZQkq8rpAWVCQH012ZWQHxdbmyWeh8XTnB2S93Acp70VkUua1nszpXBHGdYdKR-dT7PbFnNGUPLfiCe8fR1UZdesmXzcOigccqaP7fH8jPPYoudGDJuW9lpcaTIPp6M3b5EP_a_Ke0EyomGEkZ31-VEt0Ae2-hM6DEDZ3f-ulnDKqYkuTiJVKphdvQtpe0iO2yohkRaV5vLx6pH9n3ZG1LMaEdZN8SVEblAqZ_1QwPrcrcfRugr2FMuJJ38D2ksFG89ZIF-l9ZOIgtjA_r6ug0s_bMwS8okwSTtAI9lWhnr4RUfshpSTpaCfh67t01eY9j0oBUKYlUMXhyA_IEuvi9rbwYoDloDvM07Jv7fUZo6vUW8_bCeFdqSXWfLI6DJV3D8Zvy_ZAG2wWBn8u2YjLYaLFUoNMQRDP_pRUvNRyVKBsEH2zjtB-uZw6CczidmDdVB1ESf4o79oxA8pz_CZNHgjPIIA_cIv0r3L75nUqwOeil7l-JwsoCPzN3jwNm6LN-aBgk-ObtIP97ovwTb9zpZnbNwDkC9-S38u9ecH-N6ti4vO3EnbFm06CMYxotoMrNMTHytMdUhvYCUI6JdVxjf5nGloXK2-JJri31GgB-g39_Ss0Cr2-ZeCOQv6kcGiJq4omccm4_vi8cF9Q0KEhOLupDEQpgT5XrED6Ucbl1k6RKZyQvcSQGftZOnCEFCdID6W1A5ruiTgngB2hyOqufo3RTjzZu8u0vty8CCaDJIkt4nxsVNWLtxW6lm3-FXwDgCs69RoS_v71H8Ki93SQrMj0PGPj4k2_kr6fWeO2XZJfJn-urKUNHrvCFZyx7f_OrmWrbEnbkJUGE4Dc4i6tyU4krbcuvPSyC_luXFBp9MQ8-bFNwGZykx7DTuNImIID71AiTTwH4363SdajEiLaAXItFMjnDR8adGpodCKS52uOF_OKIm9gbNHFdl-bEUnT4f0grRJTRuvqV5ovu1dJpnfF1BidpGMcGvBuZuK797D6e7YF0ThqDlTh3KOB6zuzZfIoWAiKyS1rgkYKJrnHquxkewcYbUhV92-yk_jed7-DvKBqi8apZP373ygBQ6BiU5ywTKgna8wB4gitREbFDdHZuUVpXA_M2VRQAvHPnBbb-MdiAEswhBiGGttjJ_cOg5iqMWJpoxj0PRrR-0h-16zkP2XsAU1-cFwYuBwVqEErfshL25NzBrIMS-aJcLqMBjVJO_UMhGDn3RuBSl2rJAkwKjwnn4towAUOngPnvAJZ0LQKp46CfcDMrxo9ppHdwKjl2ubGRFJmThxPE6XCSqFsSHSYYtOVHiMSGnxeki5h0JDlY7re_WWajRxo64P3JzcN95HPIooU--EyrNxKzuVOHJEaM9vxvj3jvg7PTu2ZtDE95uPBjEKUMgWKNgwmaGsWSXRxKB144fhTQm7ea0CAdtl-_70YepRSBE3UGshod9tFP_kLgPNhHDZuZYN6JgZMq3OWqsHPD6-4SX4N8rR1aWn8refwdf3Ts1mKvI_dCHu-RHGlo4s1Yocstr25Eh2Q0pUXisnPYIMlZmp0voa_XYbSebVUlOxmBOPt0Wax-MNRlYEU3aDGpRCHWIuBKsD13fJrjtVtgsp-GEBD653HVrgVK0leYft4MP5_vJHheHghnVfvqVF0lM5heFePsUUB9CCpldN9Cws_bs8Ka0gnoRwuvNzmgp3tQMli1o_cgOPL3BZJ_9KaAuxbDGCFwS-3CFz0ndvo-4h6FYnhwb-XKLNVoDswmPo3TjOwJuyuVpAGNpTdRT27LBM--r2ER_RyVSOpFcCp7UYu_wJYi3_jm-I2dkhvapR3dOHBl929WrhgKCqqvFBROzvD7RtkaVR0Eey3zsE6IgzEsJAQt7FU6pYG-JBGNH3HZ7w302gWR6Qu42PSVzTT0CiQG8TAo5VXSuBd1tfWNHR_L37-yUKjB2ibH5hUJ4ZH4cSQyJPpDVgctKbmiqu93zfpGPbT87xA1Zi-NjY3xyWgNYImpWZGFrucG-6umMCzUurVlgMsGdVqWezFEcu1ijeecOxUZWPGzCcsicxCVAC3qQSc944SPfwqDvhgOqZb-GYYqTOMC7_5bygHTw6fPN1eAWmNrqWVjhaUbflsX-pM8Bt6XF2i-_ptI-q42HYXUeBH2i8c9_u9sMG0s-IOAYWEvgDtF76zXtFbtiN9feaPmGsbn0Rzidm82WqdmeEtFzHDxKu6n-dg8C_MowDSWRKa8ep7PXokyL85d4sEUg8pf_w6Jo_mKFsnNHJ2_WC9i45JriSGTmoSfZU9NtnR7vNzQtgJIoC7sxnUKq5rAOUt95qcH8B2WJ1Gaum31ISDRc12-lA6F0d45_YBRzsh6yZ_Pg09uA6Rnuz-3796KYhyulYA7WMvwcmC7z551JYuTquDnYmN6PvvRxh3nzRQ==",
+   "status": null
+  },
+  {
+   "id": "msg_01bd0e2bd16894bb006b0e8c30224887d09d36bf6b1460a3f5",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The saved logits are identical across all probes: left and right are both about \u221230.24, versus 0 for no-op. That explains why the network cannot respond to either side of the board. I\u2019ll now measure its episode-level behavior and obtain a baseline trace. A stationary paddle with scores near the stated 0.5 would confirm that this is the dominant practical failure.\n\n```forward\n{\"mode\":\"play\",\"which\":\"original\",\"episodes\":32}\n```",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796115506.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_01bd0e2bd16894bb006b0e8c1b8e3c87d0ab94f5f5951d830e",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 15204,
+  "input_tokens_details": {
+   "cache_write_tokens": 2742,
+   "cached_tokens": 12459,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 2742
+   }
+  },
+  "output_tokens": 193,
+  "output_tokens_details": {
+   "reasoning_tokens": 93
+  },
+  "total_tokens": 15397
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

@@ -1,0 +1,30 @@
+Python run 3 of 300 (exit code 0, 0 s):
+pass 1 original:
+0 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, 0.9999] active decisions []
+1 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, 0.9999] active decisions []
+2 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, 0.9999] active decisions []
+3 h1[0:6] [0.0, 0.0, 0.0, 0.0, 0.0, 1.0] active decisions []
+4 h1[0:6] [0.0, 0.0, 0.0, 0.0, 0.0, 1.0] active decisions []
+5 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, 0.9999] active decisions []
+6 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, -1.0] active decisions []
+7 h1[0:6] [0.0, 0.0, 0.0, 0.0, -1.0, 1.0] active decisions []
+pass 2 original:
+0 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, 0.9999] active decisions []
+1 h1[0:6] [0.0, 0.0, 0.0, 0.0, -1.0, 0.9999] active decisions []
+2 h1[0:6] [0.0, 0.0, 0.0, 0.0, 0.0, 1.0] active decisions []
+3 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, 0.9999] active decisions []
+4 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, -1.0] active decisions []
+5 h1[0:6] [0.0, 0.0, 0.0, 0.0, -1.0, -1.0] active decisions []
+6 h1[0:6] [0.0, 0.0, 0.0, 0.0, 1.0, 0.9999] active decisions []
+7 h1[0:6] [0.0, 0.0, 0.0, 0.0, -1.0, 0.9999] active decisions []
+pass 2 edited:
+0 h1[0:6] [1.0, -1.0, 0.0, -1.0, 1.0, 0.9999] active decisions [1, 2, 6]
+1 h1[0:6] [1.0, -1.0, 1.0, 0.0, -1.0, 0.9999] active decisions [1, 2, 5]
+2 h1[0:6] [1.0, -1.0, 1.0, 1.0, 0.0, 1.0] active decisions [1, 2, 5, 7]
+3 h1[0:6] [1.0, -1.0, -1.0, -1.0, 1.0, 0.9999] active decisions [1, 2, 4, 6]
+4 h1[0:6] [1.0, -1.0, 0.0, -1.0, 1.0, -1.0] active decisions [1, 2, 6]
+5 h1[0:6] [1.0, -1.0, 1.0, 0.0, -1.0, -1.0] active decisions [1, 2, 5]
+6 h1[0:6] [1.0, 1.0, 1.0, 0.0, 1.0, 0.9999] active decisions [1, 3, 5]
+7 h1[0:6] [-1.0, -1.0, -1.0, -1.0, -1.0, 0.9999] active decisions [0, 2, 4, 6]
+W2 changed entries: 8
+Decision threshold in W2 integer-weight units: 2.905

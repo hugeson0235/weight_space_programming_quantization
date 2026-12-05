@@ -1,0 +1,14 @@
+Python run 5 of 300 (exit code 0, 0 s):
+Saved original result keys: ['logits', 'probs', 'h1', 'h2']
+logits shape (16, 6)
+ probe 0 U/D/F [58.3938, 65.9479, 71.516]
+ probe 1 U/D/F [58.3938, 65.9479, 71.516]
+ probe 2 U/D/F [58.3938, 65.9479, 71.516]
+ probe 5 U/D/F [58.3938, 65.9479, 15.4661]
+ probe 8 U/D/F [72.5062, 65.8017, 71.516]
+ probe 11 U/D/F [71.0778, 65.8017, 71.516]
+h1 shape (16, 32)
+Diver-above detector (unit10), neutral/above: [-0.999621, 0.998813]
+h2 shape (16, 32)
+Neutral row4 gates fire3/up10/down20: [0.963059, 0.506415, 0.963059]
+Changed entries: {'W1': 0, 'b1': 0, 'W2': 71, 'b2': 1, 'W3': 2, 'b3': 0}

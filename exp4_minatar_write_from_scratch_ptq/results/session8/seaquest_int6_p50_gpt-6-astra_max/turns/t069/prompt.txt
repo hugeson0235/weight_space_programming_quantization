@@ -1,0 +1,8 @@
+Python run 28 of 300 (exit code 0, 0 s):
+N17 pooled n 256 original 31.83984375 edited 48.31640625 gain 16.4765625 SE 2.710296778976749
+Recorded detector empty original -0.9994104669437115 N17 -0.9994104669437115
+Recorded detector one diver original 0.9992369616580717 N17 0.31183863995742006
+Recorded detector two divers original 0.9999999999140985 N17 0.9998377365561429
+Recorded detector one bullet original -0.9999999999336372 N17 -0.9999999087879448
+Recorded detector two bullets original -1.0 N17 -0.9999999999858918
+Current N16: only diver input magnitudes changed17->16; all biases/profile/other repairs unchanged.

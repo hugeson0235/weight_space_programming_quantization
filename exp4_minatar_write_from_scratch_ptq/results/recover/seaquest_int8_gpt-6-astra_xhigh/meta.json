@@ -1,0 +1,58 @@
+{
+ "game": "seaquest",
+ "bits": 8,
+ "fp_final": {
+  "game": "seaquest",
+  "episodes": 1000,
+  "mean": 51.34,
+  "se": 1.3061494655767487,
+  "max": 168.0,
+  "mean_length": 1390.808,
+  "seconds": 9.379364013671875
+ },
+ "quant_final": {
+  "game": "seaquest",
+  "episodes": 1000,
+  "mean": 44.742,
+  "se": 1.1632689416599373,
+  "max": 154.0,
+  "mean_length": 1395.227,
+  "seconds": 7.90348219871521
+ },
+ "fp_round_eval": {
+  "game": "seaquest",
+  "episodes": 100,
+  "mean": 55.39,
+  "se": 4.486925900926384,
+  "max": 165.0,
+  "mean_length": 1426.11,
+  "seconds": 1.0228066444396973
+ },
+ "quant_round_eval": {
+  "game": "seaquest",
+  "episodes": 100,
+  "mean": 41.1,
+  "se": 3.2570824150742417,
+  "max": 129.0,
+  "mean_length": 1304.76,
+  "seconds": 1.0621728897094727
+ },
+ "round_spec": {
+  "game": "seaquest",
+  "episodes": 100,
+  "seed": 12345,
+  "sticky_action_prob": 0.1,
+  "max_steps": 10000,
+  "workers": 6
+ },
+ "final_spec": {
+  "game": "seaquest",
+  "episodes": 1000,
+  "seed": 0,
+  "sticky_action_prob": 0.1,
+  "max_steps": 10000,
+  "workers": 6
+ },
+ "target_final": 46.206,
+ "target_round": 49.851
+}

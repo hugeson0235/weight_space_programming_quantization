@@ -1,0 +1,5 @@
+Python run 9 of 300 (exit code 0, 0 s):
+Rejected bias edit left b1 unchanged: True
+Measured weak upward activation: -0.667629
+Comparator gains now: [4, 4, 4, 4]
+All non-error W2 entries preserved: True

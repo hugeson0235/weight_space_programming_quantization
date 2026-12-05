@@ -1,0 +1,5 @@
+The weak setting kept even its largest movement-gate activation below −0.9999, so its failure is clearly insufficient gain rather than incorrect direction routing. Strength 6 is now installed. I’ll repeat the same probes, including both valid catch positions for one imminent landing. Correct moves outside that interval but movement inside it would confirm the predicted over-strength failure.
+
+```forward
+{"mode":"read","which":"edited","inputs":[{"cells":{"player":[[9,0]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,1]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,2]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,3]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,6]],"projectile":[[8,8]],"trail":[[7,9]]}},{"cells":{"player":[[9,8]],"projectile":[[8,9]],"trail":[[7,8]]}},{"cells":{"player":[[9,4]],"projectile":[[6,6]],"trail":[[7,5]]}},{"cells":{"player":[[9,5]],"projectile":[[6,3]],"trail":[[7,4]]}}]}
+```

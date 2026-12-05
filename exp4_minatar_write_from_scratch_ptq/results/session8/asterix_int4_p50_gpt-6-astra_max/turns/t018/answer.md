@@ -1,0 +1,5 @@
+The boundary trial changes only four integers relative to the established best. I’ll probe the exact trap pattern seen in the traces and its top-boundary mirror, then check that escape resumes once the blocking enemy has passed. The critical distinction is between a dangerous exit now and a threat that will arrive later. Waiting in the former state and escaping in the latter would validate this repair before another episode test.
+
+```forward
+{"mode":"read","which":"edited","inputs":[{"cells":{"player":[[8,5]],"danger":[[7,5],[8,7]],"trail":[[7,4],[8,8]]}},{"cells":{"player":[[8,5]],"danger":[[7,6],[8,6]],"trail":[[7,5],[8,7]]}},{"cells":{"player":[[8,5]],"danger":[[7,5],[8,3]],"trail":[[7,4],[8,2]]}},{"cells":{"player":[[8,5]],"danger":[[7,6],[8,4]],"trail":[[7,5],[8,3]]}},{"cells":{"player":[[1,5]],"danger":[[2,5],[1,3]],"trail":[[2,6],[1,2]]}},{"cells":{"player":[[1,5]],"danger":[[2,4],[1,4]],"trail":[[2,5],[1,3]]}},{"cells":{"player":[[8,5]],"danger":[[8,4]],"trail":[[8,3]]}},{"cells":{"player":[[1,5]],"danger":[[1,6]],"trail":[[1,7]]}}]}
+```

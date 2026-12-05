@@ -1,0 +1,135 @@
+{
+ "id": "resp_0aa7db77ded794e4006b0f00785c1487d0ae05b64a9a615280",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796145272.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_0aa7db77ded794e4006b0f0079f0fc87d0812a7aa53b121b20",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDwB8WTyDLmnnKhLIy7tGNgDUkcbvY35704E1dY_TyejjswIPBUZT1U4LIUkuxhXmiWLl_J_U5Jqx9ffqKcYA7JtJHHRmaoYei9Jpi5rPa_A6NZaEv1n8cUK_RhIJ-0hSQSGrUX3lrziFdoy1ZelXozt1pG078x5JeiM7TBVooobMsZgsG_lrsZKCtdQtj4s9htMX1dSCZqhCRKofsHZeaygC6_EE2N9tCoj9Etodam9v4JTbMJL47lD7NYZeI0YYK8ycqT8E1ng5f0pCtvE4jRIUi8zLwFXW2VOOc6VHVc6vsyVuAthYin57aKj_PnLHHaUPPJ2GVE5oUQxMdMhbkph6MyRAhOUy472BCvEsRXKZOhd_jsO9aDu6CAxDOFtiAifljeSRfpI0dv12nUOGBazxHed19L8USy2oEL6m7VfEMQSK0kkJ084sGZBWjsuNrYudsdgiQsaG60m1OG6xztji6NlBw2vyI1Xi3ofoMiSSLcE5iHxTNYYn3AW-sBMKvq147Q2O_Q6cxFkDijAzMTM_fhB3jBNeFimGuCrcOSGIDnlk_Ay3R6nzui_0tnKgLfTzOQjlq8gCEFLiAXsNJVIfGEYQGouWyKBdLdc1soFsTTIXgf5D8U4XU8gJH-3uKhY12jziZ19hjIguZhikwHVakvh__42iJn_1wVMqpbCQ6Hdijl7inugGSCj33-YWzYyxRv2RZSfLNe6FwXT06io1MU6TBdelkmdTYdc2biklRNa8N8ekp6Bsmt3hqYANkDTG3v_P6ueH0_tGxD_y49LONICPQCNTmQ7SqnE7ZFo3KN0UQaGn2LgpdtdBP349gLmbNzF_8R2lbsA_hZNxg7Qct2XfmCTsOxbv7pmPYg2ChyD6ynhDjnARNJ8T9UWr_yZfVyIi06Mc-mlohgjCSRj8ORMWCN6TdqRneXvhvA6M3jk3xAcXcYtV2HuXMSHeYh8JJOqn2goRnwnNWC2_4u35f6JCRWvvB0XrHlF7g9uBKXCRX5wYEpIrlww1tCiSplagf-auhWWYCeZEdkSzgfcoOgmEZXnuq0yJTZhDnKGA6uTpajnOn41xErij4CwFRRTMqUAu74swdGqVRVGvIFuoAfYg9SskJS3curWV6h-witaHX9h-d6KgnEaeyXavx0TyjHD3xgaIXl-voOwMIEeG-Wda1Pkt43H_NuzL3m0Sn8Yqce7I8NwGu1QSG0YdWgzHeRHBuxCT6Lyban-1qmSgFv43iIjTiNMVFfo0KmlFiCFmdPEnPrKmpg6Njh1P5DMOLQ5RxrwmSwET81NLslVRBMp3uHIjwYoysZ2n5kiZLh08nrh0oCb0wT1I5vJ1XQJIfTOkU9oqr1BP8Tm-_wJZzHU3gBhYs-3qxSUTzf6qDVLgnCc16jUzI9QhWIm_6W9VrrZlNED7WNi_okMRJamtJc0QIxVMmLSddrGUTvPXWgPhIF2pwO12I_FjJd93mR0tWErgTtqb883vXcI9uQBrkxr3J5VwnbHQ5jLxYCBtMU1zUtAH-7kOC6P8meAbBkDyJYtTt-4K6vehkj-TULCgHmSZsQBwfdXPo8WZlXu6SY7WvlLV3EtP8qUbP2tPATEtuXZdCHdkOaEnUARbc_WjJyd6nVjkFTFL5_tsD37SDanIwISKW0ygDCwxSAafpYyivsHj5zKukFp65ZrOnYn1K7_gmr-62LWaxuXRVYMvzgMzwQvIXKlVH6ifHBtg9So7UiDmHVxb6-8KJ2QkvHuRz0-92IjjR3jVOGpU1n5S6J0LjXjhsEYKDZxD_lhTopVvJGyEx-FhUL6lxuVPt_2chCFImPxayto5IQPWCcPHO3767U-9dwyz1vbzgAW6LH9SrWDeYNFgL7idr9Xnf-20c63Qun5oqcx1n2gc_D-mID8mEx4zsiZP-mJlzTpj2B8FsbAjy5X-2kVc8VTgARGwOBij7ogrdOf3uR9MCQAqtND5vrb0vWghvbCd1hHNznxUavogq1JpZpnypjeMI34nk_RX9Lp-vHYh7jZIb4JLyxPz-w2XosmtMIdfVWsvA4yCSu6EhW11g6OiNJa8Uu3W-wRlRu0CMYeaD4geVcEH-f8Rq4ytDfeO1Jq7vJ-LE-8tAVvDG_pg3pBaUPpX9zhLOXauA7IMTUG0k8zRTH1PyJIvt1zGQlPxC0AnNbPkRLhBHJ3T0bEQ5bTiQMuHZzgJFeYJLtiYTMPpnrQcNXwW_4S5qvUzEOpsB-NVzbxbM-ub6ouDHJqhg0MmaSagIuKY6xi20C7KOF5KCwVtjA8PcYjsgsYwF3Ne4xI43zexjX8Lr5SVv91TgfE2lCblzksJaij0jA9CzBaVVaO2cv1uhzx8LkyTx5SmcBs_VAnQnKQCkAIJ9Ji3AOAtnGRg_rsor1zQchkdQBQvMiT8OR2HINKANWydffPJ4QvOd1yA6AwiIEbotHyNF5QQuheuvJfWbMyw1tlllCB-ZT4Szf3NYtbgK5oEsjfgRT1oLBnn6WUp3jSN8C28AVM13TWLSLyLXtZkwqpoQg9uHkUTj1srHuT-sMR_vPr4b9-mvJceGTCQ6FJ2z-uO-HkwleDrgXDsdcEFow0WVrukvtEGannRz5_PJz7CKrGBmN7M74stWnx0Kz3lMhjNMCztVmDDHGZbma7yp8rJaMZUI7KqlCEXfEbKZQDQQ74nVoG5kVFGm-gCe4Qshh6XHU11HTdZX_U_-Sy2Q0M2NZcRwkYJ5YtFOv3kJTr8FDBYsUoudnXQilwVZexbFpNdEUFZOC2xk_L75bI2h1iLC8by13nFr1qQRYTAKP45l1YPrvpLAJNVfwx6Qq4es9Lh_o24zEcS8wyh_CROeGL5zihqY1kparSH4uW7zIzr31y2bmIG2Yf3ap_UFzz2xNr9nkeyLSFvZQh4r6CFEq9aPhjRtX1kgq4qI52fw2RLOkdXIVRsZajou_t-bJ7d8XZDLE6rVBjA_71sz1QGEcHqtky41NDCAAI39K6UEqcxFoCb2cP1NeyEIg64XORAxu7RdUT6E7wG6aKl5S5K8Wq1M1QWdwrWCzTn5Dt55pBugRE93Gqd58o3enlASUlYX7Gu8TKN-HMW4GbjceCJefBNPCAACj2ojbWuPRvpMe2ck9u7tOa5HNcvuKSSHAq1rOiNWdc6npx5D5gqqmk1agfCri3ZgNE76sMywavnQng-BW5L-v_IEBbo4iVNlJ306CvVT_t2piLjg7Y7xMaqONTxH8uW1vcIz6JZBGVjgWKWa1BrgLtlywazsN52e8RJoByE3hCMtMCMOENEJU4iPDzKY3C-JGp1fXL0GHkvnXuFQ2tF1P7wWogDC5hsMj_9W2e4CL77dK1b70TjBY8kxqhHEXnuM7A700GOAW1z784Zrc_D-MqRz4QgYFOQMdtpQHXkJZf7xba3F9oBFYbvbyDt_kxzkCKdqLu8-gUYhCW-UDQmTfqsxv7inpV4tD792mYfjJ0Qlu5MZvdj_Ks2JgLQkRot5zJwWp_URVx4MDl8s_lutdhT4lvjp_wtA1eBRWdCrSg4wU4qTAckwbEQEOlL77cvZq7Q7l-cGjopAR3qFjz_m8gziqc68ognspIpSHnfohogngfn5c3SwKOazrhogn4WlO2n-XlWPTfWf2I6infwpzmQj6S8Bn0yNTuNFktvsWUmU--_Kx-B6P_7OvzDB-GSXWCdb3UmsjTLz1AbIR8GveK1MvgvFUeRavgA-VavXbrJVjI2HFJTERnbzZ63PwFEfRj6JsNOHDiMuTlYbYLPXJHVT6IEDcOHjPN_AGy1SjCb9Cugkgi0IZr1sd2JtInRVCFa67E5xio0MRQ7iRRTW5hgx1Jz8uluWF4_ZRUYpaAPUefnuy2mevP6e1x8IW3RGtYfFD1_gL6rrPmfA7cuPI981mhYuOKRZIGx0VfeJ2kJxgA-2y818Q5X9n2kysOR9sIb6ODnL-T8ez36VEYezAD3xuJNn5LiK12fqWjFFPmnqDSWs37IxT454poFXaaIn66QLpJKAzFq3vPcQ9rcDxjJ8MHS6vdVzXYXZDMIs_vZ_tZaciSvgFJleFYwnt2wrIVIKuLkwzEvFCrsSSjcDD-s8e_y9v4JBLSOmWnDRr-vyIAMR5JD65p0-VvK5Zllc4d2ZaNlpogzuHki2KtRQRTRSBaSSLHTLjQ4kW3pCyXS-VO4NINu4CXn7a7uKrvjSOeKijlllz7fBLNsUHlhE48Gg8qb5OqVLd8Cet0LCl6gRfzYOxkPTbyJ6U96TagbGsZer-n6Q9ei8Zux78YTtOZ5Kv0qSx3eHIdxB8G2AO2po5LcSxbxIC_eDHjQg6qfiBRgYJ5HME5ihSMeyglb2S4p-gNmvhNvoqdIavAiU0C7OjMW3WdcNJR6oSLa9uBMcsu85UttfMfw1Gv3fwJK_4xAdb5HVM6juhNq2WT0DjykFKzgmhR8coDrzROPG72m5CVCO5Vffvc25gmxJ1qzuh-sJVQ_G4TB6sVJYDzY9yLrL7o1RangpvPx2W4GgL7I9kdguNplAlag2UysICGZH35DoOQBwUF0jkuFhx_ulATbrN4Spw18cyPzVuZxGvujIGPCyLPq-C2p7MAjiyoLJ7_OImuulne_M-l1CASqWxtU2YIJD6FcCEqSdRTrcGXBzQp0qXytpWLWicNirIehpZjoOp9Y9H9ZjAIXBu8C8Ysfq4bUjX2q40_mkssPp2NeYr9o6FIOkNTL3N8AL5SDSpgHKerzslXYvZkkvhcKESOjcCGx_ltTV03Be20tG_57GETih74I8IOrAzsfQpCBI5tH-eLFlp7xJlacrIBmhiNzgNmD6VtcE7Dl8cBrGZPr8h1d_Kfe_ll9-aY_xFogRnXlic3_wVJl7acyNzVvBsG4PDHoBWrXX11PaMiEz17FtOpdpy6oEen-Lf1miZdMPOY6wTo7p8_rHcCDw_TF0XCJCYBjLwmHB-Yit-FgmwIQ0HqEeQ8_TXlG2CsAo1bGBxM1sGLiL4wTsXjVY-qBPYRDbNYJuoRsog==",
+   "status": null
+  },
+  {
+   "id": "msg_0aa7db77ded794e4006b0f007ca07487d0ad26c53d79ec4686",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The wider gradient passes the bullet-only checks and extends pursuit to divers three rows away, as intended. It also exposes a tradeoff: two divers in the current row make firing more persistent during low oxygen, although the single-diver emergency case improves. I will keep that limitation explicit rather than assume every probe improved. A matched episode test will determine whether the extra search range outweighs the occasional stronger multi-diver fixation.\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "commentary"
+  },
+  {
+   "id": "msg_0aa7db77ded794e4006b0f007ecdec87d0a6b1bf4aaa0f9622",
+   "content": [
+    {
+     "annotations": [],
+     "text": "```forward\n{\"mode\":\"play\",\"which\":\"both\",\"episodes\":128}\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796145279.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_0aa7db77ded794e4006b0f005dd6d887d0b362c36df5b5bca8",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 74699,
+  "input_tokens_details": {
+   "cache_write_tokens": 2044,
+   "cached_tokens": 72652,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 2044
+   }
+  },
+  "output_tokens": 223,
+  "output_tokens_details": {
+   "reasoning_tokens": 108
+  },
+  "total_tokens": 74922
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

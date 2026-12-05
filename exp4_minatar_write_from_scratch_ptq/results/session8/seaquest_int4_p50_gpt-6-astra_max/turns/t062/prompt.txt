@@ -1,0 +1,3 @@
+Python run 26 of 300 (exit code 0, 0 s):
+Read-result structure: dict ['logits', 'probs', 'h1', 'h2']
+Saved up_mode2; only six ordinary upward gates and one fine-offset branch changed.

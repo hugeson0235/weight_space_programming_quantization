@@ -1,0 +1,25 @@
+Python run 1 of 300 (exit code 0, 0 s):
+Files: ['.run.py', 'original', 'original_snapshot.npz', 'state']
+Tensor checks:
+W1 shape (600, 32) nonzero 468 scale 0.1889763779527559 integer range (-127, 127)
+b1 shape (32,) nonzero 32 scale 0.06299212598425197 integer range (-127, -127)
+W2 shape (32, 32) nonzero 53 scale 0.1889763779527559 integer range (0, 127)
+b2 shape (32,) nonzero 32 scale 0.17007874316117894 integer range (-127, 127)
+W3 shape (32, 6) nonzero 46 scale 0.6299212598425197 integer range (-127, 25)
+b3 shape (6,) nonzero 4 scale 7.874015748031496 integer range (-127, 2)
+Danger-gate weight sums: [7.559055 7.559055 7.559055]
+Danger-gate biases: [6.973228 6.973228 6.973228]
+Bias minus incoming-weight sum: [-0.585827 -0.585827 -0.585827]
+Treasure-gate thresholds (-bias / nonzero incoming weight):
+3 source [24] threshold [-0.399057]
+4 source [24] threshold [0.399057]
+5 source [24] threshold [0.9]
+6 source [25] threshold [-0.9]
+7 source [25] threshold [-0.399057]
+8 source [25] threshold [0.399057]
+9 source [25] threshold [0.9]
+Treasure row-1 reward-weight integer levels: [42, 42, 85, 85, 127, 127, 127, 85, 85, 42]
+Treasure row-1 trail-weight integer levels: [0, -42, -42, -85, -85, -127, -85, -85, -42, -42]
+Representable treasure increments q42/q43: [7.937008, 8.125984]
+Treasure first-layer bias: -8.0
+No-op bias and one hold-gate coefficient: 15.748031496062993 15.748031496062993

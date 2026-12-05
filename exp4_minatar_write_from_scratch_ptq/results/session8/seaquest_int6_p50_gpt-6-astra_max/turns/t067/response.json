@@ -1,0 +1,135 @@
+{
+ "id": "resp_0aa7db77ded794e4006b0f0081ca0487d0a2d0ab4031173ff3",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796145282.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_0aa7db77ded794e4006b0f0083cbd087d08041831b2b22c58e",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDwCEimCKLmvhvexDWhzvnoHcIRkNYpoM2_rwF5nM1Ke5IcAPYstfuay9swvQZkIIs1IwPWJeamh-eqn1Mfyyj5hTvVPGckiE7609YXWT2eV-xcNqnZicVQzDVwA6afdjIxn3i7b3g08Kwc-MS27rqozYAZX-2RQ-LSxlVViJKQRsfcdzqgr-PH-PkiuguWPkq09XfNKm6TU1e3bC8FNJn2d7TKfejJDdGtSCdqs5sbrE-KB580bD10nJPJSm1C25ltLYSUqge77YtJn6uAFvt-4mDGgKB2Vrq1bBLsBHRntlT8K5cm68fyPmDGnofNS_fhGLoQeXGjJIoy9w3Lvfinjm8s3m818TzUzlTnZViZeERzn5RzydqgAXBfPqmcaBwIc5oYl-HcouYUBQeMZRfFPyoRW5aPMLmNEimVCV2dIVcfR55QyGzk6KZcYsxTdAYb6v2SL8TklLKoWdmhLczoqgfWOFUy5lqHkoCd_u-KGSk6lc2t0idiIZBiC_MO6ZTLFZbZeHxwI6GGuiDU_CIrdKgixD9tQ2kGoKwFthIZZojFrTjNqAnDFJ1o44vhm8eHGJ7rqBZKgzJt_CI3IZ1b8VO3vUQzwj8mjPlvFeSSBtsILy6YkqKptQVtR2mb4nifrQeQn-jcRae7t47No-33mCUchsx0ARPh5jD-zaTxWpYG_kc3_2hxyWrwFjka_Dm5Gztxoa2eiVWjGc-JZh_VgOIt2MK-AU4J34UBoDqtFvrL0UOyNsu1eA9UY-WwQw4DMKZaCch3UMDKJ1f-IE4_A7tErf4-P16gjdhJ2GJhoTqIdr1A2mjXaUlZDdqN8B0GBGIabxRUsZmZtfmKV_D-Nh0_5zZHfkkbzU_5YNE54PAfyB7fsgOJv2rsSOXMa7-Pew1Ykj_xDZmaskKH-VBhrNp54Xs3RfEH2C3QVXe11RY1Xucz2IdUHkWz22iG6xSIzZmy3bu9_r90OS6mvlkwuhPRVlNfJK-u3JPkafe-HPk6DE-GB2GTyNNOPAIp1bvpv5rOT2csskCyW_T7YalGbPf2Ao3upKRgg9wOV5jdYa1ToinKTII6HsxSfErOimk3wUBPTtUuGhPn4oWzYvuemiilJZSlctl12mVHCTG_4haDu7bgspno_VWi1i_0pgSHsrsdA0lC-AkuL4HUKZ3_FOidH9wbrtIGOZA32cJ-JohSMtk90R5GDslgdTpOQyoaPy-tnLj9TlyT588kEh6m8Mqe7wHLWlSGyMNmhOqMSxd_D9lJ4RF5i376_49ux7nC_41FIWoI7-oLnsNqmcnu7n-1eszzGRaW1_ssmvOHYnuw_or4LzFnpMIT-TnV0KiUcKSicYjwAwhneTZ3JCqAYUkYgh4eXTVcwr-F3_8J2xs2Sm43UA6_maZK75JSertiOwPIXSv986L77ke8IUeU9lJ1DEv067XGpRdCScq3VxQLSS9r6Hug2adZh6g8xev7yOwICoHxNbzQrJXYWW8sZFcawBzHqz4ZS5gYFCnlfbGZ42OsdhpEB_lTkuW7njoed33GQF9f3Xtx7tqf0q0lyvg4kflCS5z6j2LWMUAxPyEWYkMpAzCgpoSjJPjTZ06yQeO3k7_Gtr8lWYEP58pkXwA6aZnGOXNCSZ7P46P84trvKtobf97GO4LwyePQYWrDXWogjxYZNdzuzrCuqI3mZhmAA4K1qD5jY7y0OOm3fnVFcwnWpY_jbIKlBEGGQxwUCwRWPsQmf6NqPFX-d3E3xqU1pcebPn-Ob8qaHnSfp8EmJj_KUZjDSXMp_LMsO5AiRA3yM1cAx5ZQmvD5oi41Txc3uAF1NYxg15o0rhNOmTP3DteRyLlthQosoqSpWiXmZ0N8qFszWZXp4N8p_-xhjF9ZQDTaMFkukbwyFyWU_op-ZOqRPdvH2p3poY5mhv6MHIApM3mbA8l1vDK-IUINOilGZDMQCbFvsnUVZVJJ8_wlIxWaKzVDFbeZnxshZSnAk0ya-GcrZdrS30ppnLrKIx4_p2BMi7OX8yiIRjxZGwoKibDJ9MiLNH9tFgQA9B8r6A5E449bi3PepPAW5oBBjiRg9MNygJLhO8_kdotN3icPEnOPcfC8IUNHESHlXRUkW0Xx2UuCRVBLXJ0wN86KKKBeyKihpgWHAfffPraZU4fn97rWLOSi7Zcy-GSu10gvUxTYIQlDCsk8R8scjcCfSrgXKnefje2UCSvhnvNt9OsXd9mUe3iNeT2jJr8fqJ48Hym6renzWCxelb-RcxvlHoHe4ffMEZnCgHUXTRzHKlw9yULSVhBai2wc8BHRq_uFsSmfjZ3oe91nVr6ABMLrlj8cT8BqPWx3iGLIjEmv5TqcpqNjCeksLnYj_d1KMcB0EqGwJN_p9FqTeARqgCirHDVBoCGwNLrwlfPBde663NxoMrSG6CudFEYOU_DsFSokcN6m21IKf_FqbEZrZCbDFLuEXIQ5Xqy0DuSehJbbJrE88z1E2QsGgD89B6OZ57xvF4pqcqESJA5SKSPe98KXgBUMOjK0F8cc3CM7j5kqyrC5h1JR_Sk2duij_SmFTqdSVDkLSBbNTTgO_Yw7uBz2pkqUmLCQchrE6lhBlBNDI0WMsGnyN1L12DZx8SahY9khsZmzU3X9EqHXGNx-JgKeDvurdP4C7fsJf6OlT8q3HDRPMlcUGGOE-bMLNMFney4X7cW_noY3V1T-fvvWYHDX5ereWnI5WgzazEeiPK-AD12_t4ZxJOZtNFeVHEzSeNvxRLTfJSrejuulxC6WrC5eizhij-38pUYakzAv1stgmb3oHrv_jFqL_FEeqgs4kowBu7mWPga-3X0P3vp4_wJQibZ0W9a5cTthwHFudkP8HmLAaPYSWpyAMLdl6NU0860MlbZQ8O42asJnxQWTMGUIqlPcoIaKC2Avqy2-CyON1i-58rxDqlCUOJ8arf5p5-IcQ0wRdCgfHZbcfq_pP4ES1S67ZscLxfGvxF8yTHpKxX7JBG7wVvdPEsFGPTD9Lg8y5QrcRm8aWPGH1kieSs6148wTj4YS8cubahxoulJM3z5R7Mh55Pf5aTvFcVrsMV2I-BYa9Z0gr-q0Xg-PKuSErNMbb1Yx8BOi6zsUXCXZY-gZzENb4Xftvs-M4uXB6ESTYxb19V5o98izNKwINGhgcBpI7ijF1ujUPgBhLqFdXRGa_mg5Hf-4l_rexZ1WMBtUs3LBN9RDvY5tTM8nBqJhwjHjZCOcjJJ87Q3veHZe1IxIiQG49uorwmo5lwtXfzr-i4rVMN8ZLwl05O9wdRFfDwgGdP1VfT8qyCdkd4-pOM5SJI-jAbDoPuMAwC6LsDak1TqFijWeXK3ajKmYexot4vx5M_KnnGlYece2Fqn0kyLGWXgplnQ6MvRoAVhsJ7dv4NLuTk2YK4TiZH8vKgvCDFqlAwhLRJw_3zyoxSyTXa0TlhHnBw0bQ-qhvTRJv7h-rRNZRjA_-OlYUbx_kc0GELpcqhzmHoONy5f0h6cD2hB5UHkVvOj3dWAk8a5-kp9SqqvHfd-qAQMqtBPTyxqPuwxqAGsSG2IS8oeLs-tl8C8gGgIehQieKZzpEldDNwVUt0M5oKJh3zksb0T0ZdjvkjeTmdXk0IYThuRh_GioDD-h1D6b9aABPPjg35vH-KP6df4LELqylaZWDVnx5YmX5BaZuKi-XBlf_b5cZVvbQoil08ZO2bT28f11yacxROl-41OsayeMz4TtVVG5_VK6kXU3bQmlckhV7Yp4XqipjpxxxpQdy1LKX73O-ZKZqbyVEWF_e6diaDqCMgw3ljkye87shRQe_I1VpcqRfNqEUvOzLCjDXsJBmVqDj9zVHfDAoUQsGnH2NhsiEGCQHQm5pRsxgXB2R5Ga8L6Z0TAQRLluxYt_BqqoKk3gs4EITxFNnwxy0qimgMCosFpd6ln6ZG02JlMP5HQVnihnH3N9g64Jf0Z-45zvFpYDhHlm8d4R8kJwgu2FL4ea9uiyf3w_1fDgmJwxnLGaO1qTEYVGQ1_OU=",
+   "status": null
+  },
+  {
+   "id": "msg_0aa7db77ded794e4006b0f0083e42487d087818ea56a634eb0",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The wider-gradient candidate scored 50.43 versus 33.00, a paired gain of 17.43 \u00b1 3.84 standard error. Its higher movement rate matches the predicted increase in longer-range pursuit, and the score is encouraging despite the identified multi-diver oxygen tradeoff. This is only one batch, so it is not yet evidence of full recovery or superiority to the saved candidate. I will repeat it unchanged before considering another adjustment.\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "commentary"
+  },
+  {
+   "id": "msg_0aa7db77ded794e4006b0f00853fd887d081597a6a91ccb7c2",
+   "content": [
+    {
+     "annotations": [],
+     "text": "```forward\n{\"mode\":\"play\",\"which\":\"both\",\"episodes\":128}\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796145285.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_0aa7db77ded794e4006b0f00785c1487d0ae05b64a9a615280",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 75175,
+  "input_tokens_details": {
+   "cache_write_tokens": 476,
+   "cached_tokens": 74696,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 476
+   }
+  },
+  "output_tokens": 136,
+  "output_tokens_details": {
+   "reasoning_tokens": 14
+  },
+  "total_tokens": 75311
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

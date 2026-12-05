@@ -1,0 +1,16 @@
+Python run 8 of 300 (exit code 1, 0 s):
+probe 0 vertical activation -0.667629 active comparators []
+probe 1 vertical activation -0.667629 active comparators []
+probe 2 vertical activation -0.667628 active comparators []
+probe 3 vertical activation -0.667628 active comparators []
+probe 4 vertical activation 0.999909 active comparators [1]
+probe 5 vertical activation 0.999909 active comparators [2]
+probe 6 vertical activation -0.999996 active comparators [5]
+probe 7 vertical activation -0.999996 active comparators [6]
+Traceback (most recent call last):
+  File "<repo>/runs/exp5/session8/breakout_int6_p50_gpt-6-astra_max/work/.run.py", line 67, in <module>
+    save_edit("b1", b1)
+    ~~~~~~~~~^^^^^^^^^^
+  File "<repo>/runs/exp5/session8/breakout_int6_p50_gpt-6-astra_max/work/.run.py", line 47, in save_edit
+    raise ValueError(f"{name}: refused: the edit only multiplies the whole tensor by a constant")
+ValueError: b1: refused: the edit only multiplies the whole tensor by a constant

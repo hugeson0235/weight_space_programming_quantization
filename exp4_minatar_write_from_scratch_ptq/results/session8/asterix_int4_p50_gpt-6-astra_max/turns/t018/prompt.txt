@@ -1,0 +1,2 @@
+Python run 7 of 300 (exit code 0, 0 s):
+Boundary player changes: [(1, 0, 2, 1), (8, 15, 2, 1), (1, 16, 2, 1), (8, 23, 2, 1)]

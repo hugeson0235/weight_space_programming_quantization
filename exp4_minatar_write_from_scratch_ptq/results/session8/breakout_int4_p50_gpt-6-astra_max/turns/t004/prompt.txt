@@ -1,0 +1,10 @@
+Python run 2 of 300 (exit code 0, 0 s):
+keys: ['inputs', 'original']
+original
+  keys: ['logits', 'probs', 'h1', 'h2']
+     logits shape (10, 6) sample [0.0, -34.28571, -100.0, -34.28571, -100.0, -100.0, 0.0, -34.28571, -100.0, -34.28571, -100.0, -100.0]
+     probs shape (10, 6) sample [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+     h1 shape (10, 32) sample [0.0, 0.0, 0.0, 0.0, 1.0, 0.99991, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+     h2 shape (10, 32) sample [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 0.0, 0.0, 0.0, 0.0]
+Saved comparator-only restoration; W1 changed entries: 316
+Downward targets at ball (6,5): 7 3

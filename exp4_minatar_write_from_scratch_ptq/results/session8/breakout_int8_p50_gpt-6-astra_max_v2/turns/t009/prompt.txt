@@ -1,0 +1,6 @@
+Python run 4 of 300 (exit code 0, 0 s):
+Wrong-direction gates firing per probe: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+W1-only h1 first six, selected probes: [[0.9996, 0.889, 1.0, 1.0, 1.0, 0.9999], [0.889, -0.889, 1.0, 1.0, 1.0, 0.9999], [-0.889, -0.9996, 1.0, 1.0, 1.0, 0.9999], [0.9931, 0.889, -1.0, -1.0, 1.0, 0.9999], [1.0, -0.889, 0.9996, -1.0, 1.0, -0.9999]]
+W2 changed entries: 24
+Agreeing-gate residual (weight algebra): -37.04724409448818
+Comparator magnitudes 4/5/6: [31.496, 39.37, 47.244]

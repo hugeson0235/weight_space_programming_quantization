@@ -1,0 +1,7 @@
+Python run 6 of 300 (exit code 0, 0 s):
+Incoming totals right: [10, 10, 10, 10, 10, 10, 0, 0, 0, 0]
+Incoming totals left: [0, 0, 0, 0, 0, 10, 10, 10, 10, 10]
+Bias equivalence: -30 b1 ticks = -10.0 W1 ticks
+W1 changed entries: 96
+b1 changed entries: 8
+W3 changed entries: 1

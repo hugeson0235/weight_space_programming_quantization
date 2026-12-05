@@ -1,0 +1,15 @@
+Forward pass 5 of 50 used.
+read pass 5: 12 inputs. Top 3 actions (probability):
+  0: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.998, up 0.001, down 0.000
+  1: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.998, up 0.001, down 0.000
+  2: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  3: original: fire 0.833, up 0.167, down 0.000 | edited: up 0.966, fire 0.034, down 0.000
+  4: original: fire 0.990, up 0.010, down 0.000 | edited: up 0.594, fire 0.406, down 0.000
+  5: original: fire 0.979, down 0.019, up 0.002 | edited: fire 0.800, up 0.184, down 0.016
+  6: original: fire 1.000, down 0.000, up 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  7: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, up 0.000, down 0.000
+  8: original: fire 0.610, down 0.390, up 0.000 | edited: fire 0.610, down 0.390, up 0.000
+  9: original: down 1.000, fire 0.000, up 0.000 | edited: down 1.000, fire 0.000, up 0.000
+  10: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.998, up 0.001, down 0.000
+  11: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.998, up 0.001, down 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_5/read.json.

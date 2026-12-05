@@ -1,0 +1,5 @@
+The trace files contain four edited-policy episodes, which will let me examine the final decisions without simulating the game. The new trial changes just six first-layer integers: interior current-row danger detectors now receive the same player weight already used at the boundaries. I’ll test whether this creates an earlier escape signal for approaching enemies while ignoring enemies that have passed column 5. Unnecessary escape responses to passed enemies would be a reason to reject it.
+
+```forward
+{"mode":"read","which":"edited","inputs":[{"cells":{"player":[[5,5]]}},{"cells":{"player":[[5,5]],"danger":[[5,2]],"trail":[[5,1]]}},{"cells":{"player":[[5,5]],"danger":[[5,3]],"trail":[[5,2]]}},{"cells":{"player":[[5,5]],"danger":[[5,4]],"trail":[[5,3]]}},{"cells":{"player":[[5,5]],"danger":[[5,6]],"trail":[[5,5]]}},{"cells":{"player":[[5,5]],"danger":[[5,7]],"trail":[[5,8]]}},{"cells":{"player":[[5,5]],"danger":[[4,3]],"trail":[[4,2]]}},{"cells":{"player":[[5,5]],"danger":[[5,3]],"reward":[[4,3]],"trail":[[5,2],[4,2]]}},{"cells":{"player":[[5,5]],"reward":[[5,3]],"trail":[[5,2]]}},{"cells":{"player":[[1,5]],"danger":[[1,3]],"trail":[[1,2]]}}]}
+```

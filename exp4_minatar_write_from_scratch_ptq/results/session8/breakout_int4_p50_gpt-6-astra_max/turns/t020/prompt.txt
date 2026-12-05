@@ -1,0 +1,38 @@
+Python run 8 of 300 (exit code 0, 0 s):
+Episode 0 score 57.0 length 10000 last100 reward 0.0 unique grids 38 brick count range (3, 3)
+  bottom: 9901 P [(9, 5)] ball [(8, 6)] trail [(7, 7)] action 0
+  bottom: 9902 P [(9, 5)] ball [(8, 5)] trail [(8, 6)] action 1
+  bottom: 9919 P [(9, 3)] ball [(8, 2)] trail [(7, 1)] action 0
+  bottom: 9920 P [(9, 3)] ball [(8, 3)] trail [(8, 2)] action 3
+  bottom: 9937 P [(9, 5)] ball [(8, 6)] trail [(7, 7)] action 0
+  bottom: 9938 P [(9, 5)] ball [(8, 5)] trail [(8, 6)] action 1
+  bottom: 9955 P [(9, 3)] ball [(8, 2)] trail [(7, 1)] action 0
+  bottom: 9956 P [(9, 3)] ball [(8, 3)] trail [(8, 2)] action 3
+Episode 1 score 88.0 length 10000 last100 reward 0.0 unique grids 42 brick count range (2, 2)
+  bottom: 9905 P [(9, 3)] ball [(8, 2)] trail [(7, 1)] action 0
+  bottom: 9906 P [(9, 3)] ball [(8, 3)] trail [(8, 2)] action 3
+  bottom: 9923 P [(9, 5)] ball [(8, 6)] trail [(7, 7)] action 0
+  bottom: 9924 P [(9, 5)] ball [(8, 5)] trail [(8, 6)] action 1
+  bottom: 9941 P [(9, 3)] ball [(8, 2)] trail [(7, 1)] action 0
+  bottom: 9942 P [(9, 3)] ball [(8, 3)] trail [(8, 2)] action 3
+  bottom: 9959 P [(9, 5)] ball [(8, 6)] trail [(7, 7)] action 0
+  bottom: 9960 P [(9, 5)] ball [(8, 5)] trail [(8, 6)] action 1
+Episode 2 score 27.0 length 10000 last100 reward 0.0 unique grids 78 brick count range (3, 3)
+  bottom: 9911 P [(9, 5)] ball [(8, 6)] trail [(7, 7)] action 0
+  bottom: 9912 P [(9, 5)] ball [(8, 5)] trail [(8, 6)] action 1
+  bottom: 9929 P [(9, 3)] ball [(8, 2)] trail [(7, 1)] action 0
+  bottom: 9930 P [(9, 3)] ball [(8, 3)] trail [(8, 2)] action 3
+  bottom: 9947 P [(9, 5)] ball [(8, 6)] trail [(7, 7)] action 0
+  bottom: 9948 P [(9, 5)] ball [(8, 5)] trail [(8, 6)] action 1
+  bottom: 9965 P [(9, 2)] ball [(8, 2)] trail [(7, 1)] action 0
+  bottom: 9966 P [(9, 2)] ball [(8, 3)] trail [(8, 2)] action 3
+Episode 3 score 267.0 length 10000 last100 reward 0.0 unique grids 39 brick count range (3, 3)
+  bottom: 9913 P [(9, 5)] ball [(8, 6)] trail [(7, 7)] action 0
+  bottom: 9914 P [(9, 5)] ball [(8, 5)] trail [(8, 6)] action 1
+  bottom: 9931 P [(9, 3)] ball [(8, 2)] trail [(7, 1)] action 0
+  bottom: 9932 P [(9, 3)] ball [(8, 3)] trail [(8, 2)] action 3
+  bottom: 9949 P [(9, 5)] ball [(8, 6)] trail [(7, 7)] action 0
+  bottom: 9950 P [(9, 5)] ball [(8, 5)] trail [(8, 6)] action 1
+  bottom: 9967 P [(9, 3)] ball [(8, 2)] trail [(7, 1)] action 0
+  bottom: 9968 P [(9, 3)] ball [(8, 3)] trail [(8, 2)] action 3
+Late interval W1 changes versus full interval: 108

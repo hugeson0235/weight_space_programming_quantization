@@ -1,0 +1,140 @@
+{
+ "id": "resp_05c503f3e2d8e00f006b0e8bdfed1087d0a2926d79561521fe",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796115424.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_05c503f3e2d8e00f006b0e8be1f1ac87d083b5bb9842c8e10a",
+   "summary": [
+    {
+     "text": "**Reviewing sensitivity adjustments**\n\nI\u2019m thinking about how stronger negative offsets might reduce global sensitivity, which could be a bit too lax but could work to restore balance. I need to treasure the three rows of distance from the top boundary hazard but keep in mind that it\u2019s suppressed. I want to ensure my probes are symmetrically centered. Oh, and I need to compute some comparisons later. Good diagnosis overall, and I should also parse those hidden tables and save the probes for later use!",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDovx3YP4HVHLLHxNiFRTYw76W6_kSDW7es6lHJ_bqoJSjG0v5LIhCRqdGF_2q2QvZs5VxNjKyBQlMH4IHInI0HZ4c7Uq_jr8hWshBEqoCYjNFs_d8DE0FIv4WbdgO3MCouIAXp2tDum-Y9y6BxClR5qCMEVby7y2YUHlnH-jVKDHViPvDM3wn64L4vhxgKSNuwQOud6VQPteyB0rxh_OBH-L39gpTWKSjm0sFE_-g_spstKuYKo2kLiUNGjoltLAThaacP3pBCQyq0i-vFD_K0N5-E9WSDngc3Zc8_enSerAEqRgKSXZrO8Gv2Hf-POZvXqKymDn9SkRe5QDGIPBouJfuhEXAm2708ZraUOEKbtalmPhgIcuk3TG3727qIvBUbGQ_8VzIK4CMCmT5gVG18zP7ev4m1RfJPleFSlcWpyTYnIG0E-jN6IBldxliXPfM2uOMFRv95_uK_fIPMZe0Ctfgz9lJRYeX-TpjfOhOZ8INMDcwjCX1veTM9WoN3E7ZDYry3A-c921CPNCnJ3uoVCkm14pDrL5dxR6DlpBT7dXq0T4K_I_KADVjRAK8KjSjKI2t_VOMHloA924Lli1yJPJrr-M131ZkZuQ58X-OHfUuNHma1bGfnyqpxW5EKEFVP_I5k_m5C6WTVW9upFswdNG7zUqEIUY_D7ccR95soCe64WUri3RopRP5DmlDn0eQ8k40v9QejGR-wqhH0mjqYZpe-x236jvQNfZxTHAPRkHh-P1IghcsRXAiQJlJfSTUlZ36ptahmVOrhXhJnerWkE_Nvzh0VHYYb0VvumTiVD6QdBYhxaaSX_vRV9iUCYWfEqVdmfzQNS-DLvhSZK_VupUy7G936pXYZJK0PeW8NMqMbtp3yd4qpHDq8lCkhYiDuaFQ2xqZ-R74xDglzvjclq8Mre4vop1feQBpAiV4fWtlgA6DCwusliAdgg8Z0oprPVNL8OLSiU9K7D992KRGn5PwW_nYDW6BtSJZCvioz1SbYCja52ZqF7CTmjrH2Bb8uVkwXGDpxoVkFIOL3sH2hEQmqEkwLGkWrENUyvq3VkNFxCqh2HsygBNXO6n3PU1rhBCB00x4A1IxuIR2vQBL1DL9ePKi-NF_BUg1_xiehKHEUIakd6k0GraXh9OCjW_TBz22NQDcEkG1U6eqbH18lJOhrT6dByUA1Sgr04rpDN5WR2zIz1gawlYflG5a8E5utEeQJIikfBQQZr5hDjhUXk8i5Z3cX7Az4fwhzJmLzpoYQ9YieKM87dwIVBaKX89iH1JKfoENeDj0SpNo7jYT1RqDjS3Qo8P_xDMQdVl77ADVuQxEkfGRmqCfDcSCriaSnUNSPvga06WfY-gSCmPlrDSaC_-UwhslclLyIl24Be3cE4mx-QIVn-kWFPJHgaACGUewcP51KxWno_qnP7P-WRK7RksMcZlMkWRkCCPlAWE-AgJCb8_2uzb2-6QxOp3ZwlN376_Hc6OJdAEQZ3dBgPZ5I2OFppAEAcqyg4PZboZivmCHxF-vkzRDien178uliK5X0cOkc9kMiBxMQwWymxAY3--C6fi5NX0k6lvBpw4El_ccbtnfHovm42TRxZmZ1PmU1hy6mHVUY6ZkYkWNX8zWx8X4cn1Rk_9dOtjJy5XBthehD2Qh-ArJBJi-uFIPKs7IIPUhEp4o3zkVO2bYWhdaeccDxRRWK2xF4evSlWfIO7A7hgwUW5eGBVjgfhwWcoQW3esdrcJjF7CkZcZNDr4Mcjeq6hultSfITL2fkPhY3QUdTkr1UINM143F7K64nvCQqu-mAWH9-3ep9IWaR9M1fgParhcJLBwjCloBOx2idhXBQ6h3AaItBXQcenmZo3Bh3pJZHYt-mfjBg8NY4wp87M-ynyUIlUmudBiTg4rsER1DaWkBrOhcfsUtjzSSXkjicGjxH5PmMNfPh6O6afi8EiPmSv6mO3sQ7ROIl8lVk3gaA972-U30XCwkSi6-SnYsGumtXLFloB7jAqzYjBEYCJEP5fjsrFOB93dMyLYNmNfzh2Y_prOqcLK258rgN7zURIHre0tf86iKvw4PDblozHSo6wIzGwDSkd8nGvWITON9KQm6a0W72Mg8OrAztOQWAW7xFWWD88UXWilU18vprQqI9oPZnJDRttxUii6wvY-UlIK8N4Mp2ZgsEBpSDWjjjGQKeji4B7wMulEzwyWxRRB4v9F4HuvYyJEPvtEs9QxJVs1xjUhvS3aYWAWThgtD3CLpBi_3OC-EhwJC4Tt3kqW58rSuVV9_ICmTB4Xv94y4hDusUOhqA5ll3TFjTSUDRRnzHlcUGKMHArvULvKBylLpx0Z7ImcLEzo8CMivPLYujiwwl3GKztmi6LPx-idHlU0_-g-GczYza1fIyhfGeDxcJjO4sVkLiZGiWTh9_d8FB_9P7ZYs9CrCTijaw7KMA7AFG47uJfw-9Mk-Hm8ED4JPe1KvzyEQsKFnXQLtSh_hkIuz0ZFpERriz5tV1S8FUX0RUCLazNKk-OB2luRC7V_ALN8hlo18k8X5BlIapNJM7HyW8fQ41r1YtXwiSNc_BamlX7a_yzVBiu-28Rph9lsL9p4rGc7hCpLzfeTaWmREbClltIYckA_1_wqlhWt3ymXtebacrsz_v6xtWFpLLf7tCqLB117pGbJo1JOh_eVrsLrYr2nVzQb6I8tJ-CgOnUM7Uz79qZEC80IC7nESWI6g28GHINW1-ZJKEi4xYY2b1otEZ5Us0HrMCRYEXGCRdQDRJ8_yggC3lEZ5vDpayojIh59y8f3A2b3ZXtf4nFMqqEmkfWrRGR7D58DRQ6ClhBda9p-ph_UVFjFCqAoYZTbWhdQHG9vwCF3QieFh_jzZM9X7GloZqbVQOgIV6QaCkkZnpCPzNXgcieLe8guQkNgHmGr-K3-81xJVP_SLoF-LjOi7lZRrE4dG0BEXSN8NJzVMc7eqTIhl3SRiZq2nu3DwWFOCDU4DghN4hFPRaAw3duPkowRWiytWnLMNcASY-M7bc9EIq7kK1hKv0XH0j5ZMWnfjCvjaIc1PNHV26dlFeepg7Oeny_6XU1dZ9MlRfVi2zXShoTEpWBLv1vOILAInWBKJFJeHJ2HspZEkPQKoFGthUmbx1NGYdzb2PExlpPI6G4yq0S2fQ8c5qIjVJRI7p_z3SLWw52EWoYPFHFEjW7i6HMjkO08lce95j41Kk2ZobP--Zp3sonsY4EZuF--H-v36UiwMtR1iL3lmg8bstyhiNOD5xxCaEckclQ9id4zdzI0QlFAGaVXyhWEzLpHL1H3PR6qfZUAsguCdRjMduVzAAOqjBjV1EAixMUSgN0EIFymOXXM2byafLsszC2WwkoUn91-2qQxxoBOiHnc_XtnFnGZKhWyfd0rQHl8jfZtKeuufg3JKa5u5b8OzVWExTvQ5Yq1goZJQpFo645ONRVf9aFzM6YRrzzOsx1a17-3xcpGlFIBDc54DsuqJSbLrC4zUV65uvSBlpjYhZtnKyptJC2v3U6ZBlBVvx5NjPyWURoM0c72B4f-IHxEzSVFoLb1JRe90fRhLL9m8KTMsLcjzubjlIxv-XMKJsQp9XNh6MinoWPMmcvUChVANsE9FwZjsXqzQWu_-sCCTSDYCMqueSb-O2CXEALV42yOVTf1B_vIwjKtYas7LaMuav0mQL6azNPdiJY0fUeOZ-w37Fv8SS0x-diFgrZy0Wyu4V8rQw6PJr5C20o8XPtHOQ18-hYgn70rfZuKzXZsc2E87LAVoy7StmLDYGIOQ1moCIJoI9CmfSWVdMrgATwtmUpdZGKar9bGoPoQunX85jc2peDPMx39MXleWooeo4zKVBTx6mnkVixmFsHCAuyiHuitSlvyWG2JpHFqRQXcBPbi1l6nkCYLyEFueVJe9cyfaF9Fg5G8DcegsaARyp7tP6bHXyoS9oQCZaliLCbtnBgRqB98vRFkN7KfXrVwD3hi8du0ItAxa6Y40HCleX3C5dVLKNPRhm36CHq5O25pbDuBYxxaP2FxsjCQplbB_OgKwMt2oP_FkwMyQ1OFTqBIetGX4i_R_DdgacJTr-HPGxt0GWOf4D0FfUsZ47Dxcrca1ytlouQ5n2VzNvTrbofw9DQip0Xzlfz_B_FT7C8HfmQvIjZGBwLoztTREmheu3hen6kTfv4xEqyihfJWIkRUSVlvSDD-lW8VizIPcZXdCAGVbnCcGYHku2bDhOlHW2aE4BwGgmDjtYpuNZf-1xTlBF1zphY3pLoHpbeGF84zJ2l9nHePwfaBRiasdnJHzQuwbBf5qFL_cMuAEei2_vYoDTTab9DOxAYEaOI3uzsYkDqIOVvRM8QYuXwOs3DO4U8VqHtRYQv1TXzLwQPKRFfh51mUSH5BlQOwshSCF4l0YlMW5W8TPt-PEnv6ebzLprbyfOtlJbWiex8oNrU8rHLdnMZ01e8UkuRK7sJ83NSPnQSq7vGmXm01-scRgUzze1OcpzWzivLtufiVmoz3wbAjeoDcvTPRvfijUVJ-4hsvd6M72lE-RoXnW_88J2cjuTpqguRl1O_0bJo6juk94OdHIhdTeIT4hrBzBK2Or4qRMIqQxX6KMDT0qfgii2RCUybKLFIR201sDnaMNd-W6-EDcvGb7iD2OrhyDB2poi9Fi2RkSMdKIKJCNRjnEIWJ448qvmbgOKyy2_RBKvpT6u3AYUJsQaccj8nRhecH-y3p9Hh4SKb0hFIOWJULYpv-C2PIlLgF16GSbEQ8P8y6Lj8i2OFizWexbL8CL_8pi3WWNMvxaiC4a6o8605HJlVW6-OValm3NW_hBNhRchjdoHI5Kagfg22Ul578FOOxUoT24M3RI-yzt7UXUYKiqB9UrJKrYwFDTSgJ0tT2R4JQ2ls3uZQFwe9UYBsAxhirv-9nCAdwuvHMZ_kUFQaJjwCOr4g7DLNnP0LV2qlHfLQo5GOZVvgQKXkUy6z0IWh21WViOGS7Ofi0r92r8kBw6KLUqNUbilyvbdR6TctaVr21TYBA7YqrAlhy6UaOKjobE51McWWT5nIq5SPfCL5bzdpnooNqYh3hbEh0UgwyVEcR6ZgXAzrP9m-5Q27Eys683KN9q2iVt-DipBUKtkPduc4N3bkugQjC1PdwTij1MR9FRO0qZaqwV8vBR-kfYodOGT_aS_elovVxzsOvebyNOYEi1Zr6_XyAys9hGdSgNArRSo6j6Q73SS0s-Hnk0DIX2TzTqmx5hVQqBZOxeqAluZBt4dbn-CGmRTes5qX9fckInyGke3GqdN474BsguOFNH22NE3rvJ-i8fmpY1qdNinjbTuEfkXOv2j3nB7S60aVtBLlmSSA2CgUIrY7Kmfnqckdze89H3aMvG_Y3e6Frp2IOMZimHzxgnRZ8QL0FlTsI5OIn5Kr6zibWBmTny6UAk2BA-1DQkcnQouOBuN74QXmZ8F_AVjaMlDm4dM8yiu1vKKDigswuwJueyCWMwWWF_eX58rbmwM8mHI5w7mJnugWpoEcymz3Y2kBdgxUuKndVyywJVy_Ta2sTdvnMLPuxRJ1-d9CoU1FD-YcwS4fKGRPhcqb1rXkiPUtUbvfAtx7hv3NEbEAweyR8OSqUrwSinGN9i_58v-rYya3rt1OIphUXKOuMCyeApWnXrvAVddg6DG-uqUTRTZgA393lhKVckSvMLpm8IMz9X3XSJSJdipmioHt3DuvLRUmLurvm58gk-6OjSpmoMP-mhJZ2h15eCUyFsY9ZvPvu7iuWSG9SxeLcWTAQx__YF9g5DTNVjZZPLcrsKajrHwjOVIFV4Ltr3LrvgVYdV0cP4mvBLl-Y2iji5oX3viU-fc7IpFvXge7K5sDyDgcTEzeVYFXI6LYfly8MeGO_j54-_sefeh2xdBxdMq2VIWfzhy2g69dFjU0mrbFBb8n6Du2Z_aVYFvL4hZKtE87oo_UDVpGMomBiV-IvDGFmSN4xZQuqIl9EH7vOYeDxSYe6pq88snk2_I5JuW1Rr7O1mTk8C31OzK9ZgQRpzloraRb9YSOKg2pX8JQydfqR67gNtJ3Dx5UwAjrHQpFFTuGppRxarqNLpEcDCLjdAVOixGXLpqEnGa2CnHmjHY5mN7mozpLgQ3tSpLU5ybVs0cE3LQaRtcFrI3QX2PtDxv6sEdmU3ymp-e4XVeMjlRKCoYhptddaMknZTCe8r9dSOQqjP760E831v7W4SRvW1OUmtABmnK_x8CoiGgYVdZnDY1n_QR5XwpVOPP9nAzmO_txWBI4EYYZL1MB-kJfQ1geCXTQoOA9qhEa9E6BnFE61GjDg7Ocf7wzPR0VjHGqtqsxjaJIkLtL3zSe3QLGyxNhP_Cf0tHwz-24sT9GDDPiEw-Fzh5vgLyOY11ghDM41FZXon1KfV5rfeRS5Y2ooSDnX0fBoF_cLdzQbu3hT81K9LfXXR_XIpbbc09mz6mVvaPnnhl6Piri5WEsAbKNir2x6dHbJuPBbNsjiQHX3IXLAK03acc8uEqt8g0IZ0b0aX3Taits0sRRw_I2G6SA5_d6ekxhb65pLHrX2bJ01q465FdIZy30kW1syqiNEJ4qWHhpWYYeqMzmk2Ai5FswOUqxMaOl88Qnag5j3tVG8Ugbza0u409i-2mBrbfCXlVXA6xtAdZWUKz4uLIm3Zz_r836aTQzPCyC2vOz3JOdSmYQdRgY5KIfNooF9TXpBxgFrBj1kKDjv1tGI1BkKXBVb4yWLs-X-zwZtKPqXbg-7Zzk_tj4CbER5PmR0_y3InxPBbJVjE41Xdkk_kQrUzn9bVkYFJo8KeWHSIV0quNxuruoTd-RuukGQT7nmO6REBKB49VpLBriaHq0bLMKlsc0P7vU3D3T0yo7-YBfxg3M3W6yYrHLTRh7jUaqirGJ18rQB3wCYLwdfyaF3qkDjDv9Ef5SUj_OreZbjXdXFBVafu0aKYKq2fIqvO7Vkh-hPRf-Sqvs1Q6zhkINjbxUHymfYBE3bvViXaoRIPJERP1LRg76MswLeL0tLlv4Jqo42ohp_5u6z3U-AagNL6AepXrVpuLsk7kz-DoejykM8Owa_YfhzHSpJbdF13iMSHs7i-7KTr4_-d4RRZBD-VVOtuTuGJgUnzklCT9AF52_kEG1lTEbHndGPNHOWFkF8wx4mnZ1XWA1dziMzRd7a6O3P-63hVYtIUdXfOGyHW3OeapCWygR6nzz-i0LyzxPsS_5jkiLx9R2t7ryZqYsiN_7mia0-KicIcAqjTsIlPdFN2FMQiCeImruZGwFm3gkWjczHhcs5pTySB7PtfAIyIT3-yQ9cMAqKkoToP5ovJHXXK5yvureqpyaOIl-awq2IkMzjrkEnG8qAsWs0_hHZOLurcXIr0A-pQR9-DkDQkOY_KiTv1yDjLtrorgzgqKsU6nzsKMGD-zfnRp1RNj3yoexKpLIdFmZtB9vaU52pzUEa0MpRMYokHdJAn7SUM0Ut9PXoounUrbwNiQELFEo4ZEN0kdZeyHmTnWN3kvPRb1xIwAvyhEeOrjF7ceKAl8PzSc6OKUtck8FkVvEbC47y4k-wb1eqVowXWRqnKoGGiLjUE5h2PvTgW7R_tl1gpkv3IPESMd9tqubtX0hDNcJ110KO4CW-Eb_2-yCiQ6Y4qzkFockjI3cQQ4SSU2qSxwGsCli3LGe9OEcI7p1A-bfHfF-j3dsuTeruxV8c6DPURB3pls9maCt3_iWAWPvb2zr1ncovZdX9pMNZVgWjLfwn4jVIl81cOAAeU81X_gX3WyfhnZatPcRfnj0pMD9SdZ09omewzOXs_gonvKGvaNP8oByJAtZQbnsXuaSEbrw3ErnBwvR6e0jIpVI2tqgyRu9t9BZM5Th473IkmFuKUA6uY2kh6WsGMNPcScOZ_emeQ4TEClzvnK_Tr3eU0QzBkReT3BisFYNrbWwRIuxA-YWlAZJYDDaXlwqfRA9VjiWah5jSdNIL_yQj8QHONx6yyEBPOuAUwEr52Sti9haw0vrkHwhaguOLVvaMEzao6XlNU2mXDg4yeNsi82jEzj7UjB5vRd98roSHbGw=",
+   "status": null
+  },
+  {
+   "id": "msg_05c503f3e2d8e00f006b0e8beff1f487d0a630776f944d3989",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The probes confirm that treasure pursuit depends on an irrelevant horizontal detail: with treasure three rows above, moving it from column 0 to column 2 reduces the up probability from 99.9% to 92.4%. Approaching enemies suppress movement toward them, while an enemy that has passed column 5 correctly loses that effect. I will inspect the hidden activations to identify which thresholds cause the treasure discrepancy and quantify the danger-pool imbalance. I will then test the small danger-bias correction separately, so its effect is not confused with the treasure repair.\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "commentary"
+  },
+  {
+   "id": "msg_05c503f3e2d8e00f006b0e8bf326d887d096133d411fdf319e",
+   "content": [
+    {
+     "annotations": [],
+     "text": "```python\n# Hypothesis: the controlled READ identifies distorted treasure band thresholds and a shifted danger-pool operating point.\nimport json, numpy as np\n\ndata = json.load(open(\"pass_2/read.json\"))\nprint(\"READ structure:\", type(data).__name__)\nif isinstance(data, dict):\n    print(\"keys:\", list(data))\n    for k, v in list(data.items())[:2]:\n        print(\"sample\", k, str(v)[:1300])\nelse:\n    print(\"first item:\", str(data[0])[:1800])\n\ntr = json.load(open(\"pass_1/traces.json\"))\ndef cells_from_grid(grid):\n    found = {s: [] for s in \"PDRT\"}\n    for r, row in enumerate(grid):\n        for c, cell in enumerate(row.split(\"|\")):\n            for s in found:\n                if s in cell:\n                    found[s].append((r,c))\n    return found\n\nprint(\"\\nLast 5 retained decisions in each baseline trace:\")\nfor ep in tr[\"episodes\"]:\n    print(\"Episode\", ep[\"episode\"], \"score\", ep[\"score\"], \"length\", ep[\"length\"])\n    for st in ep[\"steps_kept\"][-5:]:\n        ce = cells_from_grid(st[\"grid\"])\n        print(\" t\", st[\"t\"], \"P\", ce[\"P\"], \"D\", ce[\"D\"], \"R\", ce[\"R\"],\n              \"T\", ce[\"T\"], \"p(n,u,d)\", [st[\"probs\"][a] for a in (0,2,4)],\n              \"a\", st[\"action\"], \"r\", st[\"reward\"], \"terminal\", st[\"terminal\"])\n\nwith open(\"notes.md\", \"a\") as f:\n    f.write(\"\\n## Pass 2: original READ, 32 controlled inputs\\n\"\n            \"- Empty middle board: P(down)=0.506, P(up)=0.246, P(no-op)=0.248.\\n\"\n            \"- Treasure three rows above: incoming col0 P(up)=0.999; col2 P(up)=0.924.\\n\"\n            \"  This changes only the erroneous q42/q43 incoming signal.\\n\"\n            \"- Approaching enemies suppress movement toward their rows; outgoing enemies correctly cancel.\\n\"\n            \"- Triple-threat probe selects no-op, consistent with comparing pooled hazard penalties.\\n\"\n            \"Forward passes used: 2 / 50.\\n\")\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796115451.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_05c503f3e2d8e00f006b0e8bb5c1b087d0ac4d0deac84b6bc2",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 19004,
+  "input_tokens_details": {
+   "cache_write_tokens": 2734,
+   "cached_tokens": 16267,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 2734
+   }
+  },
+  "output_tokens": 992,
+  "output_tokens_details": {
+   "reasoning_tokens": 365
+  },
+  "total_tokens": 19996
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

@@ -1,0 +1,17 @@
+{
+ "statements": 38,
+ "applied": 38,
+ "errors": [],
+ "entries_changed": 57,
+ "clipped": 0,
+ "rounded": 0,
+ "base": "quantized.npz",
+ "usage": {
+  "input": 10438,
+  "cached": 0,
+  "output": 21388,
+  "reasoning": 20718
+ },
+ "seconds": 587.056792974472,
+ "usd": 1.17378
+}

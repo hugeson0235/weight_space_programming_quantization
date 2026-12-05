@@ -1,0 +1,9 @@
+Python run 1 of 300 (exit code 0, 0 s):
+Files: ['.run.py', 'original', 'state']
+W1 shape (600, 32) scale 0.06299212598425197 nonzero 364 range (-127, 127)
+b1 shape (32,) scale 0.047244094488188976 nonzero 32 range (-127, -64)
+W2 shape (32, 32) scale 0.07874015748031496 nonzero 324 range (-38, 127)
+b2 shape (32,) scale 0.11976377982792892 nonzero 25 range (-127, 0)
+W3 shape (32, 6) scale 0.31496062992125984 nonzero 26 range (-38, 127)
+b3 shape (6,) scale 1.921259842519685 nonzero 6 range (-52, 127)
+Original backed up; notes.md initialized.

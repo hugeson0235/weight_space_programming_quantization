@@ -1,0 +1,21 @@
+Python run 5 of 300 (exit code 0, 0 s):
+episodes.json: per network, the score and length of every episode (episode i is the same game for both).
+traces.json: the first 4 episodes of the edited network; each step: t, grid (10 rows, cells '|'-separated; letters P player, D danger, R reward, J projectile, T trail, G gauge; '.' empty), probs (6 actions), action, reward, terminal. Long episodes keep the first 300 and last 100 steps.
+
+
+ episodes.json type dict
+top keys: ['original', 'edited']
+  original dict len=2
+  keys: ['scores', 'lengths']
+  edited dict len=2
+  keys: ['scores', 'lengths']
+
+ traces.json type dict
+top keys: ['network', 'episodes']
+  network str len=6
+  episodes list len=4
+  first-item keys: ['episode', 'score', 'length', 'steps_kept']
+    episode 0
+    score 43.0
+    length 504
+    steps_kept list length 400 first keys ['t', 'probs', 'action', 'reward', 'terminal', 'grid']

@@ -1,0 +1,20 @@
+Forward pass 3 of 50 used.
+read pass 3: 15 inputs. Top 3 actions (probability):
+  0: original: fire 0.891, down 0.109, up 0.000 | edited: fire 0.891, down 0.109, up 0.000
+  1: original: fire 0.510, up 0.267, down 0.223 | edited: fire 0.799, up 0.109, down 0.091
+  2: original: fire 0.798, up 0.116, down 0.086 | edited: fire 0.847, down 0.091, up 0.062
+  3: original: fire 0.779, down 0.161, up 0.061 | edited: fire 0.742, down 0.149, up 0.109
+  4: original: fire 0.591, down 0.226, up 0.183 | edited: fire 0.846, down 0.085, up 0.070
+  5: original: fire 0.644, down 0.250, up 0.106 | edited: fire 0.844, down 0.086, up 0.070
+  6: original: fire 0.956, up 0.044, down 0.000 | edited: fire 0.918, up 0.082, down 0.000
+  7: original: up 0.999, fire 0.001, down 0.000 | edited: up 0.996, fire 0.004, down 0.000
+  8: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  9: original: down 0.998, fire 0.002, up 0.000 | edited: down 0.998, fire 0.002, up 0.000
+  10: original: up 0.575, down 0.425, fire 0.000 | edited: down 0.594, up 0.406, fire 0.000
+  11: original: fire 0.903, down 0.097, up 0.000 | edited: fire 0.903, down 0.097, up 0.000
+  12: original: fire 0.873, up 0.127, down 0.000 | edited: fire 0.932, up 0.068, down 0.000
+  13: original: up 1.000, fire 0.000, down 0.000 | edited: up 1.000, fire 0.000, down 0.000
+  14: original: up 1.000, fire 0.000, down 0.000 | edited: up 1.000, fire 0.000, down 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_3/read.json.
+
+Your edited network now plays well enough on the scoring episodes; the session ends here after 3 forward passes. Reply without a code block: say what you changed, the evidence for it and why you expect it to help, and summarize the path that led to your edits.

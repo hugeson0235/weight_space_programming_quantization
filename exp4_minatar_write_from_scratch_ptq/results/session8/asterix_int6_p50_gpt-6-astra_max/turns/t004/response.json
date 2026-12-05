@@ -1,0 +1,125 @@
+{
+ "id": "resp_0e2d7759cba58bbc006b0f01a4570c87d0a4ccdcc4cc08a0cc",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796145573.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_0e2d7759cba58bbc006b0f01a6552887d0974e797bf626a854",
+   "summary": [
+    {
+     "text": "**Evaluating tracing values**\n\nI need to read the values and consider establishing a baseline for the play now. I\u2019m thinking of using two original 128 values for diagnosis traces. Is the best resource really 100 episodes or 32? I'm wondering if 128 is enough for baseline SE, maybe around 1.9 later for both. I think I can utilize PLAY original 128 pass 2, and it seems like no edits are needed just yet.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDwGoA1W9exvZ13GcmRI8O0QTuMEpGAIesg5HqlQpcqTeh9rrELtRiRkrfoH87xrMsOK8VQOPdKj1ZZ8AeSzPevZK9W-4oOFxDZZSVaXsZPLL4SYTgBYCwip97k96BPOemTkAN50JDWF86CDbo0RLNtLp_bjmiM9gvlCINrYJeKCgo5pWeJvqCk3yKn1RWjOFttZgYr97pohCnYR2RilFnRoRqud3jbMRuExALyM2kLFRx7JlfL3_ucYOkOXyiqnWVDPVfhiJsOsqvBdXlavWPpgIMszlxrYY3moKzbYbU3ZMr4XtX0Kr7RTu4E8Edzy1qX9Belq9EhnW-64GK_uRvJbDpodzsSuvzBl8css-Q8o4AZx4xo9bH5nRadvNzJfqiSVkeS_TKB4vUxMt5V0Dcv56ubVgwPFFvMpK9koPap_0gQFUxBWV2PN5hli5uipLmq25n2q3cXyMos8gUScMXsL9gFo6RS1NbRCfqhn-vXQIuuHfY9N5sFVs97Oz335FODybT5fnAPF7M-fW43WeWTI_dDBN2XbeHn9e8Jc5fgOGrG8awS0oy_ya3QhBb8tryi9NOdjHn-0fhqsK7fJQVfios809QTDSeB-S95TqdTgujL4jHourp0uz2slnVpoc5HPhzbrBysWdd0lDc8Hh3lp_xjE_DsZOz6hs_uDrFi2sidLh6qIsltkR-kPEAOj4IdzEdTo3VYmRQyXDiyu8IuBfif6BbXypOq2Obt1xYq0GrAJXSUnpev4KNxARNlYAXCLYv33POXaHNU-4YhO15wMvram4qYLgzZNiP9s5VrUDuD1fHEztx7a8QrM6vvWHQrtUONwQd_8Xvn6_dZTCwTfh0ksz_AdEC8VgscQ20ctdKUBJZ7Lpf6qTTLABf5ZKzhB2Dh9ADgEFWW-ttO7AWQ4FdYLXGlYDQoLwGoQDyPVSc0gLZ--QlZrwPY0XtKMLC8KHczl_JbF_20vVbWk3HWO5NIfmwzmgu3FCimMFy3pDUsWwy0ThsCNesK_yLHPqcOYQf1Qr-JgWmu4HSqv-j9dPGEUK4NcU2XXLBfsER0Sdp65HMbaAs9IZhNtyvy_vUgk8hMdoDLBwnK40KM8K9KkOxzYT2b13MZTytJkF1gTzohvJKTbZ5mB-o8XY7VmgHaLOq_7TuA2pVkHu9BDWtmPH8deX3my79ywvplRjfnl68fyeA-KxL_32QuUS07L08zo3A-xoAdzxnXrfqt6J-p1FeGbmhXt-8Ws6VtSWt-eoTq7NW0YesNxLctwWW4foYD3VElpwnszPeru6s9oZ3iciAooovV8qERh13PKjms2h_5gV25-E42b3ns9b4EFYOk2v1N5qmDfA6PTtyDEGDX8h-6aJ-aPFQT8aNECyg9HIoM41W0un0B6_GB34EOSdL9S-Q-Nk3JwqKiIiK8lLm0EJT3ULMSV6YRflD-UQn_RCdHcs5wqkQ1oEdxKXPROePugojlTGcI7Ri_IFUXopP7fqSYChWOFrBFs768l-jZ4bw1gTfLJ01C6HSbFNZnV3flTZgXyBNXj7whyYwyKoE7mEXQrpRpspHPvajUUm4kF7o08F_RV5zkWeG_brG1IIK8eycJ_0RwX4y4ju8HrAHme1Vj-EXi2bcF-VAppG2R28jkwYzspCi2mU0eODtocY4vq9EVIf8MKxCs2gBx2SRnWdhQyaObWqAC1B54ApK4cAx0XR7tyjYLsWr30AJ-wMKPX9LSVEpXTeAcHTr9a-ueKS6CcbmkpeAWmApp5pNVFZt02DYxQou34xtjXdYY6AQxgZd-yqadmsBh2lWOfnmB3iGwr4DbEjlm3P5ZXAejSYPGjoifFkfGI_qdPeohe-9oa8SJxs5bKbNw4OL3EPKo-PjFxNeDrkpU-Y2bW4NaXusDQkKo5JRfyZNK_vlEUM0tCEWOjZH7MAYhErMpq_qd8M_GuFBuMYvU_lTgQ78GpKhLelR77dVIB0CB4fxie9uWeKOoFZzo5m7rRI58-HiFbqRGnRO54Y1T8TFL6XNHI5HbqBzriWHo6KzQZSIukj1zLrL26hx1gprdvHK-jKQyVIPum1zKgq4QxVPhF4m5hJrCjgqK_Go81Y1Dx6WdftaStqN44Xxhex_RNsrtH_1XczHt-COl6NCWc0WgpYSrMwBkfrCfH7x16Hweaa6uKMcvY0Ea9hL8jSNKh-tDLt7mhdMibRsTeSf_Otz3LNdRUxWAuUDz8PUPAlNV27Uk9sadIvBBNFbmAzulTANEIRUhQ6qLFNJ7UFZUz_eAQNWXiWEMufOGoVCHyHfdC75RZmO_86MxcoS5cqa5Xkh-N8miN2KPCGq_jBxVvUtShP54r75d4nmb4p6tXK7zC9hNm6WllEP4iBA7sD5DZmgEmtjBHcS186EWd1UeFXXOHyk4VRxu4E5QKh714dsQwx-Kn6gX8MYk3W7_cmcFrLPwPB1f5i5IeCJH3oQoq920eHXHymS4FVwI0X2TycLGWK7CcuPfkYjaKmpmrKTUKdjbgF9qYDu2HTuSksqW2_fjITqusax6b6a68cVGMBGFBBe4cpIQscEBU3OJ7d_CmVLWi1kUapHmpVQ3h_q_vgL2hkIo-BrXw8fvUsIKY2lvpobIo9q5KvDZV8tlpYopba_sj3LVHDKlUK0rG9q5Dtu8CF9E01T2JkHjsb_iFFtDFlxQH0OfgwZBV2R-tTAs4JQjC91uDBTkKyfrCoAo_9d0vLdCp70OIWeQ1RTu4X2IoVDX9joRsiBgNtD7cqLy3mFu4qwuoPo_O7yRkw610bc5Jwn7H_SbpLJyKeG7PIiGFQ7EBOO4hh96S9ch6KF27NpvVKWbbteCEgQdwfod5Qcddm6G7YPnlLk6rpJCWbdxIKKEeuno2C3cFe14xv9oBCVYXknOHahAzVw57ovmgcEJRQNGX2tV8mYBUvdD_vacNiG-lBtZSNB1Bh6QXZOkjYYMjE4HpcjuR2FFp2gpBeTZa0rAk7YjEqwOc8FA1V7DrLxdXSPNH-GBY4MXTVdc_ldw7dJ7BQ8TXcQN_JStkwf6Tm9j3hHS-9HTF6YwbGEsAJcCT78iKQV4XGSbwSqrdX5PooBx7lTMhnt1LZVoUXzrUGaAr5YVsCMvTw9G49Vr1rSJSFZg5b258IC84ssTgJnuPGUq3Rt7-IjZwOOGciqXEvY4H6Va3H6ET03foBfAgOCmBHNkB94nmNHidmD_ul_m-gffa4Ssf_hT7mk2fDBONoGp5gYrFraAFRBqShe0eMdeMiFokMwudnYEX8A1XPgGEFvNnX4AUGQb2UnHt3thRz5BfMuRFyW-tQz14R4Ylf7wvOPiVdSixTJdqfnjp5hoe-6n0kQGuBZdD6boWSyOjznKibgLOxIRgG8DMpWIgE8JDD_1S-yYmC5kV_V0tA8fzBpVVcHiv0LYAnaCkOgtlInm52AxXrH0dwUZnXn0fjN9rwQQABjTUEcB_VMB4mJiobsSjDgpvttvSFny4ls6SepYlE-17An2jHQuO2zI77ZJBY5_iyuBzgr9hw8_64iuXZDX4ixbk3vHubRuNuOd00csPYCcCJKiESycHFPpYzQiEHDoisx41qzzSAQ3Vl6n-GE2ee8iK1jNNkj22sHIhEYpwLn8k55Ae5J_lvxwyVA7NghsAXiAnuWM_JDnD0KgvGEi7yzLI2F6VlBAZLyMGyNrwYags4P6dTkl94S6u5RGNHQe-LLPxr40RVh8zsm9415nyk8t6A4jXFenKASIwC_DfT4Ws9vO8tU2nb503DqRSw6Nwg4bwaAYo5Iq-vW-MtIyNnV5DoNOtEWzz1CEPfZDZYNyFZ24sWFzlmU3N-VETM3lNTrpBlHTPnBmi5uKt_wPRWH8lcOMJ5ekH4q9dp9oK4NYoJj7bVOE5t-Z99JuN9yJHOMwdcsloZ_dfb0PiRdJXe-UTR0ZVmnMRqR5I8bPIp8KbnE5YSVH-Ha4Q5DCDDnn512iXlMS9KcsFeu2nHaTAOYvULB4azFN2eTwCJl3_ooZFaHa4L2YaTZYBDeqOxr-gdBK4BCUeuuj1L931y5YXfkMdb8KR4s-YZdxQAPhCvnPyXG2TU9Fu5FKgkMff3D7xa-0zDZd7dmvYU-4CBQckllGtWeKUrZG1w8TXLNBmfDPwOJ5KI735MW9ZDk70BpkfVj_--qJrlk-Cw5RUC-w2LKQKpoWxGnlUjCxWYSWcMhjOynMLRf9Tdykvlr7OVVtP3TZ_G7XodMx1jeEmI--lcn17k3CI5v2npUvLueFkWwD-JZtrVEPS1237f_6nYM0RLz50br7hQfGS80m1QS6hyFdURmrEWQEUpG9NLV5nJA-eTgjx16-N0ZVc8LaLwKfxC",
+   "status": null
+  },
+  {
+   "id": "msg_0e2d7759cba58bbc006b0f01a8d19c87d09c06a2e79d27b999",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The controlled scenes show a clear failure: the quantized policy stays still with at least 99.7% probability even when an unobstructed treasure is one row away. It does escape immediate enemy threats, so the basic collision-avoidance pathways are still functioning. I\u2019ll collect an episode baseline next, then inspect the hidden activations to determine how much of the pursuit failure comes from the output offset versus the treasure decoder.\n\n```forward\n{\"mode\":\"play\",\"which\":\"original\",\"episodes\":128}\n```",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796145578.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_0e2d7759cba58bbc006b0f0191241087d08d900ca0226dcbc4",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 17289,
+  "input_tokens_details": {
+   "cache_write_tokens": 1471,
+   "cached_tokens": 15815,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 1471
+   }
+  },
+  "output_tokens": 167,
+  "output_tokens_details": {
+   "reasoning_tokens": 58
+  },
+  "total_tokens": 17456
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

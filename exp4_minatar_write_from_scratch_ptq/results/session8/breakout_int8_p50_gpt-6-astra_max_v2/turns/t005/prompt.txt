@@ -1,0 +1,4 @@
+Forward pass 2 of 50 used.
+play pass 2: 32 practice episodes
+  original: score mean 0.47 (se 0.09), median 0.0, min 0, max 1; length mean 11 (0 at the 10000-step limit); actions no-op 100.0%, left 0.0%, up 0.0%, right 0.0%, down 0.0%, fire 0.0%
+Files in your working folder: pass_2/ (README.txt, episodes.json, traces.json).

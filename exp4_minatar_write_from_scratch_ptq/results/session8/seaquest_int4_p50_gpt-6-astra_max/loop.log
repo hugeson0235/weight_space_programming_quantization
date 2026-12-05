@@ -1,0 +1,154 @@
+[2026-12-02T02:41:21] turn 1: multiple; runs 0/300, passes 0/50, in 9547 (cached 0) out 4013 | $0.30, run $0.30, 88s
+[2026-12-02T02:41:31] turn 2: python; runs 1/300, passes 0/50, in 13588 (cached 9544) out 616 | $0.08, run $0.38, 10s
+[2026-12-02T02:41:39] turn 3: forward; runs 1/300, passes 1/50, in 14548 (cached 13585) out 162 | $0.03, run $0.41, 7s
+[2026-12-02T02:41:49] turn 4: python; runs 2/300, passes 1/50, in 14837 (cached 14545) out 466 | $0.04, run $0.45, 11s
+[2026-12-02T02:42:05] turn 5: python; runs 3/300, passes 1/50, in 15518 (cached 14834) out 733 | $0.06, run $0.51, 16s
+[2026-12-02T02:43:10] turn 6: forward; runs 3/300, passes 2/50, in 19770 (cached 15515) out 2806 | $0.20, run $0.71, 65s
+[2026-12-02T02:44:17] turn 7: python; runs 4/300, passes 2/50, in 23021 (cached 19767) out 2491 | $0.18, run $0.88, 67s
+[2026-12-02T02:45:06] turn 8: python; runs 5/300, passes 2/50, in 25766 (cached 23018) out 2131 | $0.16, run $1.04, 49s
+[2026-12-02T02:45:25] [seaquest] validation check after pass 3: 3.69 ± 0.07 (6.8% of fp 53.95 on the same episodes; lower bound 6.6%)
+[2026-12-02T02:45:29] [seaquest]   paired vs original on validation: +1.58 ± 0.10
+[2026-12-02T02:45:29] turn 9: forward; runs 5/300, passes 3/50, in 28206 (cached 25763) out 998 | $0.10, run $1.14, 16s
+[2026-12-02T02:45:54] turn 10: forward; runs 5/300, passes 4/50, in 29793 (cached 28203) out 739 | $0.08, run $1.22, 25s
+[2026-12-02T02:46:21] turn 11: python; runs 6/300, passes 4/50, in 30783 (cached 29790) out 1287 | $0.10, run $1.32, 27s
+[2026-12-02T02:48:18] turn 12: python; runs 7/300, passes 4/50, in 36862 (cached 30780) out 4069 | $0.30, run $1.62, 117s
+[2026-12-02T02:48:36] [seaquest] checkpoint pass 5: hidden 10.58 ± 0.34 (20.6% of fp 51.34)
+[2026-12-02T02:48:42] [seaquest] validation check after pass 5: 10.88 ± 0.20 (20.2% of fp 53.95 on the same episodes; lower bound 19.4%)
+[2026-12-02T02:48:42] [seaquest]   paired vs original on validation: +8.77 ± 0.21
+[2026-12-02T02:48:42] turn 13: forward; runs 7/300, passes 5/50, in 41026 (cached 36859) out 954 | $0.13, run $1.75, 16s
+[2026-12-02T02:48:49] turn 14: forward; runs 7/300, passes 6/50, in 42569 (cached 41023) out 134 | $0.06, run $1.81, 7s
+[2026-12-02T02:49:27] turn 15: python; runs 8/300, passes 6/50, in 42954 (cached 42566) out 1462 | $0.12, run $1.93, 38s
+[2026-12-02T02:50:11] [seaquest] validation check after pass 7: 13.63 ± 0.26 (25.3% of fp 53.95 on the same episodes; lower bound 24.3%)
+[2026-12-02T02:50:11] [seaquest]   paired vs original on validation: +11.52 ± 0.26
+[2026-12-02T02:50:11] turn 16: forward; runs 8/300, passes 7/50, in 45910 (cached 42951) out 1376 | $0.14, run $2.07, 37s
+[2026-12-02T02:50:18] turn 17: forward; runs 8/300, passes 8/50, in 47875 (cached 45907) out 125 | $0.07, run $2.14, 6s
+[2026-12-02T02:51:04] turn 18: python; runs 9/300, passes 8/50, in 48251 (cached 47872) out 1682 | $0.14, run $2.28, 45s
+[2026-12-02T02:51:54] [seaquest] validation check after pass 9: 12.37 ± 0.25 (22.9% of fp 53.95 on the same episodes; lower bound 22.0%)
+[2026-12-02T02:51:54] [seaquest]   paired vs original on validation: +10.26 ± 0.25
+[2026-12-02T02:51:54] turn 19: forward; runs 9/300, passes 9/50, in 51572 (cached 48248) out 2011 | $0.18, run $2.46, 44s
+[2026-12-02T02:52:04] [seaquest] checkpoint pass 10: hidden 11.82 ± 0.42 (23.0% of fp 51.34)
+[2026-12-02T02:52:04] turn 20: forward; runs 9/300, passes 10/50, in 54172 (cached 51569) out 133 | $0.08, run $2.54, 6s
+[2026-12-02T02:52:32] turn 21: python; runs 10/300, passes 10/50, in 54556 (cached 54169) out 1208 | $0.12, run $2.66, 28s
+[2026-12-02T02:52:55] [seaquest] validation check after pass 11: 13.80 ± 0.27 (25.6% of fp 53.95 on the same episodes; lower bound 24.6%)
+[2026-12-02T02:52:55] [seaquest]   paired vs original on validation: +11.69 ± 0.28
+[2026-12-02T02:52:55] turn 22: forward; runs 10/300, passes 11/50, in 55885 (cached 54553) out 922 | $0.11, run $2.78, 16s
+[2026-12-02T02:53:32] turn 23: python; runs 11/300, passes 11/50, in 57264 (cached 55882) out 1451 | $0.14, run $2.92, 37s
+[2026-12-02T02:53:55] [seaquest] validation check after pass 12: 13.80 ± 0.27 (25.6% of fp 53.95 on the same episodes; lower bound 24.6%)
+[2026-12-02T02:53:55] [seaquest]   paired vs original on validation: +11.69 ± 0.28
+[2026-12-02T02:53:55] turn 24: forward; runs 11/300, passes 12/50, in 58812 (cached 57261) out 764 | $0.11, run $3.03, 16s
+[2026-12-02T02:54:08] turn 25: forward; runs 11/300, passes 13/50, in 60033 (cached 58809) out 123 | $0.08, run $3.11, 12s
+[2026-12-02T02:56:21] turn 26: python; runs 12/300, passes 13/50, in 60408 (cached 60030) out 4888 | $0.31, run $3.42, 133s
+[2026-12-02T02:56:56] [seaquest] validation check after pass 14: 27.54 ± 0.38 (51.1% of fp 53.95 on the same episodes; lower bound 49.7%)
+[2026-12-02T02:56:56] [seaquest]   paired vs original on validation: +25.43 ± 0.39
+[2026-12-02T02:56:56] turn 27: forward; runs 12/300, passes 14/50, in 65387 (cached 60405) out 1375 | $0.18, run $3.59, 24s
+[2026-12-02T02:57:10] [seaquest] checkpoint pass 15: hidden 27.47 ± 0.66 (53.5% of fp 51.34)
+[2026-12-02T02:57:10] turn 28: forward; runs 12/300, passes 15/50, in 67439 (cached 65384) out 190 | $0.10, run $3.69, 9s
+[2026-12-02T02:57:35] turn 29: python; runs 13/300, passes 15/50, in 67881 (cached 67436) out 1042 | $0.12, run $3.81, 25s
+[2026-12-02T02:58:58] [seaquest] validation check after pass 16: 25.26 ± 0.35 (46.8% of fp 53.95 on the same episodes; lower bound 45.5%)
+[2026-12-02T02:58:58] [seaquest]   paired vs original on validation: +23.15 ± 0.36
+[2026-12-02T02:58:58] turn 30: forward; runs 13/300, passes 16/50, in 70543 (cached 67878) out 2894 | $0.24, run $4.05, 73s
+[2026-12-02T02:59:11] turn 31: forward; runs 13/300, passes 17/50, in 73894 (cached 70540) out 111 | $0.11, run $4.16, 11s
+[2026-12-02T03:00:29] turn 32: python; runs 14/300, passes 17/50, in 74257 (cached 73891) out 3189 | $0.24, run $4.40, 78s
+[2026-12-02T03:01:04] [seaquest] validation check after pass 18: 27.78 ± 0.37 (51.5% of fp 53.95 on the same episodes; lower bound 50.1%)
+[2026-12-02T03:01:04] [seaquest]   paired vs original on validation: +25.66 ± 0.38
+[2026-12-02T03:01:04] turn 33: forward; runs 14/300, passes 18/50, in 77583 (cached 74254) out 868 | $0.15, run $4.55, 23s
+[2026-12-02T03:01:16] turn 34: forward; runs 14/300, passes 19/50, in 78996 (cached 77580) out 119 | $0.10, run $4.65, 11s
+[2026-12-02T03:02:14] turn 35: python; runs 15/300, passes 19/50, in 79367 (cached 78993) out 2167 | $0.19, run $4.84, 58s
+[2026-12-02T03:02:34] [seaquest] checkpoint pass 20: hidden 32.56 ± 0.69 (63.4% of fp 51.34)
+[2026-12-02T03:02:47] [seaquest] validation check after pass 20: 33.20 ± 0.39 (61.5% of fp 53.95 on the same episodes; lower bound 60.1%)
+[2026-12-02T03:02:47] [seaquest]   paired vs original on validation: +31.09 ± 0.40
+[2026-12-02T03:02:47] turn 36: forward; runs 15/300, passes 20/50, in 81670 (cached 79364) out 1030 | $0.15, run $4.99, 15s
+[2026-12-02T03:03:00] turn 37: python; runs 16/300, passes 20/50, in 83201 (cached 81667) out 465 | $0.12, run $5.11, 13s
+[2026-12-02T03:03:24] [seaquest] validation check after pass 21: 32.82 ± 0.39 (60.8% of fp 53.95 on the same episodes; lower bound 59.4%)
+[2026-12-02T03:03:24] [seaquest]   paired vs original on validation: +30.71 ± 0.39
+[2026-12-02T03:03:24] turn 38: forward; runs 16/300, passes 21/50, in 83706 (cached 83198) out 798 | $0.13, run $5.24, 11s
+[2026-12-02T03:03:32] turn 39: forward; runs 16/300, passes 22/50, in 85005 (cached 83703) out 158 | $0.10, run $5.35, 6s
+[2026-12-02T03:05:07] turn 40: python; runs 17/300, passes 22/50, in 85415 (cached 85002) out 3751 | $0.28, run $5.62, 95s
+[2026-12-02T03:05:07] handoff 1
+[2026-12-02T03:05:52] turn 41: python; runs 18/300, passes 22/50, in 20135 (cached 0) out 1648 | $0.28, run $5.91, 45s
+[2026-12-02T03:06:36] [seaquest] validation check after pass 23: 34.96 ± 0.39 (64.8% of fp 53.95 on the same episodes; lower bound 63.4%)
+[2026-12-02T03:06:36] [seaquest]   paired vs original on validation: +32.85 ± 0.39
+[2026-12-02T03:06:36] turn 42: forward; runs 18/300, passes 23/50, in 22273 (cached 20132) out 1352 | $0.11, run $6.02, 30s
+[2026-12-02T03:07:16] turn 43: python; runs 19/300, passes 23/50, in 24214 (cached 22270) out 1367 | $0.11, run $6.13, 40s
+[2026-12-02T03:07:40] turn 44: python; runs 20/300, passes 23/50, in 36579 (cached 24211) out 1015 | $0.20, run $6.32, 24s
+[2026-12-02T03:08:45] [seaquest] validation check after pass 24: 28.36 ± 0.37 (52.6% of fp 53.95 on the same episodes; lower bound 51.2%)
+[2026-12-02T03:08:45] [seaquest]   paired vs original on validation: +26.25 ± 0.38
+[2026-12-02T03:08:45] turn 45: forward; runs 20/300, passes 24/50, in 39094 (cached 36576) out 2298 | $0.18, run $6.50, 54s
+[2026-12-02T03:09:16] [seaquest] checkpoint pass 25: hidden 27.66 ± 0.64 (53.9% of fp 51.34)
+[2026-12-02T03:09:16] turn 46: forward; runs 20/300, passes 25/50, in 42025 (cached 39091) out 630 | $0.10, run $6.60, 26s
+[2026-12-02T03:10:47] turn 47: python; runs 21/300, passes 25/50, in 42907 (cached 42022) out 2885 | $0.20, run $6.80, 91s
+[2026-12-02T03:11:43] [seaquest] validation check after pass 26: 32.61 ± 0.39 (60.5% of fp 53.95 on the same episodes; lower bound 59.0%)
+[2026-12-02T03:11:43] [seaquest]   paired vs original on validation: +30.50 ± 0.40
+[2026-12-02T03:11:43] turn 48: forward; runs 21/300, passes 26/50, in 46916 (cached 42904) out 1853 | $0.18, run $6.97, 42s
+[2026-12-02T03:12:33] turn 49: forward; runs 21/300, passes 27/50, in 49358 (cached 46913) out 1235 | $0.13, run $7.10, 49s
+[2026-12-02T03:12:48] turn 50: python; runs 22/300, passes 27/50, in 50845 (cached 49355) out 521 | $0.09, run $7.20, 14s
+[2026-12-02T03:13:17] [seaquest] validation check after pass 28: 33.55 ± 0.40 (62.2% of fp 53.95 on the same episodes; lower bound 60.7%)
+[2026-12-02T03:13:17] [seaquest]   paired vs original on validation: +31.44 ± 0.41
+[2026-12-02T03:13:17] turn 51: forward; runs 22/300, passes 28/50, in 51405 (cached 50842) out 1055 | $0.11, run $7.30, 16s
+[2026-12-02T03:13:23] turn 52: forward; runs 22/300, passes 29/50, in 53137 (cached 51402) out 122 | $0.07, run $7.38, 5s
+[2026-12-02T03:15:13] turn 53: python; runs 23/300, passes 29/50, in 53511 (cached 53134) out 3620 | $0.24, run $7.62, 110s
+[2026-12-02T03:15:34] [seaquest] checkpoint pass 30: hidden 34.59 ± 0.71 (67.4% of fp 51.34)
+[2026-12-02T03:15:47] [seaquest] validation check after pass 30: 34.40 ± 0.41 (63.8% of fp 53.95 on the same episodes; lower bound 62.3%)
+[2026-12-02T03:15:47] [seaquest]   paired vs original on validation: +32.29 ± 0.41
+[2026-12-02T03:15:47] turn 54: forward; runs 23/300, passes 30/50, in 57339 (cached 53508) out 1085 | $0.15, run $7.76, 17s
+[2026-12-02T03:16:03] turn 55: forward; runs 23/300, passes 31/50, in 59101 (cached 57336) out 419 | $0.10, run $7.86, 14s
+[2026-12-02T03:16:58] turn 56: python; runs 24/300, passes 31/50, in 59772 (cached 59098) out 1913 | $0.16, run $8.02, 55s
+[2026-12-02T03:17:25] [seaquest] validation check after pass 32: 29.08 ± 0.38 (53.9% of fp 53.95 on the same episodes; lower bound 52.5%)
+[2026-12-02T03:17:25] [seaquest]   paired vs original on validation: +26.97 ± 0.38
+[2026-12-02T03:17:25] turn 57: forward; runs 24/300, passes 32/50, in 61898 (cached 59769) out 921 | $0.13, run $8.15, 15s
+[2026-12-02T03:17:35] turn 58: forward; runs 24/300, passes 33/50, in 63408 (cached 61895) out 218 | $0.09, run $8.24, 9s
+[2026-12-02T03:19:57] turn 59: python; runs 25/300, passes 33/50, in 63878 (cached 63405) out 4970 | $0.32, run $8.55, 142s
+[2026-12-02T03:21:02] [seaquest] validation check after pass 34: 32.82 ± 0.39 (60.8% of fp 53.95 on the same episodes; lower bound 59.4%)
+[2026-12-02T03:21:02] [seaquest]   paired vs original on validation: +30.71 ± 0.39
+[2026-12-02T03:21:02] turn 60: forward; runs 25/300, passes 34/50, in 69510 (cached 63875) out 2280 | $0.23, run $8.79, 52s
+[2026-12-02T03:22:58] turn 61: python; runs 26/300, passes 34/50, in 72555 (cached 69507) out 4353 | $0.32, run $9.10, 117s
+[2026-12-02T03:23:41] [seaquest] checkpoint pass 35: hidden 33.26 ± 0.68 (64.8% of fp 51.34)
+[2026-12-02T03:23:54] [seaquest] validation check after pass 35: 33.59 ± 0.39 (62.3% of fp 53.95 on the same episodes; lower bound 60.9%)
+[2026-12-02T03:23:54] [seaquest]   paired vs original on validation: +31.48 ± 0.39
+[2026-12-02T03:23:54] turn 62: forward; runs 26/300, passes 35/50, in 76969 (cached 72552) out 1817 | $0.21, run $9.31, 38s
+[2026-12-02T03:24:01] turn 63: forward; runs 26/300, passes 36/50, in 79551 (cached 76966) out 142 | $0.11, run $9.42, 6s
+[2026-12-02T03:24:53] turn 64: python; runs 27/300, passes 36/50, in 79945 (cached 79548) out 2140 | $0.19, run $9.61, 51s
+[2026-12-02T03:25:51] [seaquest] validation check after pass 37: 34.18 ± 0.38 (63.4% of fp 53.95 on the same episodes; lower bound 62.0%)
+[2026-12-02T03:25:51] [seaquest]   paired vs original on validation: +32.07 ± 0.38
+[2026-12-02T03:25:51] turn 65: forward; runs 27/300, passes 37/50, in 82463 (cached 79942) out 1998 | $0.21, run $9.82, 45s
+[2026-12-02T03:26:49] turn 66: python; runs 28/300, passes 37/50, in 85138 (cached 82460) out 1953 | $0.21, run $10.02, 58s
+[2026-12-02T03:27:16] [seaquest] validation check after pass 38: 34.04 ± 0.38 (63.1% of fp 53.95 on the same episodes; lower bound 61.7%)
+[2026-12-02T03:27:16] [seaquest]   paired vs original on validation: +31.93 ± 0.38
+[2026-12-02T03:27:16] turn 67: forward; runs 28/300, passes 38/50, in 87182 (cached 85135) out 1030 | $0.16, run $10.18, 14s
+[2026-12-02T03:27:24] turn 68: forward; runs 28/300, passes 39/50, in 88889 (cached 87179) out 112 | $0.11, run $10.29, 6s
+[2026-12-02T03:28:35] turn 69: python; runs 29/300, passes 39/50, in 89253 (cached 88886) out 2334 | $0.21, run $10.50, 71s
+[2026-12-02T03:28:50] [seaquest] checkpoint pass 40: hidden 34.20 ± 0.66 (66.6% of fp 51.34)
+[2026-12-02T03:29:04] [seaquest] validation check after pass 40: 34.18 ± 0.38 (63.4% of fp 53.95 on the same episodes; lower bound 62.0%)
+[2026-12-02T03:29:04] [seaquest]   paired vs original on validation: +32.07 ± 0.38
+[2026-12-02T03:29:04] turn 70: forward; runs 29/300, passes 40/50, in 91800 (cached 89250) out 218 | $0.13, run $10.63, 9s
+[2026-12-02T03:29:36] turn 71: python; runs 30/300, passes 40/50, in 92270 (cached 91797) out 1221 | $0.16, run $10.78, 32s
+[2026-12-02T03:31:12] [seaquest] validation check after pass 41: 37.99 ± 0.41 (70.4% of fp 53.95 on the same episodes; lower bound 68.9%)
+[2026-12-02T03:31:12] [seaquest]   paired vs original on validation: +35.88 ± 0.41
+[2026-12-02T03:31:12] turn 72: forward; runs 30/300, passes 41/50, in 94432 (cached 92267) out 3357 | $0.28, run $11.07, 82s
+[2026-12-02T03:31:21] turn 73: forward; runs 30/300, passes 42/50, in 98466 (cached 94429) out 138 | $0.14, run $11.21, 8s
+[2026-12-02T03:32:12] turn 74: python; runs 31/300, passes 42/50, in 98856 (cached 98463) out 1646 | $0.18, run $11.39, 50s
+[2026-12-02T03:32:46] [seaquest] validation check after pass 43: 36.03 ± 0.41 (66.8% of fp 53.95 on the same episodes; lower bound 65.3%)
+[2026-12-02T03:32:46] [seaquest]   paired vs original on validation: +33.92 ± 0.41
+[2026-12-02T03:32:46] turn 75: forward; runs 31/300, passes 43/50, in 100563 (cached 98853) out 1118 | $0.17, run $11.56, 21s
+[2026-12-02T03:32:54] turn 76: forward; runs 31/300, passes 44/50, in 102270 (cached 100560) out 112 | $0.12, run $11.69, 6s
+[2026-12-02T03:36:07] turn 77: python; runs 32/300, passes 44/50, in 102634 (cached 102267) out 6452 | $0.43, run $12.12, 193s
+[2026-12-02T03:36:44] [seaquest] checkpoint pass 45: hidden 39.14 ± 0.69 (76.2% of fp 51.34)
+[2026-12-02T03:36:58] [seaquest] validation check after pass 45: 38.60 ± 0.40 (71.6% of fp 53.95 on the same episodes; lower bound 70.1%)
+[2026-12-02T03:36:58] [seaquest]   paired vs original on validation: +36.49 ± 0.40
+[2026-12-02T03:36:58] turn 78: forward; runs 32/300, passes 45/50, in 109168 (cached 102631) out 1893 | $0.26, run $12.38, 31s
+[2026-12-02T03:37:06] turn 79: forward; runs 32/300, passes 46/50, in 112002 (cached 109165) out 150 | $0.15, run $12.52, 6s
+[2026-12-02T03:37:56] turn 80: python; runs 33/300, passes 46/50, in 112404 (cached 111999) out 2060 | $0.22, run $12.74, 50s
+[2026-12-02T03:37:56] handoff 2
+[2026-12-02T03:38:20] turn 81: multiple; runs 33/300, passes 46/50, in 20693 (cached 0) out 959 | $0.25, run $13.00, 25s
+[2026-12-02T03:38:30] turn 82: unexplained; runs 33/300, passes 46/50, in 21680 (cached 20690) out 199 | $0.04, run $13.04, 9s
+[2026-12-02T03:38:48] [seaquest] validation check after pass 47: 37.99 ± 0.41 (70.4% of fp 53.95 on the same episodes; lower bound 68.9%)
+[2026-12-02T03:38:48] [seaquest]   paired vs original on validation: +35.88 ± 0.41
+[2026-12-02T03:38:48] turn 83: forward; runs 33/300, passes 47/50, in 21945 (cached 21677) out 157 | $0.03, run $13.07, 4s
+[2026-12-02T03:39:05] turn 84: forward; runs 33/300, passes 48/50, in 22354 (cached 21942) out 500 | $0.05, run $13.12, 15s
+[2026-12-02T03:39:40] turn 85: python; runs 34/300, passes 48/50, in 22982 (cached 22351) out 1706 | $0.11, run $13.23, 35s
+[2026-12-02T03:39:50] turn 86: forward; runs 34/300, passes 49/50, in 24899 (cached 22979) out 198 | $0.05, run $13.29, 8s
+[2026-12-02T03:40:06] [seaquest] checkpoint pass 50: hidden 38.11 ± 0.70 (74.2% of fp 51.34)
+[2026-12-02T03:40:06] turn 87: forward; runs 34/300, passes 50/50, in 25225 (cached 24896) out 335 | $0.04, run $13.33, 10s
+[2026-12-02T03:41:06] turn 88: python; runs 35/300, passes 50/50, in 25812 (cached 25222) out 3065 | $0.18, run $13.52, 59s
+[2026-12-02T03:41:56] turn 89: final; runs 35/300, passes 50/50, in 29280 (cached 25809) out 1486 | $0.13, run $13.65, 50s
+[2026-12-02T03:42:01] [seaquest] FINAL (passes_used): hidden 38.11 (74.2% of fp), 419 integers changed, $13.65

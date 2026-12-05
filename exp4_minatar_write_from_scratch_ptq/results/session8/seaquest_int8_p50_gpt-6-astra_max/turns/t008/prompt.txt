@@ -1,0 +1,26 @@
+Python run 5 of 300 (exit code 0, 0 s):
+Empty-row measured active-unit preactivations and logits:
+row  z_fire   z_up    z_down      L_up   L_down  L_fire
+0 [None, None, -0.65475] [0.69745, 13.27616, 2.70866]
+1 [-0.7287, -5.96004, -0.6807] [-23.11872, 20.91184, 14.01092]
+2 [-0.75465, -8.66444, -0.75183] [-23.11925, 11.43959, 13.54276]
+3 [-0.82577, -0.7458, -0.74805] [11.68936, 11.50709, 12.33732]
+4 [-0.82199, -0.81693, -0.82673] [10.46986, 10.1685, 12.39857]
+5 [-0.78092, -0.81315, -0.74805] [10.53185, 11.50709, 13.08435]
+6 [-0.82199, -0.77208, -0.75183] [11.22571, 11.43959, 12.39857]
+7 [-0.82577, -0.81315, -0.75465] [10.53185, 11.38946, 12.33732]
+8 [-0.75465, -0.81693, None] [10.46986, 0.55536, 13.54276]
+Row detectors (on / off): 0.99998691 -0.99998771
+Diver detector no / yes: -0.99935009 0.99930785
+Danger detector empty / bullet c2 / c3 / c4 / fish c4: [-0.9952824, -0.7648813, 0.7648813, 0.9992857, 0.9946507]
+Oxygen detector safe / urgent / low without diver: [-0.9952824, 0.9946507, -0.9952824]
+Left-danger detector no / fish-left: [-0.9952824, 0.9946507]
+Matched target-row bias integers: fire, up-to-target, down-to-target
+1 [-100, -127, -102] diver coefficient sum 19 left-danger coefficient sum 3
+2 [-93, -89, -95] diver coefficient sum 26 left-danger coefficient sum 7
+3 [-89, -85, -91] diver coefficient sum 31 left-danger coefficient sum 9
+4 [-87, -83, -89] diver coefficient sum 33 left-danger coefficient sum 10
+5 [-86, -82, -89] diver coefficient sum 34 left-danger coefficient sum 10
+6 [-87, -83, -89] diver coefficient sum 33 left-danger coefficient sum 10
+7 [-89, -85, -91] diver coefficient sum 31 left-danger coefficient sum 9
+8 [-93, None, -93] diver coefficient sum 26 left-danger coefficient sum 7

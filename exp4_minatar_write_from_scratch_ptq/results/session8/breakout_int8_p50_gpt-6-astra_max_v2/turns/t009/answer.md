@@ -1,0 +1,5 @@
+The saved activations show that all three inactive direction branches fired on every position-only probe, so the gate-leakage diagnosis is direct rather than inferred from actions alone. With the revised gates, a comparison strength of 4 is smaller than the remaining activation threshold. I’ll verify that this weak control keeps the network quiet even when movement is necessary. If it still moves, the proposed gate arithmetic is missing something.
+
+```forward
+{"mode":"read","which":"edited","inputs":[{"cells":{"player":[[9,0]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,1]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,2]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,3]],"projectile":[[8,1]],"trail":[[7,0]]}},{"cells":{"player":[[9,6]],"projectile":[[8,8]],"trail":[[7,9]]}},{"cells":{"player":[[9,8]],"projectile":[[8,9]],"trail":[[7,8]]}},{"cells":{"player":[[9,4]],"projectile":[[6,6]],"trail":[[7,5]]}},{"cells":{"player":[[9,5]],"projectile":[[6,3]],"trail":[[7,4]]}}]}
+```

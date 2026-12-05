@@ -1,0 +1,5 @@
+The terminal traces also show why lookahead needs care: a future threat must not outweigh a safe immediate escape. This trial strengthens only the existing two-row lookahead, so I’ll check both sticky-risk states and a boundary escape with danger farther beyond the exit. If it blocks the first but also blocks the only safe escape, that would point to a problem in how the second layer combines danger evidence. The read test will separate those effects before judging episode scores.
+
+```forward
+{"mode":"read","which":"edited","inputs":[{"cells":{"player":[[5,5]],"danger":[[3,3]],"reward":[[2,3]],"trail":[[3,2],[2,2]]}},{"cells":{"player":[[5,5]],"danger":[[7,3]],"reward":[[8,3]],"trail":[[7,2],[8,2]]}},{"cells":{"player":[[5,5]],"danger":[[3,2]],"reward":[[2,3]],"trail":[[3,1],[2,2]]}},{"cells":{"player":[[5,5]],"danger":[[4,4]],"trail":[[4,3]]}},{"cells":{"player":[[8,5]],"danger":[[6,4],[8,6]],"trail":[[6,3],[8,7]]}},{"cells":{"player":[[8,5]],"danger":[[7,5],[8,7]],"trail":[[7,4],[8,8]]}},{"cells":{"player":[[5,5]]}},{"cells":{"player":[[5,5]],"reward":[[5,3]],"trail":[[5,2]]}}]}
+```

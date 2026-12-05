@@ -1,0 +1,21 @@
+[2026-12-01T17:57:53] turn 1: multiple; runs 0/300, passes 0/50, in 6739 (cached 0) out 5026 | $0.32, run $0.32, 150s
+[2026-12-01T17:58:03] turn 2: forward; runs 0/300, passes 1/50, in 11793 (cached 6736) out 408 | $0.08, run $0.40, 10s
+[2026-12-01T17:58:19] turn 3: python; runs 1/300, passes 1/50, in 12462 (cached 11790) out 502 | $0.04, run $0.44, 15s
+[2026-12-01T17:58:27] turn 4: forward; runs 1/300, passes 2/50, in 15204 (cached 12459) out 193 | $0.05, run $0.49, 8s
+[2026-12-01T17:59:21] turn 5: python; runs 2/300, passes 2/50, in 15524 (cached 15201) out 1967 | $0.12, run $0.61, 54s
+[2026-12-01T17:59:45] [breakout] validation check after pass 3: 0.58 (0.1% of fp 500.38 on the same episodes)
+[2026-12-01T17:59:45] turn 6: forward; runs 2/300, passes 3/50, in 18503 (cached 15521) out 939 | $0.09, run $0.70, 24s
+[2026-12-01T18:00:04] turn 7: python; runs 3/300, passes 3/50, in 20239 (cached 18500) out 754 | $0.07, run $0.77, 18s
+[2026-12-01T18:00:18] turn 8: python; runs 4/300, passes 3/50, in 21108 (cached 20236) out 648 | $0.06, run $0.83, 14s
+[2026-12-01T18:00:31] [breakout] validation check after pass 4: 0.51 (0.1% of fp 500.38 on the same episodes)
+[2026-12-01T18:00:31] turn 9: forward; runs 4/300, passes 4/50, in 22055 (cached 21105) out 470 | $0.05, run $0.89, 12s
+[2026-12-01T18:00:41] turn 10: python; runs 5/300, passes 4/50, in 22786 (cached 22052) out 282 | $0.04, run $0.93, 10s
+[2026-12-01T18:00:51] [breakout] checkpoint pass 5: hidden 10.97 ± 0.37 (2.2% of fp 500.60)
+[2026-12-01T18:00:52] [breakout] validation check after pass 5: 10.56 (2.1% of fp 500.38 on the same episodes)
+[2026-12-01T18:00:52] turn 11: forward; runs 5/300, passes 5/50, in 23123 (cached 22783) out 326 | $0.04, run $0.97, 9s
+[2026-12-01T18:01:03] turn 12: python; runs 6/300, passes 5/50, in 23710 (cached 23120) out 433 | $0.05, run $1.02, 11s
+[2026-12-01T18:02:32] [breakout] validation check after pass 6: 504.75 (100.9% of fp 500.38 on the same episodes)
+[2026-12-01T18:03:05] [breakout] checkpoint pass 6: hidden 509.38 ± 5.45 (101.8% of fp 500.60)
+[2026-12-01T18:03:05] turn 13: forward; runs 6/300, passes 6/50, in 24207 (cached 23707) out 576 | $0.06, run $1.08, 10s
+[2026-12-01T18:03:29] turn 14: final; runs 6/300, passes 6/50, in 25299 (cached 24204) out 610 | $0.07, run $1.15, 23s
+[2026-12-01T18:03:54] [breakout] FINAL (target_reached): hidden 509.38 (101.8% of fp), 440 integers changed, $1.15

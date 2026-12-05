@@ -1,0 +1,13 @@
+Python run 1 of 300 (exit code 0, 0 s):
+Tensor summaries:
+W1 shape (600, 32) scale 25.714285714285715 nonzero 340 range (-7, 7)
+b1 shape (32,) scale 0.7142857142857143 nonzero 1 range (0, 7)
+W2 shape (32, 32) scale 142.85714285714286 nonzero 24 range (-7, 7)
+b2 shape (32,) scale 59.285714285714285 nonzero 8 range (-7, 0)
+W3 shape (32, 6) scale 4.285714285714286 nonzero 8 range (0, 7)
+b3 shape (6,) scale 14.285714285714286 nonzero 5 range (-7, 6)
+W1 nonzeros per unit: [(4, 180), (5, 160)]
+Horizontal projectile codes: [0, 1, 2, 2, 3, 4, 5, 5, 6, 7]
+Vertical projectile codes: [0, 0, 1, 1, 2, 2, 2, 3, 3, 4]
+Decision-unit input nonzeros: [0, 0, 0, 0]
+Working-folder entries: ['.run.py', 'original', 'state']

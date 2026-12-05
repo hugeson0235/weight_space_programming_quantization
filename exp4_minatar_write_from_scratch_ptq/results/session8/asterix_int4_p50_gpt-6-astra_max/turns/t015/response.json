@@ -1,0 +1,120 @@
+{
+ "id": "resp_090494961e6759ad006b0f16baf83487d0adca0dad65e224e8",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796150971.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_090494961e6759ad006b0f16bdba0087d091865eb1dc050e95",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDxa_FV19rfggt86_pO9zonENfHAavxPaA-338AfHrTcP54lnKZavi4jWMJ5_sIVMQVPKyUqufZgQIRclf9QKj7x7W91b9QZD3WYi6GP6IluRopLxY_B7YmMLLlupEcB6xnH8KN5x_WnTet5VDWl5TNdLBvB-BTqOc5aSZW0ELq3Ur-yJav65VVA_BOubJF5UwanR3QZkMc8Ei1qKDahEUGCbtJQNiCXpyRim2pOzkr8eimaxnzJN62Zcy7mKmLCX3y2J3jpZi8ER7khPx7tU_xZlfHwA2NajRBj-Uj7ymzmvlddn6HYhefmJGFDWHjTa2z3xANd5ziNFGrXNM9roYVDvkCx-yunYdtlrjx8b2yTKo2nWi5kPSHjHGUrSfyysG_d8aFQyi7pz41htAA4GtJZec_pYuVpmc66B0DcyXrpjBvnXE8IE2YsNsL4fnIR2tDiT_vq63LWH3Zofmx4xv_9RW1p3rGwmKPPnLAjO7H3KG-GWEWRYIRI5IGXaWcrLUZ6YJKABpVvHAJN_25rb3TUFzWTfwfJGzFdSvaeyMWv23dKWdl17qeTcv9IKr6cNvI_xLBjHp662IzymVQQ5FoiMLF1PcIdWOxZQYeAr7YVHU_Hqx5-3G2vPulJS0wyVXB0WqQCSnLQ3nXc1t39qFEMiWfE1b0X1qw9DTUgQ9_sA4QXuPdtchXKgoyLg8kz8rXoFMfqfSkpIXnSgpAFbWyqMZXy_yFvR49CQlSdBirG5KES-1tF90JxeSs-m0IrZh_5zDuqiFEN5LcXhFg-PP6XAMKSsXYP9hXQWPGhQUEekGtDrm9Z67ydT2vyXSUnliAOjnSaqK8vvpgzHn0CzMMw5IOKxP6Fa-jaUXOfNOycgGsWly-Gl8pGya5e6isbPeULRIpq_AAdwoQ7SVv62ohEOHd4rEhRGGVdJSKlEBZ8t5ROZgTEXLutKQ_pHDotTs42lFjUURkNJS3ul6oQlDlV7hR9rUY0a8JzvhI7w7SXAJ9r3wy__bxR1fy0qmlKrjzBC5YE9Uu94Pj_5D7XtFzclhmByFLJh3ExBY3DOBdOrQqunEGACbmC72PsrrITBdWIheBuxhK4TystdX6SzIcHmBtrj_oILIoFJfRJlc7JqkQWWX9TlA3etGTEr4epeHlOl1UsGwxALo4l5Kd7_c_h7ysFcFCp-yxEzBgLIr0z9htPr4yrfK97kV7BgioJdZIrqvHMC59evDuZIJDOLYhAvtoKE9k4_ex42d_xQkMZ9dhAunZL5amPrqsH07AZKKBO9JVegGVWKIi7JDZIQ3z-UIbhGBTcZYqyCWUE7q8E93Dlq_3bMiX-C5xuw3WPakkQkNnj9qOXK6xhOn8A9tlBCaAFzN47V_C-K42cgnx9PJZoJoZv5ByXg2VYKdSsUdO2xP6bmm8mprNX94BXRgQgjTF_2KlQKu0dX8d1D8bmSEHZOj7BWoevrhOiyoiUv81cbIjQuZLaHLg4B0FGk7qa7kuZPw67uGoM7kXoXpU3p4G1OmnH0pBkiEPBpw6t5W51BfmKcFzuzl6sU5btVKHL4sVzhjN1LZYuoR-uhkGpOhlMgDSwiqPjH-kezwaYKIhwQXIZ6yuk5_TJ5YWRVkuY-MBe9VHDTu9b1FoMR3fu7WnSPSxDyVUNlXCp_1nU-Pbw5GhZwGozECdbA0wUuxlRg8GxpgM9bOOVLOA0H91YGKAm_Ra5Kd3wSlXLRy4UNzGIIu3QV9Mdi5l-dnp_rYA1Ed2MlkPJPPnagMgd0nCxlcSF0xRg45ah_loaUFXiC5WgMkcz-j1CdQA4AVUTGpdkPKRp5SmTiWZeP2eFNtpm66EkB8Ih072czFuEAlIPf5Br2_tCL8X9XMkIsfFdbIX7qyth0EIQbjew38Xt29T6Q13MZ6iRxudLiwS5EIq11Cak0oj9ufMX9tmRQr98bnwP9x-aU6koE4npTgXGDDITHER8ixUQ_-XwVXLw-wSI-fmowqSnmUbn-UI9qX_kSUzb-JcAU98-RU3jbi2lgVa-OocTOJwVctTtkOVI-nsCPcUBEi27cG2kFhX0s81x0M0ExEuiOsOXDoFWYIKz4s2G9h6XnbCvPCsc7KNEUlE3v9WWnOzSs5T5g5czHPKJ4qSF1PjGf7rLzLNZ8T6YN2kwi_pzmj_8E37cgrPGsP7UMXgILqhyRzbcfJQa5dK5RiAGWaw1IhxcUWa4w_IKJDPw-gbg0bGSKZsM5-TrFHVBPyEf3ylvTTWXl_03ee7KfkxHRuUdfp2zuRVIx37WbduFnGByWflYtDw87j6xtuDLfwaocVMg652dZYib5ZJzzLC2RYqKF-1q9nKiUtztDYAnjacm44HS8fiNj2-5NDhyIOck5Sy_q9mfcsRpW2pwfSsYGTWUm9YFRexIauKZxiP0ktbZFEtC282_8U3ohRVVdK2rnCpD_1DvpJNMxzKMb09cfWs9wQ2AtQNNOS8aE_zh-TVn3jGtJkkzKJeROFHXdxFw7jIbnf-YHTczZaL1xWYC72mxaEGXlvsN74kVsRa_dsYzTUXKHUhp8qGvktxiYL3zADsSc6hpfcymiTSl6roUJUsPMbYlGdE1Uw-hgLbur17WdeuR9p53EBURCPe696LC1kCJU-b4RugqXe7xLCz5rGWtegX70q92bJHDvont1PBtrvBzWfoBHt_wzhcMQGziez2JC7Gb01TyzJ4w4YwaDuZoTQQ5jhNruKKFgJOHdHkddaa7a0JKyDXpJiAOrsbIqeqRnqunsomHZyC0jECVYWs3CG1aHB1YDKYtXtP5h4u7SbT7Y16ynp1Pb5utTi4Y6tZDUu4vosQYXBUf4qi43R0cR5pjs0rHbn_d0seyiJfVYGJa4CwWCAmxF7yaa803bviLA_0YclhZhGNFXsBhJnm9R9OXpI6S2O3k6zwpMCC_NBMQqZ_GfkhEY70jfoU1oqZRq-qDkQADThekZJ-8Ntxvu0M28pYZNZKaNnBY1VYMCJegjnTWIRZ5urq_ebJJDAXz9bHyGwX16Dj9Cc1RmTGLwgSrMuH8jDnFYvyeBNS4Dg4prvWJXezoGJIrW0EgTIdU18ad2O3Le2Hw6Ocsw3DZr4Ev-3u88492hRZNXDA1U2lXDSVXKOkEwO54WVm8P8VgXdhAWQc2unu93ZvQvbhp8uEBdEahz2okXrpVA6ZL2FpnvKgbyYsi6KG-8LguNM8WGrQOX-qCZuX4tVFOdjbHZNr2v3NCISEJ_nUrdgtuJBQKSrfmAm4buxrtQwYbdOzXqFMvba4dQknj6VsR-yvzuNLZ9JU88dJyyi-AF8xcCeuBniMg-k9baCvS35Xpc14D2bHIMyiRj83_Br2QtUoRVoRkyftn94YFcA4sR-ykvePkVLwblcvJdJD_Xr5iLVN47PbNJ1u1Rpp-UusX59Cp_RnXUgGVl22u7I65CxzzzH6lzWD62VkiWRJ29XFERZdm8q71l4I23PetzVOweL_HaT2mVSHCP2V_ZHS7r14yfjD1BOCLvbTGxLKHRZtpJoeXF1AsTsXYIPvabBvIxM4Dynp-AoZC00hhVaUhRhpPLdUZPaAWGA5-EacqCYvkP2-eMnWkqnbujcAw2HdSPnueyoPSzYtnt90VVaxynH1sL0Go4qlQ8vjtMst5rcODUyfkxiWLk4CMImqJw64tyDmMV3eqeYW52AF7J_ghWDx7M4Jt3czTZ7877Xj5PHz60kajQwJhfIwHM9dFNU5J4Y_ZpwqnGs1ShH6qdMVno2x3lu0R3ZoC5_Sm96edfQ34TSUUhAikKgY_jHKsc18xste_M-FV-PPffRYh0R_EHoWe2HhXbQEfpSMO3ZlEuJibRRWBx6oPXnWly5FXoXRjIjkHmiJHU3cSUv_NbgzaGXlnQdWBhgl8LyLYdRhqK6D1nsu1H6Ed-IvEXRfqxF_avFYtbdQJndzZhMTii5vyDG9o=",
+   "status": null
+  },
+  {
+   "id": "msg_090494961e6759ad006b0f16bdb9fc87d08d2fb5c92e9cf5ae",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The earlier-warning edit suppresses waiting for approaching enemies at columns 2\u20134, but not for an enemy that has already passed to column 6. Same-row treasure still produces waiting, and an available treasure above still guides the escape upward. This confirms the intended local effect without an obvious false-positive response in the probes. I\u2019ll now test whether the extra warning time improves episode survival and score.\n\n```forward\n{\"mode\":\"play\",\"which\":\"both\",\"episodes\":128}\n```",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796150976.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_090494961e6759ad006b0f16ac98a087d086a44d5a19773e65",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 29752,
+  "input_tokens_details": {
+   "cache_write_tokens": 724,
+   "cached_tokens": 29025,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 724
+   }
+  },
+  "output_tokens": 111,
+  "output_tokens_details": {
+   "reasoning_tokens": 8
+  },
+  "total_tokens": 29863
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

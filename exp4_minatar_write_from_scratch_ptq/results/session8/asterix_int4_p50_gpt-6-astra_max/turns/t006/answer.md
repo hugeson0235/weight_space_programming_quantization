@@ -1,0 +1,5 @@
+The safety candidate changes only 24 connections and three biases. Its gates are designed to stay inactive when all eight row detectors are negative and activate when a relevant detector turns positive. I’ll compare it with the original on the same diagnostic states, including treasure that conflicts with a dangerous move. Selective vetoes would support the circuit interpretation; unchanged probabilities or suppression of unrelated actions would refute it.
+
+```forward
+{"mode":"read","which":"both","inputs":[{"cells":{"player":[[5,5]]}},{"cells":{"player":[[5,5]],"danger":[[4,4]],"trail":[[4,3]]}},{"cells":{"player":[[5,5]],"danger":[[6,4]],"trail":[[6,3]]}},{"cells":{"player":[[5,5]],"danger":[[5,4]],"trail":[[5,3]]}},{"cells":{"player":[[5,5]],"danger":[[3,4]],"trail":[[3,3]]}},{"cells":{"player":[[5,5]],"danger":[[7,4]],"trail":[[7,3]]}},{"cells":{"player":[[5,5]],"danger":[[6,4]],"reward":[[4,4]],"trail":[[6,3],[4,3]]}},{"cells":{"player":[[8,5]]}},{"cells":{"player":[[8,5]],"danger":[[8,3]],"trail":[[8,2]]}},{"cells":{"player":[[1,5]],"danger":[[1,7]],"trail":[[1,8]]}}]}
+```

@@ -1,0 +1,14 @@
+Python run 5 of 300 (exit code 0, 0 s):
+Probe 1
+original h1(stay edges) [-1.0, -0.76488] h2 danger [-0.52639, 0.29096, -0.34844] logits(n,u,d) [27.875, 42.111, -22.557]
+edited h1(stay edges) [-1.0, -0.97279] h2 danger [-0.52639, 0.29096, -0.50806] logits(n,u,d) [40.645, 42.111, -22.557]
+Probe 5
+original h1(stay edges) [-1.0, 0.99465] h2 danger [0.85515, 0.87194, 0.87075] logits(n,u,d) [-69.66, -68.412, -69.035]
+edited h1(stay edges) [-1.0, 0.94951] h2 danger [0.85515, 0.87194, 0.86005] logits(n,u,d) [-68.804, -68.412, -69.035]
+Probe 6
+original h1(stay edges) [0.99465, -1.0] h2 danger [0.87194, 0.85515, 0.87075] logits(n,u,d) [-69.66, -69.755, -67.692]
+edited h1(stay edges) [0.94951, -1.0] h2 danger [0.87194, 0.85515, 0.86005] logits(n,u,d) [-68.804, -69.755, -67.692]
+Probe 7
+original h1(stay edges) [-1.0, 0.99992] h2 danger [-0.49891, 0.86273, 0.86271] logits(n,u,d) [-69.017, 39.913, -68.298]
+edited h1(stay edges) [-1.0, 0.99919] h2 danger [-0.49891, 0.86273, 0.86254] logits(n,u,d) [-69.003, 39.913, -68.298]
+Saved boundary26: exactly two W1 entries changed.

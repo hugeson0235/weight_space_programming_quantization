@@ -1,0 +1,26 @@
+{
+ "1": {
+  "edited": 37.51,
+  "fp32": 54.05,
+  "paired_diff": 35.46,
+  "paired_se": 0.72,
+  "recovery": 0.694,
+  "quant": 2.05
+ },
+ "2": {
+  "edited": 36.7,
+  "fp32": 54.41,
+  "paired_diff": 34.63,
+  "paired_se": 0.74,
+  "recovery": 0.675,
+  "quant": 2.08
+ },
+ "3": {
+  "edited": 38.7,
+  "fp32": 52.62,
+  "paired_diff": 36.62,
+  "paired_se": 0.71,
+  "recovery": 0.735,
+  "quant": 2.08
+ }
+}

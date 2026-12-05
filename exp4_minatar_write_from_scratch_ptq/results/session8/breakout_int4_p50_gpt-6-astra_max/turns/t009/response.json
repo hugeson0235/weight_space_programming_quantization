@@ -1,0 +1,125 @@
+{
+ "id": "resp_05b2af2ee016b6df006b0f1b22ac3c87d097833ff49afdaf69",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796152099.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_05b2af2ee016b6df006b0f1b25483487d0b007c79c0654fb00",
+   "summary": [
+    {
+     "text": "**Optimizing tracking and descent**\n\nI'm thinking about how to track the centered position better. It looks like the latest update on the paddlebounce in y8 fixes the immediate re-centering after a catch, which is an improvement over the previous version where it didn't work as smoothly. However, I wonder if I should also optimize things later. I need to check the initial geometric descent targets for row 8, as there might be issues with fixed center and late starts. Let's see how that goes!",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDxswfduwGFUZh35UfX6WdtwT8fbtuFicuecryPf_0WFLo9CfsC4MN8-irypFKKYAd-oAlb8HU4Ymss33IkHTwBflNUno7KNCprKjn1aQcLIPZQFjar8uDhbhSG_ii9DGgecqaSm9Z9BmR6RPqdiW1tUw5gyP_-Mn8rD5w7n6eqEzJgz-n4BIl1ZUu5s-T0xacYq1jqwOwT_R-7PFD5GMULjhX2ZWRiNe3jQ0uDF5jrVgSTKP5hC5cLI0WbzF7hbMYq1XYUHLu9S_SadrjTfUsviUiCGIYQ-5wrXFYuVR61rLV3poV81vIPtsCeW2KTPYyiSH4HgWdvcWInAmbULGtXwLfWtnzhLkoXu50_zpwPKZCH_qqKG0Y5vCBFHpasEW9OULhfrRVCc4u2VlrHaGZAM0PZBFQhjZR2jT5wB-EP6S2e9ofZnQooIHboixAx37oC9d02cWj2_eFDtETCWWPvToLPcCR8wnNVjXCt8L-QneDr4gCLHJO_mEmIpVfhHdNl00a-YQ_6vDW9Qr43KWPaNzGkiJ_LtiBPbl91_vNCqis4GH92jHjXRFBAxKJFIuLsC-CVL8nd0PoU6BfhEQC-_kRawd0QIEvAzA0ppci56wOmKKOqQd-kD_D4mxg0iBvBacth0NOAu8Zy72bNJGZ8kNZ6tgwbzkC1HTRCAHwu5UtOeEoKScmJpNO6jtE0pFuqNtwkgZVMEuw0JOrZPk1YUQkAzRj7u3egqU6fG-ZXjLx53aG1zQPa2Umkj-1C7c2-a9y8tPSGbHGPgNSzACVUJFCtfBJaVYtKMjc4_fwsPRMAJPpSE8wQwnFZEbw6UH0TTGFqHlGCcnI9-miu2ecHwJpWd1pj7HnSWMk8UVzCYUed8a8UFvT30NMG7KR8PPRo0eTkcd0DDw4_5lMqL4jDGonnVVUfu5SOTYfqoQoMSJC1sWFMleCUxpxEqUl8qNy1cbLyL3PnxnAttWj26qVDKrAEOfeIdKi-RosZqiWYzR_w4LDZk1hvG2C-o_FPUKNwbZgVeXX9qG7YTGjRUNeOgtr6DM1g1ZANiHLWQJg6_TByUaagYWylTHLvb2Z7W77CtUAVi3wwD00Y2SYFZvEZezbis7pqsD-qUTYxv1E0Mek39AMVZsul_blKuu0Phy1rf31FZLC0Jqyg9DRNgwZroyWduAHHqWV5vcxzovrlmm9ExJ33FK9kDdRYYvkht2lvdQD8rUrfkS8rI_T3iAV01Jh_3BLiJtmneK_fC32AxBCGWTU8D2YGo52LKxcUFtduc0V9OI-3-HBMzvwqcSN6Zd791DBHfrZ8nQjKln26B6GAsm7UAHg88SyoyNtrzUZ_eYnZHmMNF6rgB7FXi7Yd8Hlo_jS8GyT2BlDbHNY-fC3y-5-WdGn9ytJ_oJ1mJQfTF5K2w6WMe4OF-w5H0VTe3PKYpqhriOE1BlKqZtvclD7tJwlgMkppxK88Ri2lMtOe_9poCoI9FbKYC74i0ZgKFDXFTWwHS1gTZX_pDMvjK6G0tOrqf6lpy_mCU44IxS6kI7m2q2kWBHYK4qIfQlmFCjfTOpZhn4dQDDATpN6tCpZ6WK1SowggXj_Qkf9-oV0nl2_snb2qhxjrzFv4ZMMfjiIAgqAtqoRGclahBvPsZ5ie3p_3lMdYYKj162PDaUvKkicdVKF4CoHff5uYBkH1HIeQkingBOEjvWtvBmDsouCt45cD58ZeYmwgMCFmXVur1WU12GmqZG_P4WFCK7KK34gqPW5Hj9ef97rSKUsrC369m4L1IiWvYLDoIs7N9ARm_UYoRZtljqAxxppJIy4hUpYgQaoWvq4TdBs4iROa5B1N5sW8w_a_M5DcQiJho9_G_xxU8vWrvtk4J9JudbR535jRs1K8mN7CkdeMC8F-_8tU8YfGwcLYgDTH8Zlc7GGzTZQTga69PAnPVAdYJe-v8TJ1QcGr4KiwL06gsLxsj0bNXLbsQzv8jcORGGE6fwGbjMiiQ8QZPN0Hej1m-sGMmQNLrvGauqlglBZYF7LjweKts7EC0m6t9a194G1VbbTqnTo6Xw4GZVaBYfDUvduoxvSJUj3CiZM_JjqjznIHFLeZpSwye2-IKLUHinBv0SjGXdwQY-UoY7XjLs6zhzVpitkmVCUAg6GO8V3eTGD-A5Vn9UQFz90Wv6AcGcKwOs1Z247sDHhez9n4_yBMWRoIuoPYM8_TYChVG8pglHJhLb1VnMzO3JPsb6zXOnv9faCEuFbkVUvfTWQeiVzCySJ6jAKGWYuGXitF5UmcqFKvsDI8lje9XFU5DqS07isk1ebD-LkJ5swYP6ng6lJ04imUISKs01JsCsiaGXJBUwexPDJxuaP9AxYWuhYvzEueVWUlsRsEvPcoyhByRdbOVyjbWyVZUjqbuiBdhkL5KAXz6eLJG9LWNiznxp7JuDVyr8HkSJAUlUMlKMKjNrHbeSuQ1V6Iu_mUKiEdyDm74kDFSLJs0hv3lQFIE3ABlTGbeDw0L5z2zFoJ6hHoZ66ZmAdKtWoI1WM5oCdThJ-nFHAp3AXU8YXvZdT9-yri8fFRaP0dPX1ZioCuP7iBEzg3Sc3NdKOdMiJFw8negq_IdKbDeKipvmUuAnQ_3YBIbZvwhwsjtAAT4NGcFqJ7Xv-l3rR8uyrbOUPFj8NZbVHQ1WrGTf1t7SwCgEFEG4bSuE9NHnOkhx7WCx2-41J7B70G84U-fR1srz-Qq2rbQ13JPq59gTy3h87BHMZLMuKpNCNIB3UYlYYNn23QlzJ3oOGwSNoIu0vR9Cy4SxQihciQmES4IIhy-dbf2_M40qP_gcQWhJ9cs5jXJWp0Tr95Rq9PbPYqCd5LhpS74O0dqsN8v1UCbEXhagEhkHmGCvqBIqeQnC3poY1U8AsrbxlhRp_BtqFzjOUZFXLA5GW8Ft6bRJLipksFK1P0yFhmNSrRHyr42dpTpJXZMcibB5Ikvs3ew23Z_KVQ_Jg68lmumpS2ZqqvN_7YgB8Ho_MMg6Lny7dh_J1mQDlv-XcMPZX4EQ8Ymrk5HecU5b_DpZSYe4j9QlQTIRXinIh8EvALp33WajDeL31MORoVV2vcXhDckZWp-PbTxoc7PdKb98ZVaSbt4e0gAQHrSozRrbVNeXD_PUbs5yi-3RLRK56BlshFaVAdIy3xaw1nWmmV2fISeAdeywUsGhANh2Gt7JDIkddSjkV87f7i2Li1ESFPrdAgeJp5Pyau_qqwvgL27ckvs_dTFMJqqFYu81nyHVmjm9Y0UJ0vKUUthKqQ_os_5pOwlKINX8Sfc3PqjLUuodufQykEc64HQFCsjuVQyJWK8ufu_mfY3kqk4guvVGEH7SexPTU5PiM_BhobTIlx0W5Ji7A1uWva88RQx38xoHQ1DibevShFHhrfSHanhe9ct5I_WVYjNBZfglynmSFWFasBVT_PD_eRsdZ7mDVL8kfDiekB4zVOKXL1oxZiqvmdemZYd8IqfdrcgsDQxbrMTB2rlPzreaP5Xths9QkOb-DQkGNvHOJ4_Ng30AA3hIc10n4XQcx-nNVpwjlzDZDhwholTwE3I8N2_IDb2k3P7yA4koDU2fSVRLFgA9n2AFpN7ZETRJNyK6N7AfnIuP2gBPtjo-Dt-Tbt6cvcsCUf1qDsyrGAyACjRFViu0UbA-xxY2dDyGJD9RLEfuOhI3NP0NZXTMXw1ou7hqH-c-Tk8C5qIVsfxMMsSVfDqirwKL_E2IpBstd4D8w-JPZUCTPn7NBZFNqsownqwt3HFVzTP2xQqDZikJ2yAeQRab_ZU6FuqFvH2E71a7IZW5t2D51vGv-DjNHNmkwgbn3lXwtVSRGUePqFfpKskUZFhOG3GMvDryGWWfA5TVX3lMfonn9YNELgAduE8pj_PLzqVkONe5SbuBT56ZdvMIkj81OMgQ-jSU1yocga7-MkN87Tm-qKNexQ-qhc8jk8_eQdkz3zFIZgDw6-NXUKhqI0z6Med4nUBWzgTsFHITPem23x0-UbNYYiGPGUUkLUy4viwafqn404qZW1GmowABXnkGc6h0T2gMwZIK2hq7ncE_Gj-_ppGhoGgvGrUPgxBVebJEa2226t6gu5FLWvgG5PYtTdoV8rD5eF2Mz_UWPpCvmkhx0JgYyQvNcWmjXXWQif_46aMEFu_EBufk3jR_ucVxfMdnGzfLe64PklmwKQ_EPE4iavb8W0QwMwqhu_4aqoMImKBI7__otGvnYrrQRTFTuQeLArsemHZURI8PprDIeNjJGOmQFXwKBDRwC7P9v_jdWGHLOmGLL5MC5S60ybzx4bC_Q7u0hcA3tvurFls3rzR_GOHpyQHBtjkorw8sRx_8HhsZBBUB2orVGdYY4DhLBRbLzqbvWJAPvi1s5vBrIry2llXG_boPXNJ7aNkOD_nrcG0FiH6jRted5-7x2lwLCtBSuXyfxt5W2gKuuieaaW___idd-RV0FsyP3tRelsOK9lULIJ5IF27P40Kk8uN7u7-2zVk7hAW4u3O7RoXFrMkmWjunzVhS_nqb48IdQCxfTB8I0fTwlV9lcxNA8fBiSbfFPe57DIenkiizUPhYZD8vdGRqHil96fIwuC1nNeJZ6AuAVmv0Zf20bifyTtck2pUADvZbFB4Zd9H8FYubcf7J5Z8oE3s2oDSVyp23Yk6BfP3A-qYe-HSxDjZTWWYirzZCuijf4ixqDZiX8gCinEPQOKU22Bci4YaI1t9Uibi2nRECOTTrGspBRNfvmoDBVdhSHNMEJrld8gwG34NBqngC4-LcGFwfDm-4kdwM--mjJjqNEPT-R9IEU8cmZkTE669t9mQVg7srsqAHOhBxUO0VqLkWU5zAOlb8EJui9HWpWolyrkpLqedj43RWJ0rJ_8n64O7LQ6DWFZCuXlPA2EeVeZPorC3i7N3PA3oUkj0QFJfkZgboMxnHGmbLnsGsuYgJjK6jSK-PtBWBVBH1LrGTmttZD2a6w2e6Yt0lyEPr0uGlBhj2odk6BIp7U5betmaloZFkogg_ApON8_8-0iQUZq7GUnYrqDmABylxL1op7mrACrWEtvhTQLLUmW7K3DhUYjfUCuoGt0HoYJP6e0uVbMqN8cuYxmANYmB0yKkvhOIS8wbkg0N1S4j_O3hSfyHg-doXe9gH9cj1PmkYGi9sm9_ERz0juy18UdFpkcSvKYt4ufyuWT78zPmCdNJR4t3Qs-dVYNjYH09a81K0FqRha5ghpgBtNuFpogR1fr8skDF91D-2oPGyC8seVeL0oc8UAIchhPwlfxp4a8KRC-WZrz2s1A61JBEYg8fbrqsM995N1c6Y7Ylk-713UrU6l9cgDHj7ce7PBMGpX23R9-uXZXvNJE2UOm2kD6y6vlwYfhliKPwBeiGxLl0NIL3GEtc8mx9ISxKOoU4azvbw36NZlmjv3brUH0E9mdWDGTeGnG-__mMykC3syjHtvJLOdYjQR4sh0HCRzH6QeK8zz8HFbj4DDSLm-FNzRKiqA9q4-yZHRRIWhFbiRNEmAdNGDMa2grVXeFZ4HNyrVDkSSkmRGyim9Igotm-Z8Cb7djxJDiVrDJyIzC4uDoBMQdFFfQQ-EVxXvR-Y4SF6_bNVvw0JXSamuRVuLiY38areQ1xRXxsBnPXmxWhPJyRE9xArYlS7ZPpMXIrXrswS8C0qlrx5OvRX5zJGCWNaBrj8cF4KEvaMRFBh2lhBLTkaULZi7uoG2RnETb2w-4SxNl-EC6WunIu12AUmXntW0Txq-7-_ly6THJc_jI6Uw_s7K2aH0sUmMcMvuUfbBFv_iPsCdJhYRBM7VRAGUN2bcCr0c_fArHsxVgWbftlyTES_qMG6E78lboFJzlbmU8W0uAnkK2aeoWIiCBXTbGNFkJGnj0V5W0U0FKFWGLbQ6YweJgvHPU-hYFxDuPSNl0BnuEiLrK5UTo-bJmdbSCciASYKwR-0lk-WXSSZ0um6Ko8rAiBjPdo_vbU1S5NuD6T6-gAbZ2lWEr9q3S5eRje3nLDh1F8Q4WFc_bCoW4DrjkBR3HF2hX4Z9xxJAz1-HOaWz1_KPMF69UMZpMNiET88nmEPvdGdHASGgTVuLP76wXAvpwoSjfnUAyRTWDXOI-_izcyqwIc27BkNUN4ic4_rB9XQbPG6OL42y_T5PqK33IO2Er23kxUkh0vJuLHeqNeQfSMEjohRWBq8faiFVA1mtqfFMGVK_loJ2MRBT_-5hm1UftSbDiR0W-8mzR06nD9-TLTDaPCefeso4YJyCH5zQLFVwYwauYPmlYcxUqWRgYvPFAc7Q-ZbtkxwdyLF1gX593GFqIzSjRTj4SU60uLoYB9dxhoxHIpeWJMCSdIVt45ZFPCHV5lKO2-4cLAbv96myEOxpEOLt4pNeOduBriHAOSdXV_VQRaIvOGe5t9pfiItrxFN2Rj4A9zgsAUVzmVeVGt4JiBTCU3RxMxUoW6NxkOSrANuWJE-ZquH4_wC9KaOtluU-3NnnN7ir1R222ccmpdNn5l4Iw8i-n6m10K2YFKleLly2PXPVYzsdjKytPP2n_y9streg6n9VwyTyomlgG2HSUk9vqU1yUvdLYsGUM1mntWaa_aFod-B7Bnd2nGGPGWi1cfxzHvaRe2KqAw6OKC5ey4jZY6-81oIKtiLzDmYfnYZ1o04ZaQs-b6HVtotqvtG6GW2xS3MJy0vZ-imEaEIYaJ9Ahuz9AGe15erUfK4rxHV0VvKqkGhJLtymyR9c05n1T4RIhs482hfpovtvypVUV0EScTddRVRzbXPPRoBrEKK7QZNhElkuYy_wJr7LlZDaY5W2wtfRd7hfKFKXofqaRrgsyRNKccfl85cEFDy1o3GXzOprHQ5G2sNymZFEHS8TWZng_F0uiBr3UQax28xtEGVYLJVAbevpSlHeBJLqWGpkm3CKri8cBKtUSTjEZKGV4qzABwUNFoB3CJJQ34XkxW6qJYpNiTx2vBfjwqcfackO3SQ9YvqChKwK4EjT2fKwtY4FZGUnPbGaHZw3not844cFSQ5FeGGSuFpFTUCuNy6cYE5sznO_sf1l8dP6x_p4LALZmedFHaS1YTvU52I_D6XKNAqZTXYwbJRDU1QtofJMPH6EzxKhe01A7B-fuefTa4qn2aQnoenmLCY6Yg4i5xF1I186jYMDQeFqOE4PtZCMg7fANoPYlJWrRXiEL7eL6nPUWDIukfTzvMWYpEp6nIO1dhSFs4zIIqalne82BJh94lGNXK3FUBTZCi-bhXjI16yZvY-r7OylUJy4gCf-SOp4Gpsgfakj3OlJ2wG33Wze3WY_z9fQVrqi4IhL7Aw0QpMTA0Dvq7Ved61suCYBRrFwwLlIVXc16_x7DL8sist9Ww02o0i_GQ9brX-FKH4gRK6BwkFcg6BMJPCbIsJ2yfN2_LqHZVSgqTlZGHCVutmp_2KYTWSQ0dNsuTif0EqjzZE6A0gWANNmoetCyO78W_8ub0l9b5h0Ca4HsFQP3R3dochXXVEOTdPJkMmnnnEy5PuqHzlbArotSFgBUiY2SDzpjA_VV7Zz_5-NTzIOsYO1bQpZNnIZPwpAFQ_W4sdOTSbqJhw_TP7YKTJ0J0tzvML6UQ74KlmVIhcfI0L9OcpXIJPbI9FsDSS1USro7jhsr1F4zEYWypsO45s19NXLqsxz1bg2EomjdwaedW5Aheg39J2T9RE4Fr5oUWzCE1XDQmbOeQ6Jbqu0ACAo8JyTF7i5uH42TYlvJTxdmH1u1uQ5qxgagaRltQig7GFVwftJs-nudOU4q0eM3oJPCamAwVPEb38UJrkAoJLh9ztINr9bQbdFNjVK6yvlFmR0C8uAQEHNM304rGNXP-c-lKdPDef5A3nEN-A-g6Qw6h13mt1v_zq6haZhKM3NqCzqd6qZ9vrYkYH8FxItIA3UMCdYg==",
+   "status": null
+  },
+  {
+   "id": "msg_05b2af2ee016b6df006b0f1b2ecef487d0959a713f4ca57850",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The gated repair scored 4.54 versus 0.52 for the original, a paired gain of 4.02 \u00b1 0.32 standard error. That is a clear improvement, but the detector probes explain why it remains unreliable. I will replace the aliased motion codes with integer coordinate differences, using a positive tie bias and two boundary corrections: a repeated right-wall column means leftward motion, and a repeated bottom-row position after a catch means upward motion. I will keep the comparator gain at 2 for this test, so any further improvement can be attributed to the motion repair.\n\n```python\n# Hypothesis: removing coordinate aliases and decoding wall/paddle ties restores the correct direction gates.\nimport numpy as np\nfrom pathlib import Path\n\nPath(\"best_gated_aliases\").mkdir(exist_ok=True)\nfor name in NAMES:\n    np.save(Path(\"best_gated_aliases\") / (name + \".npy\"), load(name))\n\nw1 = load(\"W1\").copy()\nb1 = load(\"b1\").copy()\nfor r in range(10):\n    for c in range(10):\n        w1[inp(r, c, 3), 4] = c-4-int(c == 9)\n        w1[inp(r, c, 4), 4] = 4-c\n        w1[inp(r, c, 3), 5] = r-4-int(r == 8)\n        w1[inp(r, c, 4), 5] = 4-r\nb1[4] = 7\nb1[5] = 7\nsave_edit(\"W1\", w1)\nsave_edit(\"b1\", b1)\n\nPath(\"candidate_fixed_motion_g2\").mkdir(exist_ok=True)\nfor name in NAMES:\n    np.save(Path(\"candidate_fixed_motion_g2\") / (name + \".npy\"), load(name))\nprint(\"Changed entries relative to original:\",\n      {name: int(np.count_nonzero(load(name) != load_original(name)))\n       for name in NAMES})\nprint(\"New horizontal projectile codes:\",\n      [int(w1[inp(5, c, 3), 4]) for c in range(10)])\nprint(\"New horizontal trail codes:\",\n      [int(w1[inp(5, c, 4), 4]) for c in range(10)])\nprint(\"New vertical projectile codes:\",\n      [int(w1[inp(r, 5, 3), 5]) for r in range(10)])\n\nwith Path(\"notes.md\").open(\"a\") as f:\n    f.write(\n        \"\\n## Passes 4--5: W2 comparator magnitude 2, original motion detectors\\n\"\n        \"READ corrected both opposite-direction errors and both central-target \"\n        \"no-ops. Horizontal alias still gives left/right 50/50; upward row alias \"\n        \"still selects downward target.\\n\"\n        \"Paired PLAY 128: edited 4.54 +/-0.32 SE vs original 0.52 +/-0.04; \"\n        \"gain +4.02 +/-0.32. Saved as best_gated_aliases/.\\n\"\n        \"Now repaired W1 motion units with centered coordinate differences. \"\n        \"b1[4]=7 resolves zero displacement positively; projectile col9 is \"\n        \"offset -1 to decode a right-wall repeat negatively. Projectile row8 \"\n        \"is offset -1 to decode the same-row paddle bounce upward; b1[5]=7 \"\n        \"is retained. All moving adjacent-cell cases remain distinguishable.\\n\"\n        \"Comparator gain remains 2 to isolate detector repair. \"\n        \"Candidate saved in candidate_fixed_motion_g2/.\\n\"\n        \"Forward passes used: 5/50.\\n\"\n    )\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796152121.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_05b2af2ee016b6df006b0f1b1b967487d080b63659a744a39d",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 18768,
+  "input_tokens_details": {
+   "cache_write_tokens": 406,
+   "cached_tokens": 18359,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 406
+   }
+  },
+  "output_tokens": 1159,
+  "output_tokens_details": {
+   "reasoning_tokens": 361
+  },
+  "total_tokens": 19927
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

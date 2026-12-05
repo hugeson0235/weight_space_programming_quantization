@@ -1,0 +1,63 @@
+{
+ "outcome": "target_reached",
+ "turns": 12,
+ "passes_used": 5,
+ "python_runs": 5,
+ "handoffs": 0,
+ "integers_changed": 2,
+ "refused_tensors": [],
+ "hidden_eval": {
+  "game": "asterix",
+  "episodes": 1000,
+  "mean": 53.546,
+  "se": 1.1189602119628546,
+  "max": 232.0,
+  "mean_length": 853.797,
+  "seconds": 2.8158950805664062,
+  "action_freq": [
+   0.5988929452785615,
+   0.0,
+   0.19937994628699796,
+   0.0,
+   0.2017271084344405,
+   0.0
+  ]
+ },
+ "recovery_of_fp": 0.9767603064574972,
+ "fp_final": {
+  "game": "asterix",
+  "episodes": 1000,
+  "mean": 54.82,
+  "se": 1.0784751776043382,
+  "max": 210.0,
+  "mean_length": 868.134,
+  "seconds": 3.8386120796203613,
+  "action_freq": [
+   0.6890618268608303,
+   0.0,
+   0.15607037623224065,
+   0.0,
+   0.15486779690692912,
+   0.0
+  ]
+ },
+ "quant_final": {
+  "game": "asterix",
+  "episodes": 1000,
+  "mean": 48.151,
+  "se": 1.028595259179823,
+  "max": 214.0,
+  "mean_length": 801.742,
+  "seconds": 3.3027048110961914,
+  "action_freq": [
+   0.5883351502104168,
+   0.0,
+   0.2044311012769694,
+   0.0,
+   0.20723374851261378,
+   0.0
+  ]
+ },
+ "target": 49.338,
+ "spent_usd_run": 1.19
+}

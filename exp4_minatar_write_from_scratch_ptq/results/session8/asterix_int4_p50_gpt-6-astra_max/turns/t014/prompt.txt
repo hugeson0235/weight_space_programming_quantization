@@ -1,0 +1,7 @@
+Python run 5 of 300 (exit code 0, 0 s):
+Trace container: dict
+Trace keys: ['network', 'episodes']
+network str length 6
+episodes list length 4
+first item keys ['episode', 'score', 'length', 'steps_kept']
+  steps_kept length 172 first keys ['t', 'probs', 'action', 'reward', 'terminal', 'grid']

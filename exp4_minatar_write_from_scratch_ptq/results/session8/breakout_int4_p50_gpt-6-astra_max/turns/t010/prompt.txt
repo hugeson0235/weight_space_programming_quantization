@@ -1,0 +1,5 @@
+Python run 4 of 300 (exit code 0, 0 s):
+Changed entries relative to original: {'W1': 666, 'b1': 1, 'W2': 8, 'b2': 0, 'W3': 0, 'b3': 0}
+New horizontal projectile codes: [-4, -3, -2, -1, 0, 1, 2, 3, 4, 4]
+New horizontal trail codes: [4, 3, 2, 1, 0, -1, -2, -3, -4, -5]
+New vertical projectile codes: [-4, -3, -2, -1, 0, 1, 2, 3, 3, 5]

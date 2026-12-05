@@ -1,0 +1,21 @@
+Forward pass 34 of 50 used.
+read pass 34: 18 inputs. Top 3 actions (probability):
+  0: original: fire 0.610, down 0.390, up 0.000 | edited: fire 0.819, down 0.181, up 0.000
+  1: original: down 1.000, fire 0.000, up 0.000 | edited: fire 0.980, down 0.020, up 0.000
+  2: original: fire 0.978, down 0.020, up 0.001 | edited: fire 0.963, down 0.020, up 0.017
+  3: original: fire 0.998, up 0.001, down 0.000 | edited: fire 0.963, down 0.020, up 0.017
+  4: original: fire 0.868, up 0.132, down 0.000 | edited: fire 0.963, down 0.020, up 0.017
+  5: original: down 0.574, fire 0.370, up 0.056 | edited: fire 0.963, down 0.020, up 0.017
+  6: original: up 0.916, fire 0.084, down 0.000 | edited: fire 0.935, down 0.049, up 0.017
+  7: original: up 0.793, fire 0.207, down 0.000 | edited: fire 0.993, up 0.007, down 0.000
+  8: original: fire 0.998, up 0.001, down 0.000 | edited: up 1.000, fire 0.000, down 0.000
+  9: original: fire 0.998, up 0.001, down 0.000 | edited: down 1.000, fire 0.000, up 0.000
+  10: original: fire 1.000, up 0.000, down 0.000 | edited: fire 1.000, down 0.000, up 0.000
+  11: original: up 0.999, fire 0.001, down 0.000 | edited: up 1.000, fire 0.000, down 0.000
+  12: original: down 1.000, fire 0.000, up 0.000 | edited: down 1.000, fire 0.000, up 0.000
+  13: original: fire 0.833, up 0.167, down 0.000 | edited: up 0.727, fire 0.273, down 0.000
+  14: original: up 0.808, fire 0.192, down 0.000 | edited: up 0.727, fire 0.273, down 0.000
+  15: original: fire 0.980, down 0.020, up 0.000 | edited: fire 0.980, down 0.020, up 0.000
+  16: original: up 1.000, down 0.000, fire 0.000 | edited: up 1.000, fire 0.000, down 0.000
+  17: original: down 1.000, fire 0.000, up 0.000 | edited: down 1.000, fire 0.000, up 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_34/read.json.

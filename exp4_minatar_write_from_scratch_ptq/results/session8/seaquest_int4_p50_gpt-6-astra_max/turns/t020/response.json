@@ -1,0 +1,120 @@
+{
+ "id": "resp_00350b938111edab006b0f093aeb7887d0af0abb128ec6a62a",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796147515.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_00350b938111edab006b0f093d387c87d0a317d6f5fb96a4b9",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDwk92lFE1kjsKZD6CFQXx3qfDnq7WrpNlVHddWzo7je22hAvaYrQuGmNLyeU_bFYz5bmLnMFEPx8FOe3b_1RenJ2YyEMOKrYvwhr-zRVKH2giejjodQnfyooNJnEnkAcRKeaCIRH84yWWmjxzo3iPWNB2Oz8XVryaEpED93iCWKVSnZ-qO66fQIDtMSfhWCXho1XZlui1isz0mJpZNGvmupX8NfiY5V1IZhUVoZOWP9VE-1KIe6Xk8iHZx0nZQquRyIbMGGJP16GLPfHsrEf0MdCT4Xi2dqWN26Yi9_Z6xq8pomIEb3OkXPxSMbhfYGJua-hj2bkvZHC38X5upnv10SovQ5FJTcYZE0ZB5h93SBDhdMCCjdf5-gpe-eridNqCMfoMoTltq4zPsE1niCJnaUcagwZUT_nTngAF9OWyRQZIqBvMQX7I-vcr-qKw8SzSao9RTMlcx1tr4oIZr41B3PI8aUhJRtNV0rTOBpG2TupQomJ02E3Bqt2LCb2SKaIHReqIAwsJPgHTmeUky24RhIHDbeM6B8UKGqx0vm8mJVQvqXjeIa5MHq6obQh3zZtBmEL1r5dw4550Zqf57A1Zh4eBGk-n2u9uv9yJZKc4zVdjX2TRV7-r-6YGoFkb8o1CTzcg5NMwtRMw_cx094IBpD7rMt2W7-pZeCjHMFBTwutYVWpb6qeayYSY1rq4wHCLubB9OHpRGkVP0FbAdT39zpHZyMlAnF-wfBvp3IhdY--N8SQoWgcvfLXDBmF_Q6GPYtX3GU1VrCIEapoZEjbloTVUz85-_FL8gFZ9oHxFKHx1IxtGbbzhPj24j0uk6nFcgPUF_2v3WgiP6zQcP7VcGgI3Oi5mhPPEEUqLJlNIL-XMVt4CDG8CH_Tp2--FO4BcgnU6L2bO29S0R-DnIFRWMLpJl4kbvpozR0wrthBpDE02WDhK4CSug4n7VfAb0U4hHXjUZW2fw5ACqJGyxzWtdpG2pqc8OLc7T2YIsvsD4Dy6Giz5FKaPqpQx6ZOkwMC70nD6ssBRSMuI1SFvBlufTWbRnUlw-wfeLQRk5Ll5FIZC_9Us8jRx3uSAoE-P6yWwTJaFfW8j0dM89g-MYvi9hFTkCxKucwRtIwu8-MPtGxhgEIvXWEboL9UlSfBP-2DuK02p3P_xUYbsKoAlNyiWoHcURCekh4TNcXDJEoAJwUSj1SUGgJ4loe-6x3BiF0toV8Nd3y6eNwR8oUyXkJWDeDwprpYbyC2-5UjGd-1nQ8z2Qscxo_YtMoqj7u5-AvrMJneADFqNniiEwsagF404DkssHJJbrYR920go68PnK20cgn0aQI7v-guId7AMhTuCOt11miso2PQAZzACDM40rCHnLKug6k52lnc6JYvRnoTVSgHwvDHqduPThOpqXzzlGC_drRP2FfLE2IhFn4V1xFY_KU_LoxE7V6XPsy3JNrYnzTdpKngxGikrgKAG6iPGpCKFIhWFT4Qg3q3voW01LaQoO1sVoHGPvxnl2Ups7beCv2FUUGBHJnq_9lZb92GUfRpGVxc3thF_pymmM01ugj_koxU5r_vs0lqKjcHdrDrU-ym511VY2zWg6lSZzEQ5Hjmu_pBNR8BP7Fk_2Fhkar9r8YhZ51J4edwzJaEtjFgDE46QjenNGJc31_XjRu-096CFrYibAqiaNwu51SYkO_bxxhfvtU5JURteJbPidHDiG2d5ehGltQGo2xmLfBZNjOgeeWwJjQd2P2wZEYt0AkvyAnLculxvsm_OaTFthF5Yymmk7PFNWJgVFm4KjrKCOrKdhDBPNhmskYGpecU2_0eeCnHTP_w2e6jWviV5D5yo0zXNPETlhVSWeCzNHbyshEjcnaYYQ4Yj80sNDfOlRwXzjcV7rOmTIZih8odRwvx25XTNqhPyK5cVCIgOjT-LKT0wGB_m3wfyttxQNpbgWQ7mXbc9rKBEY1hzsGAghdqvbrdg3a4ZFapCXTRteWU7_FUKjfk8g335KPBq4u5b4ZJ8g5O2854DZdRJzVa_yZL5qMb4ywKnLAsl7AQDC1aIYKZ_wKSp-_04vmQYQrhR8DWwH3vNReJQr_Peeoc8m045mBDwkcWEdT80hVPBrqp8dfcTcasoPbUr85o-yL3W2-Shplp366E1y9DslolPoliyL-wemL-6-ryHtamcj3HQzhsEWcIFLRfqQWO_TeYio1zF4dSLLMkWE0SK1o8-wG2QWmv-nimAUPmfN89uuzpiRadvNDerYsyepSlVH-HyPrLM_MoUbwaLBmRWxdqI-XCl7OjnHFS5vlJmJYBRntvLyiZbHpg8lP386G4hBr1OqY0zTSpEw7ON5JSdM8mT2cMpkVnc3w3F6DmJjvxrzb3YVhGScpkbjF5WmYf8o21UXkW7NHUX68V1kJWT_6yYC6K6j347uX1q8c18FqYtMWXhmQBC_h23djV94MZOedJBoORW4YJh7oXKjJEI34l_58tpt1OusLZpVeZTYBOlI5DYgo77DEgWLYAVVcdnPsvORXQrRdWXqm7sfRizy_9gsh-cqFfaxE_h6DUd7BKOtBtvsvZXFuxYB6-TlyEXrN-fbE1meY7kWsiYu4uMzOVZzRkTwch2R5Fhl_2bI-lHz28WI7m341NTaklXO-vGcMrHLKG8CxMS9eoZ5a39V6FzIldRqACIu_xT5jbiVRh5y0ATtgjJ7wa51gqScow-_NX0u5yo0m4jo4rg2ZjP8YSMBkoEbHEWHbSHWO1que4vDD7eUjiCor3B0oOiXk5KpQjSR2Nr4aZ-jU7Bog_rX7cdWfNBCSlk4ER51dshKPeqvct995BnV6APJuK3uZeV27lwKqKvggZAz6mDPwFwPWrVRYlJXe73620HTN6IaGPRpj8ZeeYZM97t3vrIcbqFIiLEYZQPYMWe1Qjiu4RFpo27grpbgqMUmTCROq_H4r893lqr_uXrVF1V5pD1CaT-rpUk7TsO9PSH9IbWdYv0-BwMYGRvXTRxrLYhx5zzi3bkwgr8P9V3NsJy2LPhjFAyvH2BTDSnba_5NehNITwQnL8_a44Cjk5yB_LncFnnygDQ5KQA6r3ie8nIGmtMeE_kxlUS2LXCeyrAZLpgFOmQGW-XYbPBU3qT_-At4MuG5phr0zd7E2vcdFUVbo4VR1DjGQr1PysXFxPPXOMgCsZoiMiXqBfdyYuXEqeJms4mgZnLWWirTfVpFQ_SicD--dwSJt774ExxhMSxdnLsrH-FsFg9IHg2cPhKjvkoOUnddk4uCcyhGqESgzPC95ESNYAMQdRRoZQmlLGzzQMkdTuzZnzK4g8oKtvHGQw9mt_1kyoMjB4EbRDO9HjrYyUjnZ5A1ao1pNJjH3IGCb1QHUddIKSNA8Rtxd54dikgyFYS4lQIgRX1dpuKljdQYdj-yppNKmQRy7PzDDDb4Y58e3JQ3J3jqSpcRL9kFK8wlYo44p5BBnuwPRCzaL0SU5bZ21oNnyMlqKnbIb3PXxGpiyRu_6E9wAWTiK9nNDDu3aoALfEeXot1ryVZGrVecgarZ06HwA6uHU-y2zVZ0IFW7drKvyJGHsctaW7hvfANKO7IvRpFPAFvxb8LEvu6H1NsLoGQtB7mptmksmAvXTg6grwmaIwkIKLFfWywwN6QFU5ob2FHpN8DDsnx31tTRFReeDk04Xd_V-JxknOQ1DVMGGOLhVRl6ymT4-51gLGlxxyWtf84S8sAbEOgeWdd16zN9_wnUw0mEubzThS89yMdL1pknwh8OU0p_y-HGMMYtwHnrLrOQNwXNVzjcYS9ez-ToWZgLKRslBplO-o_PUuXzTTKl5sfvTHLSCDna_-tojIuZEhjpJJ9cTDP2q3N7q8DNctS3smCI5UFx_Ntdqn5hzhBDtxczNUjuwMSYzQbqf9kkZeZBwAew0dkVKoPmODIOLQFpFZVm93YUbi2JEldrtBP8aO1LIJRrpfykBP2wsRCE0LcCpDjic-FuolTk-GDy5xGN5q4aXP6ctcrEh-_wZhdhaEfbmfbZO9kcZ6iTvul5z774SyIrs7gyAXugGubaajTNHouPgYmnse9C5Cqlozx-ZSO8yDOCE=",
+   "status": null
+  },
+  {
+   "id": "msg_00350b938111edab006b0f093d84a887d08b13419739dfeff5",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The second threshold step makes the trade-off visible: it avoids the combined threats, but now moves away from a shootable enemy at column 3 about 76% of the time. It also starts avoiding an enemy approaching from behind at column 7 earlier, which could be useful. The two-step hazards remain invisible, as expected. I\u2019ll measure this version before restoring the disconnected left-side detector, which should distinguish a firing opportunity from a reason to flee.\n\n```forward\n{\"mode\":\"play\",\"which\":\"both\",\"episodes\":128}\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796147520.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_00350b938111edab006b0f0908729487d0a80217a400aa988b",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 54172,
+  "input_tokens_details": {
+   "cache_write_tokens": 2600,
+   "cached_tokens": 51569,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 2600
+   }
+  },
+  "output_tokens": 133,
+  "output_tokens_details": {
+   "reasoning_tokens": 17
+  },
+  "total_tokens": 54305
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

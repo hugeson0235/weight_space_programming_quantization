@@ -1,0 +1,135 @@
+{
+ "id": "resp_0047a60aef6aa8c1006b0e8502811087d0bab97fddba7ec065",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796113667.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_0047a60aef6aa8c1006b0e8504d71887d09a6bbda726d788d8",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDoUFxlHTc6zxfUdqY_Fi-xO-CifiUV8UzvOLeH8pdkHu5TIHEDHOmOWvspl9IWNGrTkRNK8M7wu7eVWfb2zkeMzDqL3n2Tp2LA5RHdN8-VavY040xXxSQTEj4zbVuKfl7-dTGRkE5yeKj2kTDRYj89f2FWDwZ3qHxzH5aecFbTOMefqvXOyuN0FH-RDyE_R-rIfPmuRHICm8F8z_T1cdI7ElcRQ8K_S_NkFFY5CF2W93aCSBAZwGMd0-VH5w8YWUWw1iaeGwUhCQtvMUBowxsGqDRlrUZ02fc1l_ZI1RnXY4Ng19Y8d78i8I06rkbeNkl7SoJv5r71ySr8UzxZ-Q7Ktn8aqa8V0sRx-fcOSY25WZ5jj1ubDyv3M_d8pxG4oKV_nW0wK8_Xbp-zDPto74xkreg3s9xpDpB-6Rq-YSdsQmFhf9IkA5ctV4wk2OttSkG8ikfcuxOkfl_aaCas90c7L7cAo5LUh2HTV3AbVsy8xuHs0GVF0IarFx6pydGLWRoX-6OufXAAG_1Wjjcd1MWSlQPrQXgG_ZCBYlktpLf4IgCBIUQG0Ub3t1BtGq__L--rXDRBBLaSAdujV9jdqT0IxSrb06B8tWKdzN_UB6PALYLYaenAf3BcP3vC41N6zxTZV1pgFruuHZf77I4BbSRH8qXQdqD3S6TexD2mQnqvIGeHFgf_e2aCyPvdGA5nZbk8SjU5LjC8bSk9Qq5TSB1XtZ_f_2gZohD0Mp-c3zA2lggWLE9JX5PFFHmMowxXbjB030P8CBrPRT6skc9iuYUZ55tXL13faBR1AeWS8aj3iZTGmVrbMHFT_7W7JTmuKVJ9Jp03XE8QdDWRKNTPv-rAACDfCIQrvmhJMQllVhhnCsL1ybj06yevj_rcbxSFTRmn39L0t8xibsD95rN6K2bQWnChV-rtbMnwS2_CTY-V7OD9reisMfGev1SK6PMYmT4OxiJ8yojQ7EtFk-THD8S1JUmcvWzA4ednGKtsJATdILBrBqmpxibk1RBpzzytdjH418_Ey25HnR74MGRDANWxnScuiQDnhJ0yQhE8gZ83rmec0DXLkbZ2ASIeHkm9yA_cYqSuE-KawMylOKCTobIJmqeIPp4AHmoPeWzKvcCctleSjuvSGQEsxYbVG7WevCMHzU-BNxTOqUAHfJFeTm9dnOtX5z5uhXKH-0ehG720Cv2iXCo_Kvj2T84syB4LLH3PS8wo4IYFM-s8Yk9VAldtMwBctBuSXrm-iFFity7TQJiOhPAAHVW-GnBo414SxhDrOvowKDk8pHk291UOPN6DSM6xz4ymS_mzN3cD7mAr7d9UJIHYXF557vNwgR38meoAdjMEY57M255Zjz8S-g633GgEAaWVbXvZUKl3T596Nb2pCMkSa5hQ8c4nY3oOuewQMNH_3YdGujWxKDbaZh72gznL2dkE9-8N9Nd4XC4EgkvAjdQMv-LbYwCknnn9BYvchp-vEwisx8FnK1kRoOwcoeqLFDOh0MjLedslM8ASfh4MkLn0N0kK8oxtJZi_wtKrD-ej7-2Rprk6n3rl0qI6ttJNKK1lOTgm6JQeRkGN8YrzeA6zjKvwtsJrHnz-0Pv28_SHPmub0ym7MMMWPYfGm3uHPCq49ZLeqQZ0w2agq8r03LqFQKEz5pJoiOy0ZfG7zX7ai9js1Yf3crDjpr-uiSOyxka-sRBWFQSi3TLgwMcoNgc3fObSR5oaJsZG3ufE-lyZAR1i1rv6DC0WTtSII7OiwViOCEkcmZ6N1jgw0pTvvCCA9PWJluBdB6k_EbiabVAOCUimny2LjVq-gBPkLOJkVlOe7eEfM4JvXLLguW5CMofeQrgJncLyRmDsyIc8bQ6urC9wrFJdI62d2x60XanV5gWQRamf5Bwagw5t9tKF6I-dyLe_qqxaQx_b9OdyCP-Iq6ahze5vOnLIA-VN5LXG9x6ek0FU1pGnPz0V4SZavIIVpsGFvJgr4C8mrWAe2IJoekne5-ZpOFewbH1XliKDt6I09XPCxK-bVObIUOSohlw7_VbKYu447-8btrb6KbyvOl2qZ1uQRwMw6_H7UXnWT-95tvqY1X7qjdgwx4S2syRcKtq-REVDKxoNFGRONnE4uwPEiGGe6YW_sy7JQKCAahCkG1i8UdlVpkA_1iQIN-OABAXcJZBTC4-CupMpXleUFrnxi820-p9meuxSz8SlfKkZ8zYTJwGMcIAfBmwWW9meASdxzEnOW9EheUsgh4Y97oALPCz416XAU5BQSwz8YkzM9H7SvedAx_ZwPk6O7ZJjpKQostgteq0LQYuULG9gYFFg0NAKuh36JlDvwTrlto_hPZutF-O4ql1bzD_A3FGf4Oearh-K66d5ds1FDyNgwSotUhD0oqPzXp_WZ5h8dT28-SHpiPkuPAKP9UHb0Fr2ncEdyYarIaHz4L1QK9mmhiiMPFap09FRwHJpheRCrFXmS5CfQBAwrIdbjl2y7t0p-MI975FhinJoFyRNQURwmp1ZBgn9gREzFSG1M2i4T3MX1uiJL9d4H9DKEBbXBzSQ_Nt10h8Wp0sbj1lO6da6OpJv_47NktLMy3TkAbH-ZRd0Rh3OP8GJrx5yfSMQbJSZ5GsdNFEf_4-KbK-3KJvA0hMXBUsvkMEb3QUfS2m4oBpTmLgbeC61ZMnuEIIsccCco_UXBevrCj-4mqvWeEKIs-gZRqJtIDm4zmHP3czyhr5V2jHYk48F6osYWNwzmWhwHCLbgRlKXBabWKnL0b5AFdfXV7AY-nPcQSGpl9zrWtBg6XmjnHxlzJyJR7r8KLZ-JZQ5uUy8tgONfkFCXeHJVo0Lw8EGe4MNJ7roihbvXYrDAKelWfQtMj6tNvjhhpF8GoBFWUyVYDZDbww1HT4vEFqt4qe42mWjYXsovuGracHtbWmfHkaAI24nnGJhGSRmA3jrjayQnP-qtM526loK2cEHFzUytz5EZiosNGA7LcdQ0kaAP1SG0IdypEwTgEkW1_RAw38QhhnZQgmad9ItM4I4enibY5jFkRvAUjbnnfzxBUsdLN0_k8YEnbd-k=",
+   "status": null
+  },
+  {
+   "id": "msg_0047a60aef6aa8c1006b0e85050e2087d0b36eab3d04a0382b",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The static check confirms that the three active actions depend on delicate cancellation: their bias-minus-weight-sum residuals are 0.756 for up, 0.535 for down, and 2.709 for fire. Those numbers alone do not establish a fault, because the hidden activations also encode intended preferences. I will now collect original-network gameplay to see which failures actually occur and which hidden circuits warrant controlled probes. Repeated unproductive vertical movement or missed oxygen returns would support a threshold problem; ordinary unavoidable collisions would not.\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "commentary"
+  },
+  {
+   "id": "msg_0047a60aef6aa8c1006b0e8508b72087d0aca4e0ec08629c41",
+   "content": [
+    {
+     "annotations": [],
+     "text": "```forward\n{\"mode\":\"play\",\"which\":\"original\",\"episodes\":128}\n```\n",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796113673.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_0047a60aef6aa8c1006b0e84b4b60c87d09956d699b3a02b4d",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 14588,
+  "input_tokens_details": {
+   "cache_write_tokens": 3371,
+   "cached_tokens": 11214,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 3371
+   }
+  },
+  "output_tokens": 147,
+  "output_tokens_details": {
+   "reasoning_tokens": 9
+  },
+  "total_tokens": 14735
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

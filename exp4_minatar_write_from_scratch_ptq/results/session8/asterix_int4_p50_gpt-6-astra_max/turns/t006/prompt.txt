@@ -1,0 +1,4 @@
+Python run 2 of 300 (exit code 0, 0 s):
+Read-file structure: dict
+Top-level keys: ['inputs', 'original']
+Changed entries: {'W1': 0, 'b1': 0, 'W2': 24, 'b2': 3, 'W3': 0, 'b3': 0}

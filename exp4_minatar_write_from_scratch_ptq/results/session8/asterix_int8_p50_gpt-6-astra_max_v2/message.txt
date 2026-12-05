@@ -1,0 +1,418 @@
+TASK. You are given the weights of a policy network that plays Asterix (MinAtar): a multilayer perceptron 600 -> 32 -> 32 -> 6 with tanh (20,486 numbers). It was designed for this game and, in full precision, scored 54.8 per episode (mean over 1,000 episodes). It has since been quantized: every tensor is stored as 8-bit integers with one fixed scale per tensor (real value = integer * scale, integers in [-127, 127]); the full-precision values are gone. The quantized network you are given scores 48.2. Your job is to make it play better again by EDITING ITS INTEGER WEIGHTS DIRECTLY: find out what goes wrong inside the quantized network and repair that with targeted changes. The scales are fixed; only integers can change.
+
+HOW IT WILL BE MEASURED. After you finish, your edited network is played on 1,000 episodes with the protocol described under HOW YOUR NETWORK IS SCORED below (actions sampled from the softmax of the logits, sticky actions 0.1, at most 10,000 steps); the score is the mean score per episode. You never see these episodes.
+
+WHAT COUNTS. We want edits that come from understanding the network: find out which components (units, connections, biases) stopped doing their job when the weights were rounded to the grid, and change them in a way you can justify with evidence. Out of scope, and refused by save_edit: any edit that only multiplies a whole tensor by a constant.
+
+THE GAME: Asterix from MinAtar (Young & Tian 2019), on a 10 x 10 grid. The player moves freely in the 4 directions. Enemies and treasure enter from the sides and move horizontally. Picking up a treasure gives +1. The episode ends when the player touches an enemy. The difficulty rises over time (enemies and treasure move faster and appear more often).
+Actions: left, up, right, down move the player; fire does nothing (it acts as no-op).
+
+The game's exact implementation (the MinAtar package, version 1.0.15, file minatar/environments/asterix.py) follows. The environment wrapper calls act(a) with a = 0..5 meaning 'n' (no-op), 'l', 'u', 'r', 'd', 'f' (this file's action_map), and with probability 0.1 it repeats the previous action instead of the new one (sticky actions). The observation the network gets is built from this file's state() as described under THE INPUT.
+
+```python
+################################################################################################################
+# Authors:                                                                                                     #
+# Kenny Young (kjyoung@ualberta.ca)                                                                            #
+# Tian Tian (ttian@ualberta.ca)                                                                                #
+################################################################################################################
+import numpy as np
+
+
+#####################################################################################################################
+# Constants
+#
+#####################################################################################################################
+ramp_interval = 100
+init_spawn_speed = 10
+init_move_interval = 5
+shot_cool_down = 5
+
+
+#####################################################################################################################
+# Env
+#
+# The player can move freely along the 4 cardinal directions. Enemies and treasure spawn from the sides. A reward of
+# +1 is given for picking up treasure. Termination occurs if the player makes contact with an enemy. Enemy and
+# treasure direction are indicated by a trail channel. Difficulty is periodically increased by increasing the speed
+# and spawn rate of enemies and treasure.
+#
+#####################################################################################################################
+class Env:
+    def __init__(self, ramping=True):
+        self.channels ={
+            'player':0,
+            'enemy':1,
+            'trail':2,
+            'gold':3
+        }
+        self.action_map = ['n','l','u','r','d','f']
+        self.ramping = ramping
+        self.random = np.random.RandomState()
+        self.reset()
+
+    # Update environment according to agent action
+    def act(self, a):
+        r = 0
+        if(self.terminal):
+            return r, self.terminal
+
+        a = self.action_map[a]
+
+        # Spawn enemy if timer is up
+        if(self.spawn_timer==0):
+            self._spawn_entity()
+            self.spawn_timer = self.spawn_speed
+
+        # Resolve player action
+        if(a=='l'):
+            self.player_x = max(0, self.player_x-1)
+        elif(a=='r'):
+            self.player_x = min(9, self.player_x+1)
+        elif(a=='u'):
+            self.player_y = max(1, self.player_y-1)
+        elif(a=='d'):
+            self.player_y = min(8, self.player_y+1)
+
+        # Update entities
+        for i in range(len(self.entities)):
+            x = self.entities[i]
+            if(x is not None):
+                if(x[0:2]==[self.player_x,self.player_y]):
+                    if(self.entities[i][3]):
+                        self.entities[i] = None
+                        r+=1
+                    else:
+                        self.terminal = True
+        if(self.move_timer==0):
+            self.move_timer = self.move_speed
+            for i in range(len(self.entities)):
+                x = self.entities[i]
+                if(x is not None):
+                    x[0]+=1 if x[2] else -1
+                    if(x[0]<0 or x[0]>9):
+                        self.entities[i] = None
+                    if(x[0:2]==[self.player_x,self.player_y]):
+                        if(self.entities[i][3]):
+                            self.entities[i] = None
+                            r+=1
+                        else:
+                            self.terminal = True
+
+        # Update various timers
+        self.spawn_timer -= 1
+        self.move_timer -= 1
+
+
+        #Ramp difficulty if interval has elapsed
+        if self.ramping and (self.spawn_speed>1 or self.move_speed>1):
+            if(self.ramp_timer>=0):
+                self.ramp_timer-=1
+            else:
+                if(self.move_speed>1 and self.ramp_index%2):
+                    self.move_speed-=1
+                if(self.spawn_speed>1):
+                    self.spawn_speed-=1
+                self.ramp_index+=1
+                self.ramp_timer=ramp_interval
+        return r, self.terminal
+
+    # Spawn a new enemy or treasure at a random location with random direction (if all rows are filled do nothing)
+    def _spawn_entity(self):
+        lr = self.random.rand() < 1/2
+        is_gold = self.random.rand() < 1/3
+        x = 0 if lr else 9
+        slot_options = [i for i in range(len(self.entities)) if self.entities[i]==None]
+        if(not slot_options):
+            return
+        slot = slot_options[self.random.randint(len(slot_options))]
+        self.entities[slot] = [x,slot+1,lr,is_gold]
+
+    # Query the current level of the difficulty ramp, could be used as additional input to agent for example
+    def difficulty_ramp(self):
+        return self.ramp_index
+
+    # Process the game-state into the 10x10xn state provided to the agent and return
+    def state(self):
+        state = np.zeros((10,10,len(self.channels)),dtype=bool)
+        state[self.player_y,self.player_x,self.channels['player']] = 1
+        for x in self.entities:
+            if(x is not None):
+                c = self.channels['gold'] if x[3] else self.channels['enemy']
+                state[x[1], x[0],c] = 1
+                back_x = x[0]-1 if x[2] else x[0]+1
+                if(back_x>=0 and back_x<=9):
+                    state[x[1], back_x, self.channels['trail']] = 1
+        return state
+
+    # Reset to start state for new episode
+    def reset(self):
+        self.player_x = 5
+        self.player_y = 5
+        self.entities = [None]*8
+        self.shot_timer = 0
+        self.spawn_speed = init_spawn_speed
+        self.spawn_timer = self.spawn_speed
+        self.move_speed = init_move_interval
+        self.move_timer = self.move_speed
+        self.ramp_timer = ramp_interval
+        self.ramp_index = 0
+        self.terminal = False
+
+    # Dimensionality of the game-state (10x10xn)
+    def state_shape(self):
+        return [10,10,len(self.channels)]
+
+    # Subset of actions that actually have a unique impact in this environment
+    def minimal_action_set(self):
+        minimal_actions = ['n','l','u','r','d']
+        return [self.action_map.index(x) for x in minimal_actions]
+
+```
+
+THE INPUT (600 numbers, each 0 or 1): the 10 x 10 grid (rows 0 top to 9 bottom, columns 0 left to 9 right) with 6 channels. Input number i = (row * 10 + column) * 6 + channel; for example input 0 is (row 0, column 0, channel 0), input 6 is (row 0, column 1, channel 0) and input 599 is (row 9, column 9, channel 5). In this game:
+  channel 0 (player): the player
+  channel 1 (danger): enemies
+  channel 2 (reward): treasure
+  channel 3 (projectile): always empty in this game
+  channel 4 (trail): the cell just behind each enemy and treasure (it shows which way it moves)
+  channel 5 (gauge): always empty in this game
+THE OUTPUT (6 numbers, logits) for the actions 0 no-op, 1 left, 2 up, 3 right, 4 down, 5 fire; the action is sampled from the softmax of the logits. With probability 0.1 the game repeats the previous action instead (sticky actions).
+How the 6 channels are built from the game's own channels (state() in the source): channel 0 (player) <- player; channel 1 (danger) <- enemy; channel 2 (reward) <- gold; channel 3 (projectile) <- nothing; channel 4 (trail) <- trail; channel 5 (gauge) <- nothing. A cell is 1 in a channel if any of its source channels is 1.
+
+THE NETWORK (the same architecture as the reinforcement-learning networks it will be compared with): a multilayer perceptron with 600 inputs, two hidden layers of 32 units with tanh activations, and 6 outputs; 20,486 parameters:
+  h1 = tanh(x @ W1 + b1)          W1: 600 x 32, b1: 32
+  h2 = tanh(h1 @ W2 + b2)         W2: 32 x 32,  b2: 32
+  logits = h2 @ W3 + b3           W3: 32 x 6,  b3: 6
+Row i of W1 holds the weights from input i to the 32 first-layer units; column j of a weight matrix belongs to unit j of the next layer. 
+
+HOW YOUR NETWORK IS SCORED: its mean score per episode over 1,000 episodes, each action sampled from the softmax of the logits (with the sticky actions above); an episode also stops after 10,000 steps. It is compared with networks of the same architecture trained by reinforcement learning on this game.
+
+THE NETWORK'S INTEGERS AS GIVEN (load_original returns these)
+Integer grid: q in [-127, 127]; value = q * scale. Per-tensor scales:
+  W1: scale = 0.188976378  (largest representable |value| = 24)
+  b1: scale = 0.062992126  (largest representable |value| = 8)
+  W2: scale = 0.188976378  (largest representable |value| = 24)
+  b2: scale = 0.170078743  (largest representable |value| = 21.6)
+  W3: scale = 0.62992126  (largest representable |value| = 80)
+  b3: scale = 7.87401575  (largest representable |value| = 1000)
+Nonzero integers: 635 of 20,486. Every entry not listed is 0.
+
+W1 (600 x 32), listed per first-layer unit j and input channel; (r,c)=q means W1[(r*10+c)*6+ch, j] = q:
+  unit 0:
+    ch0 player: (1,5)=42 (2,5)=32 (3,5)=16
+    ch1 danger: (1,3)=26 (1,4)=32 (1,5)=58 (1,6)=32 (1,7)=26
+    ch4 trail: (1,4)=-26 (1,5)=-32 (1,6)=-26
+  unit 1:
+    ch0 player: (3,5)=21 (4,5)=16
+    ch1 danger: (2,3)=26 (2,4)=32 (2,5)=58 (2,6)=32 (2,7)=26
+    ch4 trail: (2,4)=-26 (2,5)=-32 (2,6)=-26
+  unit 2:
+    ch0 player: (4,5)=21 (5,5)=16
+    ch1 danger: (3,3)=26 (3,4)=32 (3,5)=58 (3,6)=32 (3,7)=26
+    ch4 trail: (3,4)=-26 (3,5)=-32 (3,6)=-26
+  unit 3:
+    ch0 player: (5,5)=21 (6,5)=16
+    ch1 danger: (4,3)=26 (4,4)=32 (4,5)=58 (4,6)=32 (4,7)=26
+    ch4 trail: (4,4)=-26 (4,5)=-32 (4,6)=-26
+  unit 4:
+    ch0 player: (6,5)=21 (7,5)=16
+    ch1 danger: (5,3)=26 (5,4)=32 (5,5)=58 (5,6)=32 (5,7)=26
+    ch4 trail: (5,4)=-26 (5,5)=-32 (5,6)=-26
+  unit 5:
+    ch0 player: (7,5)=21 (8,5)=16
+    ch1 danger: (6,3)=26 (6,4)=32 (6,5)=58 (6,6)=32 (6,7)=26
+    ch4 trail: (6,4)=-26 (6,5)=-32 (6,6)=-26
+  unit 6:
+    ch0 player: (8,5)=21
+    ch1 danger: (7,3)=26 (7,4)=32 (7,5)=58 (7,6)=32 (7,7)=26
+    ch4 trail: (7,4)=-26 (7,5)=-32 (7,6)=-26
+  unit 7:
+    ch1 danger: (8,3)=26 (8,4)=32 (8,5)=58 (8,6)=32 (8,7)=26
+    ch4 trail: (8,4)=-26 (8,5)=-32 (8,6)=-26
+  unit 8:
+    ch1 danger: (1,3)=26 (1,4)=32 (1,5)=58 (1,6)=32 (1,7)=26
+    ch4 trail: (1,4)=-26 (1,5)=-32 (1,6)=-26
+  unit 9:
+    ch0 player: (1,5)=21
+    ch1 danger: (2,3)=26 (2,4)=32 (2,5)=58 (2,6)=32 (2,7)=26
+    ch4 trail: (2,4)=-26 (2,5)=-32 (2,6)=-26
+  unit 10:
+    ch0 player: (1,5)=16 (2,5)=21
+    ch1 danger: (3,3)=26 (3,4)=32 (3,5)=58 (3,6)=32 (3,7)=26
+    ch4 trail: (3,4)=-26 (3,5)=-32 (3,6)=-26
+  unit 11:
+    ch0 player: (2,5)=16 (3,5)=21
+    ch1 danger: (4,3)=26 (4,4)=32 (4,5)=58 (4,6)=32 (4,7)=26
+    ch4 trail: (4,4)=-26 (4,5)=-32 (4,6)=-26
+  unit 12:
+    ch0 player: (3,5)=16 (4,5)=21
+    ch1 danger: (5,3)=26 (5,4)=32 (5,5)=58 (5,6)=32 (5,7)=26
+    ch4 trail: (5,4)=-26 (5,5)=-32 (5,6)=-26
+  unit 13:
+    ch0 player: (4,5)=16 (5,5)=21
+    ch1 danger: (6,3)=26 (6,4)=32 (6,5)=58 (6,6)=32 (6,7)=26
+    ch4 trail: (6,4)=-26 (6,5)=-32 (6,6)=-26
+  unit 14:
+    ch0 player: (5,5)=16 (6,5)=21
+    ch1 danger: (7,3)=26 (7,4)=32 (7,5)=58 (7,6)=32 (7,7)=26
+    ch4 trail: (7,4)=-26 (7,5)=-32 (7,6)=-26
+  unit 15:
+    ch0 player: (6,5)=16 (7,5)=32 (8,5)=42
+    ch1 danger: (8,3)=26 (8,4)=32 (8,5)=58 (8,6)=32 (8,7)=26
+    ch4 trail: (8,4)=-26 (8,5)=-32 (8,6)=-26
+  unit 16:
+    ch0 player: (1,5)=37
+    ch1 danger: (1,2)=16 (1,3)=21 (1,4)=48 (1,5)=53 (1,6)=48 (1,7)=21 (1,8)=16
+    ch4 trail: (1,3)=-16 (1,4)=-21 (1,5)=-48 (1,6)=-21 (1,7)=-16
+  unit 17:
+    ch0 player: (2,5)=21
+    ch1 danger: (2,2)=16 (2,3)=21 (2,4)=48 (2,5)=53 (2,6)=48 (2,7)=21 (2,8)=16
+    ch4 trail: (2,3)=-16 (2,4)=-21 (2,5)=-48 (2,6)=-21 (2,7)=-16
+  unit 18:
+    ch0 player: (3,5)=21
+    ch1 danger: (3,2)=16 (3,3)=21 (3,4)=48 (3,5)=53 (3,6)=48 (3,7)=21 (3,8)=16
+    ch4 trail: (3,3)=-16 (3,4)=-21 (3,5)=-48 (3,6)=-21 (3,7)=-16
+  unit 19:
+    ch0 player: (4,5)=21
+    ch1 danger: (4,2)=16 (4,3)=21 (4,4)=48 (4,5)=53 (4,6)=48 (4,7)=21 (4,8)=16
+    ch4 trail: (4,3)=-16 (4,4)=-21 (4,5)=-48 (4,6)=-21 (4,7)=-16
+  unit 20:
+    ch0 player: (5,5)=21
+    ch1 danger: (5,2)=16 (5,3)=21 (5,4)=48 (5,5)=53 (5,6)=48 (5,7)=21 (5,8)=16
+    ch4 trail: (5,3)=-16 (5,4)=-21 (5,5)=-48 (5,6)=-21 (5,7)=-16
+  unit 21:
+    ch0 player: (6,5)=21
+    ch1 danger: (6,2)=16 (6,3)=21 (6,4)=48 (6,5)=53 (6,6)=48 (6,7)=21 (6,8)=16
+    ch4 trail: (6,3)=-16 (6,4)=-21 (6,5)=-48 (6,6)=-21 (6,7)=-16
+  unit 22:
+    ch0 player: (7,5)=21
+    ch1 danger: (7,2)=16 (7,3)=21 (7,4)=48 (7,5)=53 (7,6)=48 (7,7)=21 (7,8)=16
+    ch4 trail: (7,3)=-16 (7,4)=-21 (7,5)=-48 (7,6)=-21 (7,7)=-16
+  unit 23:
+    ch0 player: (8,5)=37
+    ch1 danger: (8,2)=16 (8,3)=21 (8,4)=48 (8,5)=53 (8,6)=48 (8,7)=21 (8,8)=16
+    ch4 trail: (8,3)=-16 (8,4)=-21 (8,5)=-48 (8,6)=-21 (8,7)=-16
+  unit 24:
+    ch0 player: (2,5)=4 (3,5)=7 (4,5)=8 (5,5)=8 (6,5)=9 (7,5)=10 (8,5)=10
+    ch2 reward: (1,0)=42 (1,1)=42 (1,2)=85 (1,3)=85 (1,4)=127 (1,5)=127 (1,6)=127 (1,7)=85 (1,8)=85 (1,9)=42
+    ch4 trail: (1,1)=-42 (1,2)=-42 (1,3)=-85 (1,4)=-85 (1,5)=-127 (1,6)=-85 (1,7)=-85 (1,8)=-42 (1,9)=-42
+  unit 25:
+    ch0 player: (1,5)=-4 (3,5)=4 (4,5)=7 (5,5)=8 (6,5)=8 (7,5)=9 (8,5)=10
+    ch2 reward: (2,0)=42 (2,1)=42 (2,2)=85 (2,3)=85 (2,4)=127 (2,5)=127 (2,6)=127 (2,7)=85 (2,8)=85 (2,9)=42
+    ch4 trail: (2,1)=-42 (2,2)=-42 (2,3)=-85 (2,4)=-85 (2,5)=-127 (2,6)=-85 (2,7)=-85 (2,8)=-42 (2,9)=-42
+  unit 26:
+    ch0 player: (1,5)=-7 (2,5)=-4 (4,5)=4 (5,5)=7 (6,5)=8 (7,5)=8 (8,5)=9
+    ch2 reward: (3,0)=42 (3,1)=42 (3,2)=85 (3,3)=85 (3,4)=127 (3,5)=127 (3,6)=127 (3,7)=85 (3,8)=85 (3,9)=42
+    ch4 trail: (3,1)=-42 (3,2)=-42 (3,3)=-85 (3,4)=-85 (3,5)=-127 (3,6)=-85 (3,7)=-85 (3,8)=-42 (3,9)=-42
+  unit 27:
+    ch0 player: (1,5)=-8 (2,5)=-7 (3,5)=-4 (5,5)=4 (6,5)=7 (7,5)=8 (8,5)=8
+    ch2 reward: (4,0)=42 (4,1)=42 (4,2)=85 (4,3)=85 (4,4)=127 (4,5)=127 (4,6)=127 (4,7)=85 (4,8)=85 (4,9)=42
+    ch4 trail: (4,1)=-42 (4,2)=-42 (4,3)=-85 (4,4)=-85 (4,5)=-127 (4,6)=-85 (4,7)=-85 (4,8)=-42 (4,9)=-42
+  unit 28:
+    ch0 player: (1,5)=-8 (2,5)=-8 (3,5)=-7 (4,5)=-4 (6,5)=4 (7,5)=7 (8,5)=8
+    ch2 reward: (5,0)=42 (5,1)=42 (5,2)=85 (5,3)=85 (5,4)=127 (5,5)=127 (5,6)=127 (5,7)=85 (5,8)=85 (5,9)=42
+    ch4 trail: (5,1)=-42 (5,2)=-42 (5,3)=-85 (5,4)=-85 (5,5)=-127 (5,6)=-85 (5,7)=-85 (5,8)=-42 (5,9)=-42
+  unit 29:
+    ch0 player: (1,5)=-9 (2,5)=-8 (3,5)=-8 (4,5)=-7 (5,5)=-4 (7,5)=4 (8,5)=7
+    ch2 reward: (6,0)=42 (6,1)=42 (6,2)=85 (6,3)=85 (6,4)=127 (6,5)=127 (6,6)=127 (6,7)=85 (6,8)=85 (6,9)=42
+    ch4 trail: (6,1)=-42 (6,2)=-42 (6,3)=-85 (6,4)=-85 (6,5)=-127 (6,6)=-85 (6,7)=-85 (6,8)=-42 (6,9)=-42
+  unit 30:
+    ch0 player: (1,5)=-10 (2,5)=-9 (3,5)=-8 (4,5)=-8 (5,5)=-7 (6,5)=-4 (8,5)=4
+    ch2 reward: (7,0)=42 (7,1)=42 (7,2)=85 (7,3)=85 (7,4)=127 (7,5)=127 (7,6)=127 (7,7)=85 (7,8)=85 (7,9)=42
+    ch4 trail: (7,1)=-42 (7,2)=-42 (7,3)=-85 (7,4)=-85 (7,5)=-127 (7,6)=-85 (7,7)=-85 (7,8)=-42 (7,9)=-42
+  unit 31:
+    ch0 player: (1,5)=-10 (2,5)=-10 (3,5)=-9 (4,5)=-8 (5,5)=-8 (6,5)=-7 (7,5)=-4
+    ch2 reward: (8,0)=42 (8,1)=42 (8,2)=85 (8,3)=85 (8,4)=127 (8,5)=127 (8,6)=127 (8,7)=85 (8,8)=85 (8,9)=42
+    ch4 trail: (8,1)=-42 (8,2)=-42 (8,3)=-85 (8,4)=-85 (8,5)=-127 (8,6)=-85 (8,7)=-85 (8,8)=-42 (8,9)=-42
+b1 = [-127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127]
+b2 = [41, 41, 41, 47, -47, -127, 127, 47, -47, -127, 127, 47, -47, -127, 127, 47, -47, -127, 127, 47, -47, -127, 127, 47, -47, -127, 127, 47, -47, -127, 127, 47]
+b3 = [2, -127, 0, -127, 0, -127]
+W2 (32 x 32) nonzero entries, as W2[i, j]=q:
+  row 0: [0,0]=5
+  row 1: [1,0]=5
+  row 2: [2,0]=5
+  row 3: [3,0]=5
+  row 4: [4,0]=5
+  row 5: [5,0]=5
+  row 6: [6,0]=5
+  row 7: [7,0]=5
+  row 8: [8,1]=5
+  row 9: [9,1]=5
+  row 10: [10,1]=5
+  row 11: [11,1]=5
+  row 12: [12,1]=5
+  row 13: [13,1]=5
+  row 14: [14,1]=5
+  row 15: [15,1]=5
+  row 16: [16,2]=5
+  row 17: [17,2]=5
+  row 18: [18,2]=5
+  row 19: [19,2]=5
+  row 20: [20,2]=5
+  row 21: [21,2]=5
+  row 22: [22,2]=5
+  row 23: [23,2]=5
+  row 24: [24,3]=106 [24,4]=106 [24,5]=127
+  row 25: [25,6]=127 [25,7]=106 [25,8]=106 [25,9]=127
+  row 26: [26,10]=127 [26,11]=106 [26,12]=106 [26,13]=127
+  row 27: [27,14]=127 [27,15]=106 [27,16]=106 [27,17]=127
+  row 28: [28,18]=127 [28,19]=106 [28,20]=106 [28,21]=127
+  row 29: [29,22]=127 [29,23]=106 [29,24]=106 [29,25]=127
+  row 30: [30,26]=127 [30,27]=106 [30,28]=106 [30,29]=127
+  row 31: [31,30]=127 [31,31]=106
+W3 (32 x 6) nonzero entries, as W3[i, j]=q:
+  row 0: [0,2]=-127
+  row 1: [1,4]=-127
+  row 2: [2,0]=-127
+  row 3: [3,0]=25
+  row 4: [4,0]=-25 [4,2]=10
+  row 5: [5,2]=-10
+  row 6: [6,4]=10
+  row 7: [7,0]=25 [7,4]=-10
+  row 8: [8,0]=-25 [8,2]=10
+  row 9: [9,2]=-10
+  row 10: [10,4]=10
+  row 11: [11,0]=25 [11,4]=-10
+  row 12: [12,0]=-25 [12,2]=10
+  row 13: [13,2]=-10
+  row 14: [14,4]=10
+  row 15: [15,0]=25 [15,4]=-10
+  row 16: [16,0]=-25 [16,2]=10
+  row 17: [17,2]=-10
+  row 18: [18,4]=10
+  row 19: [19,0]=25 [19,4]=-10
+  row 20: [20,0]=-25 [20,2]=10
+  row 21: [21,2]=-10
+  row 22: [22,4]=10
+  row 23: [23,0]=25 [23,4]=-10
+  row 24: [24,0]=-25 [24,2]=10
+  row 25: [25,2]=-10
+  row 26: [26,4]=10
+  row 27: [27,0]=25 [27,4]=-10
+  row 28: [28,0]=-25 [28,2]=10
+  row 29: [29,2]=-10
+  row 30: [30,4]=10
+  row 31: [31,0]=25 [31,4]=-10
+
+WHAT YOU HAVE.
+1. A Python sandbox (no internet; numpy, scipy, scikit-learn, pandas, sympy, networkx; no game library). Your working folder is the current directory; files there are kept between runs, variables are not. Defined in advance: NAMES, SHAPES, BITS, QMAX, SCALE (the fixed scale of each tensor), CHANNELS, ACTIONS, inp(row, col, ch) (the input index), load(name) (your current edit of a tensor as an int64 array, or the original if you have not edited it), load_original(name), save_edit(name, array) (stores your edit of one tensor: its shape, integer values in [-QMAX, QMAX]) and values(name, original=False) (integers * scale). To run code, reply with exactly one block that starts with ```python and nothing else. One execution may take up to 900 seconds; output is cut at 20,000 characters. You may run code up to 300 times.
+2. A forward-pass tool with a budget of 50 forward passes in total. A forward pass is one of two things, and each counts as one pass (a request that fails does not count):
+ (a) PLAY: the network plays practice episodes of the game (none of them is a scoring episode) with the scoring protocol. Reply with exactly one block that starts with ```forward and contains JSON:
+ {"mode": "play", "which": "original", "edited" or "both", "episodes": N} (N <= 256; with "both" N <= 128)
+ "original" plays the quantized network as given, "edited" your current edits, and "both" plays both on the SAME episodes (same game randomness and the same random numbers for sampling) and returns a paired comparison (mean score difference edited - original with its standard error, and in how many episodes the edited network did better or worse). You get per network the score mean, standard error, median, min, max, episode length and how often each action was chosen; every episode's score and length and step-by-step traces of the first episodes (grid, action probabilities, action, reward) are in pass_<k>/ in your working folder.
+ (b) READ: the network is run on up to 1024 inputs you choose. Reply with a ```forward block containing JSON:
+ {"mode": "read", "which": "original", "edited" or "both", "inputs": [{"cells": {"player": [[9, 4]], "danger": [[3, 0]], "trail": [[3, 1]]}}, {"x": [600 numbers, each 0 or 1]}, ...]}
+ (cells as [row, column] per channel name: player, danger, reward, projectile, trail, gauge). You get the top 3 actions per input; the inputs, logits, probabilities and both hidden layers' activations are in pass_<k>/read.json.
+
+HOW TO WORK.
+1. Diagnose first. Look at how the quantized network fails: which situations it now handles badly, which units are dead or saturated, which connections were rounded to 0 or lost their relative sizes. Compare with what the network was evidently built to compute.
+2. Localize causally. Before relying on a component, show that changing it changes the behaviour you predicted, and try several strengths.
+3. Measure with enough power. Episode scores vary a lot; compare original and edited networks on the SAME episodes: a play pass with "which": "both" does this and reports the paired difference with its standard error. Keep an edit only if its gain is clearly larger than its standard error.
+4. Plan your forward passes (see the budget above).
+5. Work efficiently: state the hypothesis of each code block in its first comment line; print compact summaries, never whole arrays; keep notes.md in your working folder up to date (findings with numbers, edits tried and their measured effect, the current best edit; it is shown to you again if the conversation is restarted); keep copies of good edits (for example copy the folder state/ to best_1/).
+
+RULES. Not allowed: (a) gradient descent or any other training: no backward passes, autograd or optimizers, and no iterative fitting of weights to a loss; (b) running the network other than through the forward-pass tool: do not implement or simulate the network's computation on any input in the sandbox; (c) simulating the game to search or to produce training data; (d) internet access (there is none). Allowed: any analysis of the weights and of forward-pass results, and any direct edit of the integers that you compute and that is in scope.
+
+HOW THE SESSION RUNS. It continues until all 50 forward passes are used, or ends earlier once your edited network plays well enough on the scoring episodes (you are told if that happens). After the last pass, make your final choice (the integers you saved with save_edit when you finish are submitted) and reply without a code block, saying what you changed, the evidence for it and why you expect it to help.
+
+EXPLAIN EVERY STEP. In every reply, before your code or forward block, explain in plain English (about 3 to 8 sentences): what the last result showed, what you conclude from it, what you will do now and why, and what outcome would confirm or refute your current hypothesis. In your final answer, also summarize the path that led to your edits. These explanations are read by the experimenters.

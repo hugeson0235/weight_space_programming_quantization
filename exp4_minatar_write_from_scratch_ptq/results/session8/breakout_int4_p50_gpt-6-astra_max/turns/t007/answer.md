@@ -1,0 +1,5 @@
+The hidden activations show three or four conflicting decision units firing in most of the failed probes, exactly as the excessive-gain hypothesis predicted. The new magnitude-2 connections should prevent a saturated comparison from overriding an opposite direction signal. I will repeat the same probes to isolate that change. Horizontal aliases may still activate competing branches, and the aliased upward motion may still choose the descending target; those would identify the next repair rather than refute this one.
+
+```forward
+{"mode":"read","which":"edited","inputs":[{"cells":{"player":[[9,5]],"projectile":[[6,5]],"trail":[[5,4]]}},{"cells":{"player":[[9,4]],"projectile":[[6,5]],"trail":[[5,6]]}},{"cells":{"player":[[9,3]],"projectile":[[7,3]],"trail":[[6,2]]}},{"cells":{"player":[[9,6]],"projectile":[[5,5]],"trail":[[6,4]]}},{"cells":{"player":[[9,5]],"projectile":[[6,5]],"trail":[[7,4]]}},{"cells":{"player":[[9,4]],"projectile":[[6,5]],"trail":[[7,6]]}},{"cells":{"player":[[9,4]],"projectile":[[8,5]],"trail":[[7,4]]}},{"cells":{"player":[[9,7]],"projectile":[[8,5]],"trail":[[7,6]]}}]}
+```

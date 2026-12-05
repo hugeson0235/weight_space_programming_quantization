@@ -1,0 +1,3 @@
+Python run 13 of 300 (exit code 0, 0 s):
+Threat signal: far=2, near=3; player: immediate0, future-1, unrelated-3.
+Movement detector b1=-5, stay b1=-7; relative W2 magnitude2; wait preference restored.

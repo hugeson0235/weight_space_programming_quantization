@@ -1,0 +1,10 @@
+Python run 4 of 300 (exit code 0, 0 s):
+probe 0 h1[0:6] [1.0, -1.0, 0.0, 0.0, 1.0, 1.0] active h2 [1, 2]
+probe 1 h1[0:6] [1.0, -1.0, 0.0, 0.0, -1.0, 1.0] active h2 [1, 2]
+probe 2 h1[0:6] [1.0, -1.0, 0.0, 0.0, 1.0, -1.0] active h2 [1, 2]
+probe 3 h1[0:6] [1.0, -1.0, 0.0, 0.0, -1.0, -1.0] active h2 [1, 2]
+probe 4 h1[0:6] [0.0, -1.0, -1.0, -1.0, 1.0, 1.0] active h2 [2, 4, 6]
+probe 5 h1[0:6] [1.0, 0.0, 1.0, 1.0, -1.0, 1.0] active h2 [1, 5, 7]
+Gain 14, one-wrong-direction preactivation margin: 36.61290322580646
+Gain 2, both-directions-correct preactivation margin: 36.61290322580646
+Gain 2, one-wrong-direction preactivation margin: -350.48387096774195

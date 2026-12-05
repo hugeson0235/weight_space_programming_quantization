@@ -1,0 +1,12 @@
+Python run 1 of 300 (exit code 0, 0 s):
+Files: ['.run.py', 'original', 'state']
+W1 shape (600, 32) scale 1.1428571428571428 nonzero 364 range (-7, 7)
+b1 shape (32,) scale 0.8571428571428571 nonzero 32 range (-7, -4)
+W2 shape (32, 32) scale 1.4285714285714286 nonzero 60 range (-2, 7)
+b2 shape (32,) scale 2.1728571483067105 nonzero 25 range (-7, 0)
+W3 shape (32, 6) scale 5.714285714285714 nonzero 26 range (-2, 7)
+b3 shape (6,) scale 34.857142857142854 nonzero 6 range (-3, 7)
+H1 units with inputs but no outgoing weights: [9, 10, 11, 12, 13, 14, 15, 25, 26, 27, 28, 29, 30, 31]
+H2 units with neither incoming nor outgoing weights: [26, 27, 28, 29, 30, 31]
+Output nonzero connection counts: [0, 0, 9, 0, 9, 8]
+Action biases, real: [-104.571, -104.571, 244.0, -104.571, 244.0, 244.0]

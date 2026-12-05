@@ -1,0 +1,4 @@
+Python run 15 of 300 (exit code 0, 0 s):
+Original recorded danger H1[18] for unmasked/1diver/2diver bullet probes: [(0, 0.94747), (1, -0.94747), (2, 0.25248), (3, -0.99855), (4, -0.91352)]
+Changed negative reward->danger weights: 48
+New row3 cancellation q by col: {2: -4, 3: -7, 4: -2, 6: -2, 7: -6, 8: -4}

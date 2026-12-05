@@ -1,0 +1,25 @@
+Python run 1 of 300 (exit code 0, 0 s):
+Working files: ['.run.py', 'original', 'state']
+Tensor audit:
+W1 shape (600, 32) nonzero 468 range (-127, 127) scale 0.1889763779527559
+b1 shape (32,) nonzero 32 range (-127, -127) scale 0.06299212598425197
+W2 shape (32, 32) nonzero 53 range (0, 127) scale 0.1889763779527559
+b2 shape (32,) nonzero 32 range (-127, 127) scale 0.17007874316117894
+W3 shape (32, 6) nonzero 46 range (-127, 25) scale 0.6299212598425197
+b3 shape (6,) nonzero 4 range (-127, 2) scale 7.874015748031496
+
+Danger-pool weight/bias relationships:
+unit 0 sources [0, 1, 2, 3, 4, 5, 6, 7] incoming real-weight sum 7.559055 real bias 6.973228 bias-minus-weight-sum -0.585827
+unit 1 sources [8, 9, 10, 11, 12, 13, 14, 15] incoming real-weight sum 7.559055 real bias 6.973228 bias-minus-weight-sum -0.585827
+unit 2 sources [16, 17, 18, 19, 20, 21, 22, 23] incoming real-weight sum 7.559055 real bias 6.973228 bias-minus-weight-sum -0.585827
+
+Treasure directional net integer weights, representative row 4:
+direction 1 net gold+trail q [42, 42, 43, 43, 42, 42, 0, 0, 0, 0]
+direction -1 net gold+trail q [0, 0, 0, 0, 0, 42, 42, 43, 43, 42]
+Scale ratio W1/b1: 3.0
+Candidate exact-cancellation ladder: 42,84,126; treasure bias q=-126.
+Danger-pool candidate bias offsets:
+b2 q 38 bias-minus-weight-sum -1.096063
+b2 q 39 bias-minus-weight-sum -0.925984
+b2 q 40 bias-minus-weight-sum -0.755905
+b2 q 41 bias-minus-weight-sum -0.585827

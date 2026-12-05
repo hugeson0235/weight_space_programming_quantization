@@ -1,0 +1,19 @@
+Python run 21 of 300 (exit code 0, 0 s):
+right_warning1 episode 0 score 18.0 length 1421
+ t 1418 row 5 D [(5, 0), (6, 8)] div [(8, 3), (8, 8)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.9969, 0.0031] a 4
+ t 1419 row 6 D [(5, 0), (6, 8), (8, 5)] div [(8, 3), (8, 8)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.9991, 0.0009] a 4
+ t 1420 row 7 D [(6, 8), (8, 5)] div [(8, 3), (8, 8)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.9983, 0.0017] a 4
+right_warning1 episode 1 score 10.0 length 787
+ t 784 row 6 D [(4, 9)] div [(1, 5), (5, 0)] G [0, 1, 2, 3, 4, 5, 6, 8] pUDF [0.5741, 0.0, 0.4259] a 2
+ t 785 row 5 D [(3, 4), (4, 8)] div [(1, 5), (5, 0)] G [0, 1, 2, 3, 4, 5, 6, 8] pUDF [0.0, 0.0, 1.0] a 5
+ t 786 row 4 D [(3, 5), (4, 8)] div [(1, 6), (5, 1)] G [0, 1, 2, 3, 4, 5, 6, 8] pUDF [0.0, 0.583, 0.417] a 4
+right_warning1 episode 2 score 62.0 length 3087
+ t 3084 row 5 D [(3, 1), (3, 2), (3, 4), (3, 5), (3, 8), (5, 3), (5, 9), (6, 9)] div [(5, 4)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5
+ t 3085 row 5 D [(3, 0), (3, 2), (3, 4), (3, 8), (5, 3), (5, 9), (6, 9)] div [(5, 4)] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 0.0, 1.0] a 5
+ t 3086 row 5 D [(3, 1), (3, 4), (3, 7), (5, 3), (5, 4), (6, 9), (7, 0)] div [] G [0, 1, 2, 3, 4, 5, 6, 7, 8] pUDF [0.0, 1.0, 0.0] a 4
+right_warning1 episode 3 score 1.0 length 357
+ t 354 row 4 D [(2, 7), (5, 3)] div [(1, 4)] G [8] pUDF [0.7397, 0.0, 0.2603] a 5
+ t 355 row 4 D [(2, 7), (5, 4)] div [(1, 4)] G [8] pUDF [0.7397, 0.0, 0.2603] a 2
+ t 356 row 3 D [(2, 7), (5, 4)] div [(1, 4)] G [8] pUDF [0.0, 0.0, 1.0] a 5
+escape1 adds current-danger excitation and inactive-row baseline cancellation to 14 movement gates.
+Changes from best5 {'W1': 0, 'b1': 0, 'W2': 28, 'b2': 0, 'W3': 0, 'b3': 0}

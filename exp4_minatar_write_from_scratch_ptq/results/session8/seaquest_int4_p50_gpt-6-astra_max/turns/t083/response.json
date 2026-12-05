@@ -1,0 +1,120 @@
+{
+ "id": "resp_07e37046723c3944006b0f1426100c87d0a7c193b337dbfa17",
+ "access_programs": {
+  "cyber": "standard"
+ },
+ "created_at": 1796150310.0,
+ "error": null,
+ "incomplete_details": null,
+ "instructions": "You are a helpful assistant.",
+ "metadata": {},
+ "model": "gpt-6-astra",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_07e37046723c3944006b0f142760f087d0967db3c4bebc9168",
+   "summary": [],
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABrDxQoAvBsVak3ckdilDJkBeq9jGag7XDOyICJaqg1U1VwSoGDTJM_zaGVuNnNYDpLXrE5KNXFt0k-5bdJLxM8j9Pbyt4Q5GG5F0d4lRteYh4wkBUEf5wgJxpE3YhNLgVGS-BvqjBuvPvuLHf9jzKJ45zmhXdPxr0Zx0YiiewJ5m3tWyA7G_Orojx1E2Lo6uztcOo6TrtrdpMSunxEtRs5CVj4gOyd4VAAQAARBsHP2AwqsESST5bsvkQEApmH48X4ks9aJN7RZ8M1uks82f-Nl_VhEotuB4ZzEtTtznz1VHaQakbcHgqKk6QDgqFuKyuCU0R4Xy0P1bQ4LUKdZALUKZKPEJ0-UkFwW0Uro2UC7mtGEAcNfWYY4h1ojXM4iFbuvfaUKTuRNgVMfeMwyF44rVrKs8B-SSIgLvzM3OFLc_WvXt4wqzgGkqsV_WIIchtieFX5Gi5ROsqZ8oysb_cdg2i7pU3_cUM35h2IqHvtwlaYYbBWZPX9_i548tGaIwI6qYHeYTt9LEeWdtwTgpZ9-vDkg_l6mSUu2A_yKw9o_iDnzgjovTaxLkqVfzyj1Qb7pmsWWUftXj-taTLIwnWeJOcOi0NdPLP7VKfyZNPjpF1dQqgWOOPEU8rQ1Bn4Ckbwz8126cMUFFsFAqS8YAkX_FL1FQi0qUT1vEv8URX5mDyZ4HnquIsndvTRlzZbrekMrqDhO_MP09h5x6lS6x9r6mApAyfd0Cyb9uBHm3sby8SbnCvmdpgIcCYvRUdxVCsn0gx5owkIV-wCizpfPdUSbYo3VEw6pTsb7Dmh07GfTkFvOAf31sLo7qtIogaqQZxq4YnBC7e_Nao6rJx_AiIVvc4FLbsj30IfCtnWCC9vV3lgM3S1WJH9goPaEmnM6l9SktgzSSiFANIDGycFgtDYN2PruqcR_JvjD9JRsPEyLoJXoP33wSAnNxJfD0q8Gl8GLMXZhv1Alq6xmCsYQNCn-Xe1WfesDG1PpbcB7Ur_kqLcWy-ptzJFBWaiaJ41JgyruwqDJ4ddvtLPfasKCW0oxHhZavejYbMgd-bUHECrhvVoJnnW-edYJhCTvlA29kCYxq6CdfubwTtvqSVCk2JqN8fzLBYMd_X381LpxXXNK29zslW-renX7XzghBLPefk_P4tMgRCtDR7W39ctUWxhNNElIM-YNEnv2XOCiY-TFZ8lCTJiNGFZsgdz4l5X5SOrpYhgtAibFOqTUYhaQ85tg1H30EBLkbKOafbFF4pynPqpQxbUfNvL1msssyAABqR4Vay92QaboWT-1h8_Y13QKZgsUBHoeBuPHB1Qe91yvsysfyVtiTZmXCNOozelST7jgz3eLbO3zkF70OKrA5NDUAhgP6LlxrJAPiuGP1K1TXTgruOuE_A_vxzoQMHLjBk829mz4HrXX4Vyj7GbKnQiHNJQboVfmxizkrPnI82E-4_eigbylSMGvmwNfkwSyv57CbwfxnAVfaO_R-tlTyvvxX3-QFo1RQzVATS1Jc85tnS5WSd-zYzhKYveJqwVJphpVJ71WbQseRzE5CbokxgnJf32natLLue-KfxJez2ipC_oJrgfniJY5K6wKtYJr5t3_r1ct7oiARM_AbGYhEwqxrsUio7K_pl72nfXQkBOiDP39o2KNdl4aXc0s3YCzLss9lipDNtYCm_c6hgOpEtYkDi1O11e1yqvHRyyAA4CXhL0VxasQxJqZuhaIET0YJbjrDnUCRDhMF7aEP3dTmquQGBSkV6y58bwVT5tgCxGqb9MNyYE8GM9wfZYWnSIMk63-rzmdgmgtfbvRwEZfpEepi6OOiLamgccVtJ_XceL4W0fYSZqCHR3e0od8z-EhXCXM0MfrZSIMzDfs5M7iJmzB1q6WLEG-xcxH7cvTbq3RE7o2cPgJRWap7SWy1CURJy6cGNZr29AvdXsV-Qd0b2_rOzGaTy-ojgwRySZ6L3kks_ZOH8yBFrtJj-SKRmkSGVOQncq2FtevStqr8x5xhC3obYWLUOSFqt5O-ytCTpm9JLAAKo357jdy1yviMEqp3bfmQ3Mt_yBszhrPfuDZHf2aFEUZ5LTFi6G2MOphVPyYeDqCVRPX3LBhvxdCfuhIH14l-R598sALjDdJhZ-ycwWEMrrduK6gZRT9O65aCVFQ6hXFOwMuxo13NWkxSwUKukaL_rPdh4pD89cgm4Y-ZcC6kfmlbZMj9CGhIma6frG1nRMFnqw7uhhpX94C8REXnzTCsWp-WPVU9xirUMMwMIJFb0GmaCgWVjjr96Umwx3rESf0KDzqtsSWiWp-7LwfNEEoWV3Pz73WgyOhjiZ_D5D2aEY0qo4w_Z9myHKvkm5g6zb_Zc2nwZTFQNIajJPmzae9zuNsUFRufxjv03PMeN2XGxeOMPK_gA2DDGNt8FTBIiSTnk68weGiISCyHJPOKGFnfWPE32YuLQPTOAkogeZyCGx-6DhOKYrWGK5I6TVT1GF3Hd5kPOCyp3xQroqq_32Q1b1ZhHlnSnrf9Z_xVIwUHiSPPI8oqHYWPoqs86HVnHMx-K9iun_rxE-sx0HVu86Q6OS2x4RBC_2ZPVLe0aojbt_tJiXd1EvmstPSDikF5SFbRf8AWd1d0ItM25-Ho-MmSIC3ybpQQm5gL63siqNzuOzR_sOzcScumFlExvh__Nxcfq1Al1wDnwYLcUctoT9-w4TnULhIiacklRf8nawc1mTs3yV3BHad_RE5TReM5O-GfuY9kg3mueNAX6n_q_QdUohVmSQqvCerVKCt0Cs0FV-h_-GBHtZKpAMQU6q3KXPhrMMOdlZHbyuNLj2er6g_SY-PO5g2g1bNZFZmcMbF-JrxUz0uEhssSwcgECm8QlLon0yROnpYqJf3iK0nQtvOvbHoa5JxDEko9o22ncW-ZzEMyaHsm8VO53FyDc34qHzMhDeImtmPNeQDqJp0g51zae33ek57gS8hPaZl8LdYvvFkywhxYetsh3gKrJQLqrcmO2Vqjsusa5b9Ys9X8IlWQ82lwXkJ2cNyKBXwrvWVpdGAslVWWgacl63uUYDvvFLADfXgSa3aL_2U6oM0Y0hf5bVwkmQ64_RiYRwNnmCZQ1rN4b2nuWpTC1HS4CFQ2RxAiLqnRMgyEgdT7tJKp7_KN8FT3WEtUkGumt5_HZWRzWEmL-vOQ--R4dqiYlQzK-wySwtROeaic2DLPfbnhgKv6h3YB4I35DHCxp_nzRrvzJ0ilTeDFndqPqpUfXYrw5zNciySb19sB_rQhVhBNTT_rXNTql1rzn6oGARqB-Wafrt01dWyCnRbrr62zMhnIoltLVdBZtUcXrQFifk73RQFP1YW-au1lVqrRIsk_X-Q24dboz5gXuT8XlyYppr4hbaoXw=",
+   "status": null
+  },
+  {
+   "id": "msg_07e37046723c3944006b0f1427d0ac87d08c483bb83d5d5a4c",
+   "content": [
+    {
+     "annotations": [],
+     "text": "The last candidate scored 39.83 \u00b1 1.97, providing no clear improvement over the retained repair\u2019s 42.27 \u00b1 1.88, so the saved network remains `best_7`. Its 419 targeted integer changes are now frozen; I will use the remaining passes for validation rather than further tuning. First, I will compare it with the original quantized network on 128 fresh, matched episodes. A large paired gain would support the repair, while a substantial drop would indicate that its earlier result overstated its reliability.\n\n```forward\n{\"mode\":\"play\",\"which\":\"both\",\"episodes\":128}\n```",
+     "type": "output_text",
+     "logprobs": []
+    }
+   ],
+   "role": "assistant",
+   "status": "completed",
+   "type": "message",
+   "phase": "final_answer"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "temperature": 1.0,
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.98,
+ "background": false,
+ "completed_at": 1796150312.0,
+ "conversation": null,
+ "image": {
+  "context_compression": "disabled"
+ },
+ "input_transformations": [],
+ "max_output_tokens": 64000,
+ "max_tool_calls": null,
+ "moderation": null,
+ "previous_response_id": "resp_07e37046723c3944006b0f141d081487d0a7aa2f6befcea475",
+ "prompt": null,
+ "prompt_cache_diagnostics": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "max",
+  "generate_summary": null,
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "status": "completed",
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "total_tokens": 0,
+   "cached_tokens": null,
+   "cached_tokens_details": null,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "web_search": {
+   "num_requests": 0
+  }
+ },
+ "top_logprobs": 0,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 21945,
+  "input_tokens_details": {
+   "cache_write_tokens": 265,
+   "cached_tokens": 21677,
+   "cache_write_tokens_details": {
+    "ttl_12h_tokens": 0,
+    "ttl_30m_tokens": 265
+   }
+  },
+  "output_tokens": 157,
+  "output_tokens_details": {
+   "reasoning_tokens": 24
+  },
+  "total_tokens": 22102
+ },
+ "user": null,
+ "billing": {
+  "payer": "developer"
+ },
+ "frequency_penalty": 0.0,
+ "presence_penalty": 0.0,
+ "store": true
+}

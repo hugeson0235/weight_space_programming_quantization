@@ -1,0 +1,6 @@
+Forward pass 18 of 50 used.
+play pass 18: 128 practice episodes (the same episodes for both networks)
+  original: score mean 0.28 (se 0.05), median 0.0, min 0, max 3; length mean 65 (0 at the 10000-step limit); actions no-op 3.4%, left 0.0%, up 19.1%, right 0.0%, down 77.5%, fire 0.0%
+  edited: score mean 47.34 (se 2.22), median 51.5, min 1, max 139; length mean 853 (0 at the 10000-step limit); actions no-op 84.1%, left 0.0%, up 7.9%, right 0.0%, down 8.0%, fire 0.0%
+  paired difference edited - original: +47.05 (se 2.21); edited better in 127, worse in 0, equal in 1 episodes
+Files in your working folder: pass_18/ (README.txt, episodes.json, traces.json).

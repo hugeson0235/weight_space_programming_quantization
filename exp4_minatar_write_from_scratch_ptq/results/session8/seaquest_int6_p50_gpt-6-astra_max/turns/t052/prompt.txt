@@ -1,0 +1,12 @@
+Python run 23 of 300 (exit code 0, 0 s):
+Right-side danger q19->20 in eight row detectors; enemy danger-minus-reward sum q7->8.
+Recorded 0 player [[3, 5], [3, 6]] danger [[3, 7]] reward [[3, 3]] original p(up/down/fire) [0.02, 0.314, 0.666]
+Recorded 1 player [[3, 5], [3, 6]] danger [[3, 7]] reward [[3, 3], [3, 8]] original p(up/down/fire) [0.0, 0.0, 1.0]
+Recorded 2 player [[3, 5], [3, 6]] danger [[3, 6]] reward [[3, 3], [3, 8]] original p(up/down/fire) [0.0, 0.0, 1.0]
+Recorded 3 player [[4, 5], [4, 6]] danger [[4, 6]] reward [[4, 3], [4, 8]] original p(up/down/fire) [0.0, 0.0, 1.0]
+Recorded 4 player [[3, 5], [3, 6]] danger [[3, 3]] reward [[3, 3]] original p(up/down/fire) [0.0, 0.0, 1.0]
+Recorded 5 player [[4, 5], [4, 6]] danger [[4, 3]] reward [[4, 3]] original p(up/down/fire) [0.0, 0.0, 1.0]
+Recorded 6 player [[4, 5], [4, 6]] danger [[4, 8]] reward [[4, 8]] original p(up/down/fire) [0.002, 0.0, 0.998]
+Recorded 7 player [[4, 5], [4, 6]] danger [] reward [[4, 3], [4, 8]] original p(up/down/fire) [0.0, 0.0, 1.0]
+Recorded 8 player [[4, 5], [4, 6]] danger [] reward [] original p(up/down/fire) [0.001, 0.0, 0.998]
+Recorded 9 player [[4, 5], [4, 6]] danger [[3, 7]] reward [[3, 3], [3, 7]] original p(up/down/fire) [0.998, 0.0, 0.002]

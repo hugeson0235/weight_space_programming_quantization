@@ -1,0 +1,5 @@
+The saved activations explain why the first trial was weak: in the trap, the boundary stay unit still reached 0.950, close to its original 0.995, and its pooled danger output barely changed. The adjacent-collision gate stayed at 0.855, so the output logits still slightly preferred the fatal move. The stronger trial targets that saturation directly. I’ll check both boundaries and include imminent-threat controls before spending episodes on it.
+
+```forward
+{"mode":"read","which":"both","inputs":[{"cells":{"player":[[1,5]]}},{"cells":{"player":[[8,5]]}},{"cells":{"player":[[5,5]]}},{"cells":{"player":[[8,5]],"danger":[[7,5],[8,7]],"trail":[[7,6],[8,8]]}},{"cells":{"player":[[1,5]],"danger":[[2,5],[1,3]],"trail":[[2,4],[1,2]]}},{"cells":{"player":[[8,5]],"danger":[[8,6]],"trail":[[8,7]]}},{"cells":{"player":[[1,5]],"danger":[[1,4]],"trail":[[1,3]]}},{"cells":{"player":[[8,5]],"danger":[[7,6],[8,8]],"trail":[[7,7],[8,9]]}},{"cells":{"player":[[8,5]],"danger":[[7,5]],"reward":[[8,2]],"trail":[[7,6],[8,1]]}},{"cells":{"player":[[8,5]],"danger":[[7,4],[8,6]],"trail":[[7,5],[8,7]]}},{"cells":{"player":[[1,5]],"danger":[[2,6],[1,4]],"trail":[[2,5],[1,3]]}}]}
+```

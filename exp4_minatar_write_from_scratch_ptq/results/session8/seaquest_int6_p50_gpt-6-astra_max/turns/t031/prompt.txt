@@ -1,0 +1,2 @@
+Python run 13 of 300 (exit code 0, 0 s):
+Restored E2; changed entries: {'W1': 0, 'b1': 0, 'W2': 0, 'b2': 0, 'W3': 4, 'b3': 0}

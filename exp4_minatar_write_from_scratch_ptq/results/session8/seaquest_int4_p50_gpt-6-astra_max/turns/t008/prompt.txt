@@ -1,0 +1,6 @@
+Python run 4 of 300 (exit code 0, 0 s):
+Read JSON type: dict
+Top keys: ['inputs', 'original']
+inputs list length 16
+First entry keys: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+original dict length 4

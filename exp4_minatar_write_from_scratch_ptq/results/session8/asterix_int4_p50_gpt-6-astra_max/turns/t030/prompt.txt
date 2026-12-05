@@ -1,0 +1,17 @@
+Forward pass 17 of 50 used.
+read pass 17: 14 inputs. Top 3 actions (probability):
+  0: edited: no-op 1.000, down 0.000, up 0.000
+  1: edited: no-op 1.000, down 0.000, up 0.000
+  2: edited: no-op 1.000, up 0.000, down 0.000
+  3: edited: up 1.000, no-op 0.000, down 0.000
+  4: edited: no-op 1.000, down 0.000, up 0.000
+  5: edited: up 1.000, no-op 0.000, down 0.000
+  6: edited: up 0.881, no-op 0.119, down 0.000
+  7: edited: up 0.893, no-op 0.107, down 0.000
+  8: edited: no-op 1.000, up 0.000, down 0.000
+  9: edited: no-op 1.000, down 0.000, up 0.000
+  10: edited: down 1.000, no-op 0.000, up 0.000
+  11: edited: no-op 1.000, down 0.000, up 0.000
+  12: edited: down 1.000, no-op 0.000, up 0.000
+  13: edited: down 0.788, up 0.212, no-op 0.000
+Inputs, logits, probabilities and hidden activations (h1, h2) per network in your working folder: pass_17/read.json.

@@ -1,0 +1,26 @@
+{
+ "1": {
+  "int8": 48.74,
+  "edited": 51.46,
+  "fp32": 53.59,
+  "paired_diff": 2.72,
+  "paired_se": 0.99,
+  "recovery": 0.96
+ },
+ "2": {
+  "int8": 48.74,
+  "edited": 52.5,
+  "fp32": 54.99,
+  "paired_diff": 3.76,
+  "paired_se": 1.0,
+  "recovery": 0.955
+ },
+ "3": {
+  "int8": 46.92,
+  "edited": 52.7,
+  "fp32": 54.32,
+  "paired_diff": 5.78,
+  "paired_se": 1.03,
+  "recovery": 0.97
+ }
+}

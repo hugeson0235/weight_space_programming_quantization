@@ -1,0 +1,47 @@
+[2026-12-02T02:24:28] turn 1: python; runs 1/300, passes 0/50, in 6738 (cached 0) out 1634 | $0.15, run $0.15, 41s
+[2026-12-02T02:24:42] turn 2: forward; runs 1/300, passes 1/50, in 8756 (cached 6735) out 556 | $0.05, run $0.20, 14s
+[2026-12-02T02:25:58] turn 3: python; runs 2/300, passes 1/50, in 9573 (cached 8753) out 2785 | $0.16, run $0.36, 76s
+[2026-12-02T02:26:07] turn 4: forward; runs 2/300, passes 2/50, in 14917 (cached 9570) out 185 | $0.07, run $0.43, 8s
+[2026-12-02T02:26:46] turn 5: python; runs 3/300, passes 2/50, in 15229 (cached 14914) out 1491 | $0.09, run $0.52, 39s
+[2026-12-02T02:26:58] [breakout] validation check after pass 3: 0.68 ± 0.01 (0.1% of fp 500.38 on the same episodes; lower bound 0.1%)
+[2026-12-02T02:26:58] [breakout]   paired vs original on validation: +0.17 ± 0.01
+[2026-12-02T02:26:58] turn 6: forward; runs 3/300, passes 3/50, in 16811 (cached 15226) out 606 | $0.06, run $0.59, 12s
+[2026-12-02T02:27:15] turn 7: python; runs 4/300, passes 3/50, in 17938 (cached 16808) out 760 | $0.07, run $0.65, 16s
+[2026-12-02T02:27:23] [breakout] validation check after pass 4: 0.72 ± 0.01 (0.1% of fp 500.38 on the same episodes; lower bound 0.1%)
+[2026-12-02T02:27:23] [breakout]   paired vs original on validation: +0.21 ± 0.01
+[2026-12-02T02:27:23] turn 8: forward; runs 4/300, passes 4/50, in 19084 (cached 17935) out 405 | $0.05, run $0.70, 8s
+[2026-12-02T02:27:32] turn 9: python; runs 5/300, passes 4/50, in 19800 (cached 19081) out 427 | $0.05, run $0.75, 9s
+[2026-12-02T02:27:42] [breakout] checkpoint pass 5: hidden 3.54 ± 0.04 (0.7% of fp 500.60)
+[2026-12-02T02:27:42] [breakout] validation check after pass 5: 3.59 ± 0.02 (0.7% of fp 500.38 on the same episodes; lower bound 0.7%)
+[2026-12-02T02:27:42] [breakout]   paired vs original on validation: +3.08 ± 0.02
+[2026-12-02T02:27:42] turn 10: forward; runs 5/300, passes 5/50, in 20265 (cached 19797) out 397 | $0.04, run $0.79, 10s
+[2026-12-02T02:27:51] turn 11: forward; runs 5/300, passes 6/50, in 21183 (cached 20262) out 122 | $0.04, run $0.83, 8s
+[2026-12-02T02:28:27] turn 12: python; runs 6/300, passes 6/50, in 21556 (cached 21180) out 1503 | $0.10, run $0.93, 36s
+[2026-12-02T02:28:42] turn 13: python; runs 7/300, passes 6/50, in 23283 (cached 21553) out 531 | $0.07, run $1.00, 14s
+[2026-12-02T02:29:21] turn 14: forward; runs 7/300, passes 7/50, in 26572 (cached 23280) out 1498 | $0.13, run $1.13, 39s
+[2026-12-02T02:29:35] turn 15: python; runs 8/300, passes 7/50, in 28331 (cached 26569) out 574 | $0.07, run $1.20, 14s
+[2026-12-02T02:30:31] turn 16: python; runs 9/300, passes 7/50, in 29235 (cached 28328) out 2254 | $0.15, run $1.35, 56s
+[2026-12-02T02:30:43] [breakout] validation check after pass 8: 17.58 ± 0.38 (3.5% of fp 500.38 on the same episodes; lower bound 3.4%)
+[2026-12-02T02:30:43] [breakout]   paired vs original on validation: +17.08 ± 0.38
+[2026-12-02T02:30:43] turn 17: forward; runs 9/300, passes 8/50, in 31558 (cached 29232) out 519 | $0.08, run $1.43, 11s
+[2026-12-02T02:30:49] turn 18: forward; runs 9/300, passes 9/50, in 32438 (cached 31555) out 125 | $0.05, run $1.47, 6s
+[2026-12-02T02:31:38] turn 19: python; runs 10/300, passes 9/50, in 32814 (cached 32435) out 1858 | $0.13, run $1.60, 48s
+[2026-12-02T02:32:04] turn 20: python; runs 11/300, passes 9/50, in 36478 (cached 32811) out 1223 | $0.13, run $1.73, 26s
+[2026-12-02T02:32:21] [breakout] checkpoint pass 10: hidden 458.60 ± 9.28 (91.6% of fp 500.60)
+[2026-12-02T02:32:49] [breakout] validation check after pass 10: 460.06 ± 5.45 (91.9% of fp 500.38 on the same episodes; lower bound 89.8%)
+[2026-12-02T02:32:49] [breakout]   paired vs original on validation: +459.55 ± 5.45
+[2026-12-02T02:32:49] turn 21: forward; runs 11/300, passes 10/50, in 37818 (cached 36475) out 402 | $0.07, run $1.80, 8s
+[2026-12-02T02:32:59] turn 22: forward; runs 11/300, passes 11/50, in 38531 (cached 37815) out 119 | $0.05, run $1.85, 7s
+[2026-12-02T02:33:18] turn 23: python; runs 12/300, passes 11/50, in 38902 (cached 38528) out 932 | $0.09, run $1.94, 19s
+[2026-12-02T02:35:34] turn 24: python; runs 13/300, passes 11/50, in 42053 (cached 38899) out 4668 | $0.30, run $2.25, 136s
+[2026-12-02T02:36:38] [breakout] validation check after pass 12: 27.45 ± 0.06 (5.5% of fp 500.38 on the same episodes; lower bound 5.5%)
+[2026-12-02T02:36:38] [breakout]   paired vs original on validation: +26.94 ± 0.06
+[2026-12-02T02:36:38] turn 25: forward; runs 13/300, passes 12/50, in 46827 (cached 42050) out 587 | $0.12, run $2.37, 19s
+[2026-12-02T02:36:50] turn 26: forward; runs 13/300, passes 13/50, in 47675 (cached 46824) out 155 | $0.06, run $2.43, 8s
+[2026-12-02T02:38:01] turn 27: python; runs 14/300, passes 13/50, in 48082 (cached 47672) out 2678 | $0.19, run $2.62, 71s
+[2026-12-02T02:38:43] [breakout] validation check after pass 14: 508.35 ± 5.11 (101.6% of fp 500.38 on the same episodes; lower bound 99.6%)
+[2026-12-02T02:38:43] [breakout]   paired vs original on validation: +507.84 ± 5.11
+[2026-12-02T02:38:55] [breakout] checkpoint pass 14: hidden 506.73 ± 8.78 (101.2% of fp 500.60)
+[2026-12-02T02:38:55] turn 28: forward; runs 14/300, passes 14/50, in 50809 (cached 48079) out 390 | $0.09, run $2.71, 8s
+[2026-12-02T02:39:21] turn 29: final; runs 14/300, passes 14/50, in 51565 (cached 50806) out 907 | $0.10, run $2.81, 26s
+[2026-12-02T02:39:32] [breakout] FINAL (target_reached): hidden 506.73 (101.2% of fp), 604 integers changed, $2.81

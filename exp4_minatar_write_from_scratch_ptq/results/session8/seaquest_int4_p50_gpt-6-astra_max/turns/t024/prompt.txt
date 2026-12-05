@@ -1,0 +1,3 @@
+Python run 11 of 300 (exit code 0, 0 s):
+Left detectors now: W1=4 on cols0:3, b1=-5; W2 fire link still +1.
+Changed entries vs original: {'W1': 168, 'b1': 22, 'W2': 85, 'b2': 1, 'W3': 2, 'b3': 0}
