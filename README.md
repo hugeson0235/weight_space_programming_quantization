@@ -109,16 +109,34 @@ Audit and synthesis of the SHA-256-verified Hugging Face archive [`hugeson0235/e
 
 ---
 
+## Google Colab Free Tier Notebooks & Submission Archive (CPU Only)
+
+All 6 notebooks run end-to-end on **Google Colab Free Tier (CPU only — no GPU and no API key required)** with `!pip install` included in Cell 1:
+
+| Notebook | Scope | Colab Free CPU Time | Open in Colab |
+|---|---|---:|---|
+| [`reproduce_all_colab.ipynb`](reproduce_all_colab.ipynb) | Master all-in-one verification (Experiments 1–5) | ~3.5 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/reproduce_all_colab.ipynb) |
+| [`notebooks/exp1_smallcnn_ptq_colab.ipynb`](notebooks/exp1_smallcnn_ptq_colab.ipynb) | Exp 1: CIFAR-10 `SmallCNN` `int4` (`P1`–`P4`) | ~2.6 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp1_smallcnn_ptq_colab.ipynb) |
+| [`notebooks/exp2_mnist_ddpm_ptq_colab.ipynb`](notebooks/exp2_mnist_ddpm_ptq_colab.ipynb) | Exp 2: 11 Blind MNIST DDPMs (`int4` & ternary `int2`) | ~2.3 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp2_mnist_ddpm_ptq_colab.ipynb) |
+| [`notebooks/exp3_ppo_which_game_ptq_colab.ipynb`](notebooks/exp3_ppo_which_game_ptq_colab.ipynb) | Exp 3: 4 Blind PPO Policies (`int4`, 200 eps) | ~1.4 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp3_ppo_which_game_ptq_colab.ipynb) |
+| [`notebooks/exp4_minatar_ptq_colab.ipynb`](notebooks/exp4_minatar_ptq_colab.ipynb) | Exp 4: 3 MinAtar Policies (`pytest` + live `MinAtar 1.0.15`) | ~1.1 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp4_minatar_ptq_colab.ipynb) |
+| [`notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb`](notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb) | Exp 5: `Qwen2.5-0.5B Q8_0` 3-Stage Audit & Figures | ~6 s | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hugeson0235/weight_space_programming_quantization/blob/main/notebooks/exp5_qwen25_q8_math_wsp_colab.ipynb) |
+
+- **KAIST AIC.30300 Course Project Submission Zip (21 MB):** [`20210557_SeunghoJang_project.zip`](20210557_SeunghoJang_project.zip)
+
+---
+
 ## Setup & Reproduction
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e .
+pip install -r requirements.txt
+pip install --no-deps minatar==1.0.15
 
 # --- Experiment 1 (SmallCNN CIFAR-10) ---
 mkdir -p exp1_smallcnn_ptq/data
 curl -fsSL https://data.brainchip.com/dataset-mirror/cifar10/cifar-10-python.tar.gz | tar xz -C exp1_smallcnn_ptq/data
-python exp1_smallcnn_ptq/llm/score.py p2 exp1_smallcnn_ptq/runs/p2_gpt-6.2-astra_high/reply.txt
+python exp1_smallcnn_ptq/llm/score.py p2 runs/p2_gpt-6.2-astra_high/reply.txt
 
 # --- Experiment 2 (11 Blind MNIST DDPMs, int4 & ternary int2) ---
 python exp2_mnist_ddpm_ptq/data.py             # download MNIST & build 12x12 cache
