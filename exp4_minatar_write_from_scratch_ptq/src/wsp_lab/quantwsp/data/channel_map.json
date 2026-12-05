@@ -1,0 +1,29 @@
+{
+  "channels": ["player", "danger", "reward", "projectile", "trail", "gauge"],
+  "games": {
+    "breakout": {
+      "player": ["paddle"],
+      "danger": [],
+      "reward": ["brick"],
+      "projectile": ["ball"],
+      "trail": ["trail"],
+      "gauge": []
+    },
+    "seaquest": {
+      "player": ["sub_front", "sub_back"],
+      "danger": ["enemy_fish", "enemy_sub", "enemy_bullet"],
+      "reward": ["enemy_fish", "enemy_sub", "diver"],
+      "projectile": ["friendly_bullet"],
+      "trail": ["trail", "sub_back"],
+      "gauge": ["oxygen_guage", "diver_guage"]
+    },
+    "asterix": {
+      "player": ["player"],
+      "danger": ["enemy"],
+      "reward": ["gold"],
+      "projectile": [],
+      "trail": ["trail"],
+      "gauge": []
+    }
+  }
+}
