@@ -1,13 +1,16 @@
-numpy>=2.0
-scipy>=1.13
-matplotlib>=3.9
-pillow>=10.0
-httpx>=0.27
-PyYAML>=6.0
-pytest>=8.0
-# Optional for Experiment 4 live MinAtar rollout evaluation (installed with --no-deps in notebook):
+# Bounded Colab-compatible dependencies (verified on Python 3.12):
+# Exact tested lock: numpy==2.5.5, scipy==1.18.1, matplotlib==3.11.2,
+#                    pillow==13.0.0, httpx==0.29.0, PyYAML==6.0.4, pytest==9.2.0, minatar==1.0.15
+numpy>=2.0,<3
+scipy>=1.13,<2
+matplotlib>=3.9,<4
+pillow>=10.0,<14
+httpx==0.29.0
+PyYAML>=6.0,<7
+pytest==9.2.0
+# Installed with --no-deps in Colab notebooks for Experiment 4 live MinAtar rollouts:
 # minatar==1.0.15
-# Optional for Experiment 5 live GPU inference / benchmark re-generation (see exp5_qwen25_q8_math_wsp/pyproject.toml):
-# pip install -e exp5_qwen25_q8_math_wsp[models] llama-cpp-python
+# Optional for Experiment 5 Tier-3 live GPU inference (see exp5_qwen25_q8_math_wsp/pyproject.toml):
+# pip install -e "exp5_qwen25_q8_math_wsp[models]" llama-cpp-python
 # Optional for fresh live LLM API calls (not required to reproduce saved runs):
-# openai>=1.50
+# openai>=2.8,<3

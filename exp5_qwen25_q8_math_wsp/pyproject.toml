@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "wsp-quant"
 version = "0.1.0"
 description = "Budgeted, leakage-resistant weight-space programming experiments on quantized Qwen2.5"
-readme = "README.md"
+readme = "REPORT.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [{name = "Seungho Jang"}]
