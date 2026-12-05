@@ -1,4 +1,4 @@
-# Exp4: Repairing quantized MinAtar policies by weight-space programming
+# Experiment 3B: Repairing Quantized MinAtar Policies (`int8`/`int6`/`int4`) by Weight-Space Programming
 
 **Question.** Post-training quantization breaks an existing game-playing policy network. Can an LLM bring it back by
 editing the quantized integers directly, on the same integer grid, without ever seeing the fp32 weights?

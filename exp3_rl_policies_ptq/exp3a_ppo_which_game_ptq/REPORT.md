@@ -1,4 +1,4 @@
-# Experiment 3: Tool-Free Weight-Space Quantization Repair of Blind PPO Policies (`exp1_which_game`)
+# Experiment 3A: Tool-Free Weight-Space Quantization Repair of Blind PPO Policies (`exp1_which_game`)
 
 ## 1. Executive Summary
 
@@ -224,20 +224,20 @@ Every run was executed strictly tool-free (`tools: []`, `tool_calls_count == 0`,
 ## 6. Reproducing & Re-Scoring
 
 ```bash
-cd exp3_ppo_which_game_ptq
+cd exp3_rl_policies_ptq/exp3a_ppo_which_game_ptq
 
 # 1. Re-run all data-free & 4k-state calibrated PTQ baselines
-../.venv/bin/python quant.py
+../../.venv/bin/python quant.py
 
 # 2. Regenerate all P1 Blind, P1 Informed, and P2 Blind prompts
-../.venv/bin/python make_prompts.py
+../../.venv/bin/python make_prompts.py
 
 # 3. Re-score all 12 saved replies, compute mechanistic diagnostics, and regenerate all 5 figures
-../.venv/bin/python analyze_and_plot.py
+../../.venv/bin/python analyze_and_plot.py
 
 # 4. Score any individual saved reply strictly
-../.venv/bin/python score.py freeway p2_blind runs/p2_blind_freeway_0bbcc3ea_gpt-6.2-astra_high/reply.txt 200
+../../.venv/bin/python score.py freeway p2_blind runs/p2_blind_freeway_0bbcc3ea_gpt-6.2-astra_high/reply.txt 200
 
-# 5. Re-run OpenAI tool-free inference (requires OPENAI_API_KEY in ../.env)
-../.venv/bin/python run_openai.py --protocol p1_blind --game breakout --model gpt-6.2-astra --effort high
+# 5. Re-run OpenAI tool-free inference (requires OPENAI_API_KEY in ../../.env)
+../../.venv/bin/python run_openai.py --protocol p1_blind --game breakout --model gpt-6.2-astra --effort high
 ```

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Independently verify all Experiment 5 headline numbers directly from the bundled
-individual per-question generation files (41,105+ individual generations across Stages A, B, C).
+"""Independently verify all Experiment 4 headline numbers directly from the bundled
+individual per-question generation files (43,153 individual generations across Stages A, B, C).
 
 Runs 100% offline on CPU in ~2 seconds with zero GPU or API key required.
 """
@@ -15,7 +15,7 @@ from scipy.stats import binomtest
 
 ROOT = Path(__file__).resolve().parents[1]
 GEN_DIR = ROOT / "results" / "generations"
-SUMMARY_PATH = ROOT / "results" / "exp5_summary.json"
+SUMMARY_PATH = ROOT / "results" / "exp4_summary.json"
 
 
 def mcnemar_exact_p(pos: int, neg: int) -> float:

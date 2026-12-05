@@ -8,9 +8,9 @@ pillow>=10.0,<14
 httpx==0.29.0
 PyYAML>=6.0,<7
 pytest==9.2.0
-# Installed with --no-deps in Colab notebooks for Experiment 4 live MinAtar rollouts:
+# Installed with --no-deps in Colab notebooks for Experiment 3B live MinAtar rollouts:
 # minatar==1.0.15
-# Optional for Experiment 5 Tier-3 live GPU inference (see exp5_qwen25_q8_math_wsp/pyproject.toml):
-# pip install -e "exp5_qwen25_q8_math_wsp[models]" llama-cpp-python
+# Optional for Experiment 4 Tier-3 live GPU inference (see exp4_qwen25_q8_math_wsp/pyproject.toml):
+# pip install -e "exp4_qwen25_q8_math_wsp[models]" llama-cpp-python
 # Optional for fresh live LLM API calls (not required to reproduce saved runs):
 # openai>=2.8,<3

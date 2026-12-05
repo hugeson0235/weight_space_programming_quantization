@@ -1,12 +1,12 @@
-"""Generate publication figures for Experiment 5 (Qwen2.5-0.5B-Instruct Q8_0 Math WSP).
+"""Generate publication figures for Experiment 4 (Qwen2.5-0.5B-Instruct Q8_0 Math WSP).
 
 Reads:
-  - exp5_qwen25_q8_math_wsp/results/exp5_summary.json
+  - exp4_qwen25_q8_math_wsp/results/exp4_summary.json
 
 Writes:
-  - exp5_qwen25_q8_math_wsp/figures/fig1_v6_p10c_trajectory_and_validation.png
-  - exp5_qwen25_q8_math_wsp/figures/fig2_cross_format_quantization_and_editability.png
-  - exp5_qwen25_q8_math_wsp/figures/fig3_formal_math_evaluations_comparison.png
+  - exp4_qwen25_q8_math_wsp/figures/fig1_v6_p10c_trajectory_and_validation.png
+  - exp4_qwen25_q8_math_wsp/figures/fig2_cross_format_quantization_and_editability.png
+  - exp4_qwen25_q8_math_wsp/figures/fig3_formal_math_evaluations_comparison.png
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main() -> None:
-    data = json.loads((ROOT / "results" / "exp5_summary.json").read_text())
+    data = json.loads((ROOT / "results" / "exp4_summary.json").read_text())
     fig_dir = ROOT / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
@@ -134,7 +134,7 @@ def main() -> None:
     ax.grid(axis="y", alpha=0.25, linestyle="--")
     ax.legend(loc="upper right", frameon=True, fontsize=8)
 
-    fig.suptitle("Experiment 5: Model-Substitution exp8_math Reproduction on Native GGUF Q8_0 (Qwen2.5-0.5B-Instruct)", fontsize=13, fontweight="bold", y=1.01)
+    fig.suptitle("Experiment 4: Model-Substitution exp8_math Reproduction on Native GGUF Q8_0 (Qwen2.5-0.5B-Instruct)", fontsize=13, fontweight="bold", y=1.01)
     fig.tight_layout()
     fig.savefig(fig_dir / "fig1_v6_p10c_trajectory_and_validation.png", bbox_inches="tight")
     plt.close(fig)

@@ -12,8 +12,8 @@ __pycache__/
 # Dataset (downloaded via scripts / REPRODUCE instructions)
 data/
 **/data/
-!exp4_minatar_write_from_scratch_ptq/src/wsp_lab/quantwsp/data/
-!exp4_minatar_write_from_scratch_ptq/src/wsp_lab/quantwsp/data/channel_map.json
+!exp3_rl_policies_ptq/exp3b_minatar_write_from_scratch_ptq/src/wsp_lab/quantwsp/data/
+!exp3_rl_policies_ptq/exp3b_minatar_write_from_scratch_ptq/src/wsp_lab/quantwsp/data/channel_map.json
 
 # OS / editor / transient logs
 .DS_Store

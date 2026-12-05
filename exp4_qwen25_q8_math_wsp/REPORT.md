@@ -1,4 +1,4 @@
-# Experiment 5: Native Quantized Weight-Space Programming on `Qwen2.5-0.5B-Instruct` (`GGUF Q8_0`, `AWQ`, `GPTQ`) for Math Reasoning
+# Experiment 4: Native Quantized Weight-Space Programming on `Qwen2.5-0.5B-Instruct` (`GGUF Q8_0`, `AWQ`, `GPTQ`) for Math Reasoning
 
 > **Summary and audit of the private Hugging Face archive [`hugeson0235/exp8-p10c-qwen25-q8-backup-20261201`](https://huggingface.co/datasets/hugeson0235/exp8-p10c-qwen25-q8-backup-20261201): a three-stage, bit-exact native quantized weight-space programming (WSP) study on `Qwen2.5-0.5B-Instruct` culminating in a faithful model-substitution reproduction of Takehi et al.'s [`lm_understand-logs/exp8_math`](https://www.alphaxiv.org/abs/2611.weight-space-programming) (`p10c` protocol) directly on native `GGUF Q8_0` bytes.**
 
@@ -6,9 +6,9 @@
 
 ## Executive Summary
 
-Whereas Experiments 1–4 repaired quantization degradation on compact neural networks (`SmallCNN`, `12×12` MNIST DDPMs, `10×10` PPO policies, and `600→32→32→6` MinAtar policies), **Experiment 5** scales native byte-level weight-space programming up to a **`0.5B`-parameter instruction-tuned LLM (`Qwen2.5-0.5B-Instruct`, 24 layers, 14 attention heads, 896 hidden width, `675,710,816` bytes as `GGUF Q8_0`)** and tests whether frontier LLM editors (`gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`) can improve mathematical reasoning via **direct, bit-exact native quantized weight edits** under strict zero-leakage, pre-registered protocols.
+Whereas Experiments 1–3 repaired quantization degradation on compact neural networks (`SmallCNN`, `12×12` MNIST DDPMs, `10×10` PPO policies, and `600→32→32→6` MinAtar policies), **Experiment 4** scales native byte-level weight-space programming up to a **`0.5B`-parameter instruction-tuned LLM (`Qwen2.5-0.5B-Instruct`, 24 layers, 14 attention heads, 896 hidden width, `675,710,816` bytes as `GGUF Q8_0`)** and tests whether frontier LLM editors (`gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`) can improve mathematical reasoning via **direct, bit-exact native quantized weight edits** under strict zero-leakage, pre-registered protocols.
 
-All five core and historical archives in `hugeson0235/exp8-p10c-qwen25-q8-backup-20261201` were downloaded, verified bit-for-bit against their published SHA-256 digests (`5/5` exact matches), and synthesized into [`results/exp5_summary.json`](results/exp5_summary.json). Four principal findings emerge:
+All five core and historical archives in `hugeson0235/exp8-p10c-qwen25-q8-backup-20261201` were downloaded, verified bit-for-bit against their published SHA-256 digests (`5/5` exact matches), and synthesized into [`results/exp4_summary.json`](results/exp4_summary.json). Four principal findings emerge:
 
 1. **Bit-Exact Native Quantized Editability Gate Across 11 Formats (Stage A, `qwen25-05b-wsp10-corrected-v3`):**
    - Benchmarked all 11 official/quantized formats (`bf16`, `gguf_fp16`, `gguf_q8_0..q2_k`, `gptq_int8`, `gptq_int4`, `awq_int4`) on GSM8K and visible IFEval, enforcing a strict **4-part native editability gate** (exact no-op roundtrip SHA-256 identity, guarded non-overlapping same-length byte patches, and verified zero collateral bytes outside edited ranges — rejecting whole-model dequantize/requantize).
@@ -131,17 +131,17 @@ Because Pass 10 used the final forward pass while evaluating the frozen `L21.H9 
 
 ---
 
-## 5. Synthesis Across All Five Experiments in This Repository
+## 5. Synthesis Across All Four Experiments in This Repository
 
-Putting Experiment 5 alongside Experiments 1–4 reveals a coherent boundary of current tool-free and sandboxed weight-space programming:
+Putting Experiment 4 alongside Experiments 1–3 reveals a coherent boundary of current tool-free and sandboxed weight-space programming:
 
 | Exp | Target Model & Task | Quantization / Regime | Primary Failure Mechanism | Weight-Space Programming Outcome |
 |---|---|---|---|---|
 | **Exp 1** | CIFAR-10 `SmallCNN` (54k params) | `int4` RTN (`81.4% → 60.4%`) | Outlier-scale clipping & kernel DC shift | **Major win:** `60.39% → 80.06%` (`+19.67 pp`, beats data-free SQuant `79.06%`) |
 | **Exp 2** | 11 MNIST `12×12` DDPMs (23.8k params) | `int4` & ternary `int2` | Timestep-peak clipping, `W3` border invariant, `int2` basis collapse | **Major win:** `int4` P2 beats SQuant `4/4`; `int2` P1 recompiles circuit (`2.81×` better FID than 4k-img oracle!) |
-| **Exp 3** | 4 Blind PPO Policies (17.3k params) | `int4` RTN (`wall` unfolded) | Constant-cell bias & one-hot conservation laws | **Major win:** `8/8` blind ID; matches/beats 4k-state calibrated oracle on Breakout & Freeway |
-| **Exp 4** | 3 MinAtar Policies (20.5k params) | `int8`/`int6`/`int4` per-tensor (Exp8-style sandbox, ≤50 passes) | Policy collapse (`0.1%–88%` of FP32) | **Major win:** `8/9` game × bitwidth conditions recover to `≥90%` of FP32 (`95.1%–109.5%`, Seaquest `int4` `74.2%`) |
-| **Exp 5** | **`Qwen2.5-0.5B-Instruct`** (`0.5B` LLM) | **Native `GGUF Q8_0`** (`0.59 pp` quant loss) | **Genuine multi-step reasoning errors (`1.2%` cutoffs, NOT repetition loops)** | **Rigorous null result:** `0.00` to `−1.76 pp` across 3 stages (`gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`), contrasting with `Qwen3.5-0.8B`'s `+49.8 pp` repetition-loop ablation |
+| **Exp 3A** | 4 Blind PPO Policies (17.3k params) | `int4` RTN (`wall` unfolded, tool-free) | Constant-cell bias & one-hot conservation laws | **Major win:** `8/8` blind ID; matches/beats 4k-state calibrated oracle on Breakout & Freeway |
+| **Exp 3B** | 3 MinAtar Policies (20.5k params) | `int8`/`int6`/`int4` per-tensor (Exp8-style sandbox, ≤50 passes) | Policy collapse (`0.1%–88%` of FP32) | **Major win:** `8/9` game × bitwidth conditions recover to `≥90%` of FP32 (`95.1%–109.5%`, Seaquest `int4` `74.2%`) |
+| **Exp 4** | **`Qwen2.5-0.5B-Instruct`** (`0.5B` LLM) | **Native `GGUF Q8_0`** (`0.59 pp` quant loss) | **Genuine multi-step reasoning errors (`1.2%` cutoffs, NOT repetition loops)** | **Rigorous null result:** `0.00` to `−1.76 pp` across 3 stages (`gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`), contrasting with `Qwen3.5-0.8B`'s `+49.8 pp` repetition-loop ablation |
 
 **Takeaway:** Weight-space programming shines when errors arise from **identifiable structural bottlenecks or invariants** (quantization clipping, manifold-constant borders, conservation laws, compact policy circuits, or pathological repetition loops as in `Qwen3.5-0.8B`). When a compact `0.5B` Q8_0 LLM already terminates cleanly (`1.2%` cutoffs) and loses only `0.59 pp` to quantization, improving distributed multi-step math reasoning via sparse static weight edits within 10 forward passes remains an open frontier — and documenting that null boundary with bit-exact native byte audits, pre-registered held-out gates, and full statistical transparency is just as scientifically valuable as the positive wins.
 
@@ -149,7 +149,7 @@ Putting Experiment 5 alongside Experiments 1–4 reveals a coherent boundary of 
 
 ## 6. Reproducibility: Bundled Code, Model Download/Reconstruction, & Individual Generations
 
-All weight-editing code, benchmark evaluation code, sealed bit-exact native overlay, unit tests, and **43,153 individual per-question generation records** are bundled directly in `exp5_qwen25_q8_math_wsp/`:
+All weight-editing code, benchmark evaluation code, sealed bit-exact native overlay, unit tests, and **43,153 individual per-question generation records** are bundled directly in `exp4_qwen25_q8_math_wsp/`:
 
 - **Weight-editing & benchmark evaluation codebase:** `src/wsp_quant/` (`formats/{gguf,ggml_native,awq_native,gptq_native,safetensors_native_store}.py`, `structured_edits.py`, `math_v2_*.py`, `exp8_repro/`, `ifeval_official.py`, `inference.py`, `stats.py`), `native/ggml_wsp_bridge.cpp`, `configs/`, `scripts/`, `pyproject.toml`, and `tests/`.
 - **Bit-exact model acquisition & reconstruction:** `scripts/download_and_reconstruct_gguf.py` + `recovery/reconstruct_edited_gguf.py` + `recovery/native-6bd5f2e3950fe4b9d556b8b6cad063987b4ffefb8d74806eb012124a26785f95.bin` (833 KB).
@@ -162,47 +162,47 @@ All weight-editing code, benchmark evaluation code, sealed bit-exact native over
 
 ```bash
 # 1. Run 69 pure-CPU native weight-editing & statistical evaluation unit tests
-(cd exp5_qwen25_q8_math_wsp && PYTHONPATH=src pytest -q \
+(cd exp4_qwen25_q8_math_wsp && PYTHONPATH=src pytest -q \
   tests/test_formats.py tests/test_ggml_native.py tests/test_awq_native.py \
   tests/test_gptq_native.py tests/test_stats.py tests/test_math_v2_stats.py \
   tests/test_exp8_gguf_logical.py)
 
 # 2. Independently recompute & verify all 43,153 individual generation records
-python exp5_qwen25_q8_math_wsp/scripts/verify_individual_generations.py
+python exp4_qwen25_q8_math_wsp/scripts/verify_individual_generations.py
 
 # 3. Regenerate all 3 publication figures
-python exp5_qwen25_q8_math_wsp/plot_exp5.py
+python exp4_qwen25_q8_math_wsp/plot_exp4.py
 ```
 
 ### 6.2 Downloading Original GGUF & Reconstructing Bit-Exact Modified GGUF (Public, No HF Token)
 
 ```bash
 # One-command download + SHA-256 verification + bit-exact native Q8_0 reconstruction + byte-diff audit:
-python exp5_qwen25_q8_math_wsp/scripts/download_and_reconstruct_gguf.py \
-  --out-dir exp5_qwen25_q8_math_wsp/models --verify-diff
+python exp4_qwen25_q8_math_wsp/scripts/download_and_reconstruct_gguf.py \
+  --out-dir exp4_qwen25_q8_math_wsp/models --verify-diff
 
 # Equivalent manual commands:
-mkdir -p exp5_qwen25_q8_math_wsp/models
+mkdir -p exp4_qwen25_q8_math_wsp/models
 curl -fL "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q8_0.gguf" \
-  -o exp5_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.gguf
-python exp5_qwen25_q8_math_wsp/recovery/reconstruct_edited_gguf.py \
-  --source exp5_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.gguf \
-  --output exp5_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.edited.gguf
+  -o exp4_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.gguf
+python exp4_qwen25_q8_math_wsp/recovery/reconstruct_edited_gguf.py \
+  --source exp4_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.gguf \
+  --output exp4_qwen25_q8_math_wsp/models/qwen2.5-0.5b-instruct-q8_0.edited.gguf
 ```
 
 - Verified original GGUF SHA-256: `ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e` (`675,710,816` bytes)
 - Verified modified GGUF SHA-256: `fe15156d0255cb221eb62df1da8e39df1f22940499060ddc18dc9352ba3dd06d` (`675,710,816` bytes; exact `56,366` native bytes changed in `blk.21.attn_output.weight`)
 
-### 6.3 Live GPU Benchmark Re-Evaluation & Resuming Private Backup (Requires CUDA GPU)
+### 6.3 Tier-3 Live GPU Benchmark Re-Evaluation & Resuming Private Backup (Requires CUDA GPU)
 
 ```bash
 # Install optional GPU inference & math-grading dependencies:
-pip install -e "exp5_qwen25_q8_math_wsp[models]" llama-cpp-python
+pip install -e "exp4_qwen25_q8_math_wsp[models]" llama-cpp-python
 
 # Run native editability gates, Stage B formal runner, or Stage C exp8_math/p10c formal runner:
-python exp5_qwen25_q8_math_wsp/scripts/run_wsp_math_native_gate.py
-python exp5_qwen25_q8_math_wsp/scripts/run_wsp_math_astra_v1.py --help
-python exp5_qwen25_q8_math_wsp/scripts/run_exp8_p10c_qwen25_q8.py --help
+python exp4_qwen25_q8_math_wsp/scripts/run_wsp_math_native_gate.py
+python exp4_qwen25_q8_math_wsp/scripts/run_wsp_math_astra_v1.py --help
+python exp4_qwen25_q8_math_wsp/scripts/run_exp8_p10c_qwen25_q8.py formal
 ```
 
 To restore the full raw backup archive from the private Hugging Face dataset `hugeson0235/exp8-p10c-qwen25-q8-backup-20261201` (authenticate via `HF_TOKEN` in your local environment; never commit credentials):
